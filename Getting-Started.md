@@ -1,5 +1,7 @@
 _This is a wiki: feel free to edit this page to improve or complet this guide!_
 
+Opa Documentation, API and Reference Card available here: http://doc.opalang.org/
+
 ![opa logo](http://opalang.org/img/opa-cloud-logo.png)
 
 ### Table of Contents  
@@ -185,4 +187,3 @@ I have this error on startup:
 Try to start your app again or create those directories:
 
 	mkdir -p ~/.opa/mongo
-
