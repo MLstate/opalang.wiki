@@ -186,4 +186,3 @@ Try to start your app again or create those directories:
 
 	mkdir -p ~/.opa/mongo
 
-----
