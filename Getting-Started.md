@@ -1,4 +1,4 @@
-_This is a wiki: feel free to edit this page to improve or complet this guide!_
+_This is a wiki: feel free to edit this page to improve or complete this guide!_
 
 Opa Documentation, API and Reference Card available here: http://doc.opalang.org/
 
