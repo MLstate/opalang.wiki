@@ -42,7 +42,7 @@ ___Note:___ Windows 32-bit isn't supported for the moment.
 <a name="ubuntu"></a>
 ## Ubuntu
 
-Copy the link to the Ubuntu package you want to install (http://opalang.org/get.xmlt)
+Copy the link to the [Ubuntu package](http://opalang.org/get.xmlt) you want to install
 
 Install Opa:
 
@@ -76,12 +76,12 @@ Follow instructions [here](http://www.freshports.org/lang/opa/).
 <a name="archlinux"></a>
 ## Arch Linux
 
-Download and run the `PKGBUILD [here](https://aur.archlinux.org/packages.php?ID=61389).
+Download and run the `PKGBUILD` [here](https://aur.archlinux.org/packages.php?ID=61389).
 
 <a name="suse"></a>
 ## SUSE
 
-Copy the link to the Linux package you want to [install](http://opalang.org/get.xmlt).
+Copy the link to the [Linux package](http://opalang.org/get.xmlt) you want to install.
 
 Install Opa:
 
