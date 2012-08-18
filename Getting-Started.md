@@ -39,7 +39,7 @@ Download an executable [here](http://opalang.org/get.xmlt), open it and follow i
 
 SublimeText is the recommended IDE on Windows. More information [below](#sublimetext).
 
-___Note:___ Windows 32-bit isn't supported for the moment.
+__Note:__ Windows 32-bit isn't supported for the moment.
 
 <a name="ubuntu"></a>
 ## Ubuntu
