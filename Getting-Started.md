@@ -109,6 +109,7 @@ And try:
 
 See [troubleshooting](#troubleshooting) section below if necessary.
 
+<a name="ide"></a>
 # IDE
 
 <a name="sublimetext"></a>
