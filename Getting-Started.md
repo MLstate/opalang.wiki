@@ -15,6 +15,10 @@ Opa Documentation, API and Reference Card available here: http://doc.opalang.org
    * [SUSE](#suse)
    * [Other Platforms](#other-platforms)
 - [IDE](#ide)
+
+- [Deploy on Cloud Platforms](#cloud)
+   * [dotCloud](#dotcloud)
+   * [Cloud Foundry (and other)](#cloud-foundry)
 - [Troubleshooting](#troubleshooting)
 
 <a name="install"></a>
@@ -116,6 +120,26 @@ See [troubleshooting](#troubleshooting) section below if necessary.
 You can try the [packages](http://opalang.org/get.xmlt) on other platforms and add a section to this page if you have succeeded.
 
 If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#opa). And send a pull-request if you have a fix to share.
+
+<a name="cloud-platforms"></a>
+# Deploy on Cloud Platforms
+
+<a name="dotcloud"></a>
+## dotCloud
+
+To deploy on dotCloud, clone this configuration example: https://github.com/cedricss/opa-on-dotcloud
+
+<a name="cloud-foundry"></a>
+## Cloud Foundry (and other)
+
+Opa applications run on top of Node.js and mongoDB. So any platform that supports Node.js and mongoDB should work. Here is an example to access to environment variables in Opa:
+
+	import-plugin unix
+
+	get_env = %% BslSys.get_env_var %%
+	port = Int.of_string(Option.default("8080", get_env("VCAP_APP_PORT")))
+
+	Server.start({ Server.http with ~port }, { ~custom })
 
 <a name="ide"></a>
 # IDE
