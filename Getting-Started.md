@@ -13,6 +13,7 @@ Opa Documentation, API and Reference Card available here: http://doc.opalang.org
    * [FreeBSD](#freebsd)
    * [Arch Linux](#archlinux)
    * [SUSE](#suse)
+   * [Other Platforms](#other-platforms)
 - [IDE](#ide)
 - [Troubleshooting](#troubleshooting)
 
@@ -108,6 +109,13 @@ And try:
 	make run
 
 See [troubleshooting](#troubleshooting) section below if necessary.
+
+<a name="other-platforms"></a>
+# Other Platforms
+
+You can try the [packages](http://opalang.org/get.xmlt) on other platforms and add a section to this page if you have succeeded.
+
+If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#opa). And send a pull-request if you have a fix to share.
 
 <a name="ide"></a>
 # IDE
