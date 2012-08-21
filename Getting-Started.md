@@ -16,7 +16,7 @@ Opa Documentation, API and Reference Card available here: http://doc.opalang.org
    * [Other Platforms](#other-platforms)
 - [IDE](#ide)
 
-- [Deploy on Cloud Platforms](#cloud)
+- [Deploy on Cloud Platforms](#cloud-platforms)
    * [dotCloud](#dotcloud)
    * [Cloud Foundry (and other)](#cloud-foundry)
 - [Troubleshooting](#troubleshooting)
