@@ -147,7 +147,7 @@ Opa applications run on top of Node.js and mongoDB. So any platform that support
 <a name="sublimetext"></a>
 ## SublimeText
 
-This is the most complet IDE for Opa. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
+This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
 
 - Syntax highlighting
 - Build system
