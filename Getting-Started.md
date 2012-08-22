@@ -173,6 +173,30 @@ Try this [basic mode](https://github.com/hbbio/BBEOpa).
 <a name="troubleshooting"></a>
 # Troubleshooting
 
+### Errors on startup
+
+----
+
+I have this error when I start my application:
+
+```
+events.js:66
+        throw arguments[1]; // Unhandled 'error' event
+                       ^
+Error: listen EADDRINUSE
+    at errnoException (net.js:776:11)
+    at Server._listen2._connectionKey (net.js:917:26)
+    at process.startup.processNextTick.process._tickCallback (node.js:244:9)
+```
+
+`EADDRINUSE` basically means the listening port is already used by an other service. Stop the service listening on the port or choose an other one, for example:
+
+```
+./myapp.js --port 9090
+```
+
+By default the http server will listen on the port `8080`.
+
 ----
 
 My app doesn't start and is stuck to:
