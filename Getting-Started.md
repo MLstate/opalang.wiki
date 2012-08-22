@@ -1,6 +1,6 @@
 _This is a wiki: feel free to edit this page to improve or complete this guide!_
 
-Opa Documentation, API and Reference Card available here: http://doc.opalang.org/
+To learn the Opa language, check out the [online documentation](http://doc.opalang.org/) or the [FAQ wiki page](https://github.com/MLstate/opalang/wiki/Frequently-Asked-Questions). 
 
 ![opa logo](http://opalang.org/img/opa-cloud-logo.png)
 
