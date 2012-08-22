@@ -27,7 +27,7 @@ Opa Documentation, API and Reference Card available here: http://doc.opalang.org
 <a name="mac"></a>
 ## Mac
 
-Download the Mac OS X package [here](http://opalang.org/get.xmlt), open it and follow instructions.
+Download the [Mac OS X package](http://opalang.org/get.xmlt), open it and follow instructions.
 
 __Note:__ Starting with Xcode 4.3, Apple does not install command line tools by default anymore. To do so, install Xcode, then go to `Preferences > Downloads > Components > Command Line Tools` and click `Install`. You can also directly download `Command Line Tools` for Xcode without getting Xcode.
 
