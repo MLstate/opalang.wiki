@@ -40,9 +40,9 @@ Open your terminal (hit `CMD-space` to open Spotlight and search `Terminal`) and
 <a name="windows"></a>
 ## Windows
 
-Download an executable [here](http://opalang.org/get.xmlt), open it and follow instructions.
+Download a [Windows executable](http://opalang.org/get.xmlt), open it and follow the instructions.
 
-SublimeText is the recommended IDE on Windows. More information [below](#sublimetext).
+SublimeText is the recommended IDE on Windows. [More information](#sublimetext).
 
 __Note:__ Windows 32-bit isn't supported for the moment.
 
