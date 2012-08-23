@@ -49,7 +49,7 @@ __Note:__ Windows 32-bit isn't supported for the moment.
 <a name="ubuntu"></a>
 ## Ubuntu
 
-Copy the link to the [Ubuntu package](http://opalang.org/get.xmlt) you want to install
+Copy the link to the [Ubuntu package](http://opalang.org/get.xmlt) you want to install.
 
 Install Opa:
 
