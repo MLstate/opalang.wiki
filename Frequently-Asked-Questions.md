@@ -5,20 +5,18 @@ And to learn more about Opa, check out the [Opa Documentation](http://doc.opalan
 
 ## How to update a record field?
 
-I have a record representing a user, for example:
+> I have a record representing a user, for example:
 
-```opa
-baby = { name : "Alice", age : 1};
-```
+> ```opa
+> baby = { name : "Alice", age : 1};
+> ```
 
-### How to change the age of the baby?
+> I tried this to change the age, but it doesn't work:
+> ```opa
+> baby.age = 21
+> ```
 
-I tried this to change the age, but it doesn't work:
-```opa
-baby.age = 21
-```
-
-Here is the solution:
+Solution:
 ```opa
 adult = { baby with age : 21 }
 ```
@@ -30,19 +28,17 @@ In an imperative language, where it would be valid to do this, it means the "bab
 
 ## How to insert a new element in a map?
 
-I have this initial users intmap:
+> I have this initial users intmap:
 
-```opa
-users = IntMap.empty
-```
+> ```opa
+> users = IntMap.empty
+> ```
 
-### How to add a user in this map?
+> My map is still empty after this: 
 
-My map is still empty after this: 
-
-```opa
-IntMap.add(1, "Alice", users)
-```
+> ```opa
+> IntMap.add(1, "Alice", users)
+> ```
 
 Solution:
 ```opa
