@@ -16,7 +16,7 @@ Error: listen EADDRINUSE
     at process.startup.processNextTick.process._tickCallback (node.js:244:9)
 ```
 
-`EADDRINUSE` basically means the listening port is already used by another service. Stop the service listening on the port or choose an other one, for example:
+`EADDRINUSE` basically means the listening port is already used by an other service. Stop the service listening on the port or choose another one, for example:
 
 ```
 ./myapp.js --port 9090
