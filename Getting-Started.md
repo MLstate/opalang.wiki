@@ -17,7 +17,7 @@ To learn the Opa language, check out the [online documentation](http://doc.opala
  [Mac OS X](#mac) | [Windows](#windows) | [Ubuntu](#ubuntu) | [FreeBSD](#freebsd) | [Arch Linux](#archlinux) | [SUSE](#suse) | [Other Platforms](#other-platforms)
 
 <a name="mac"></a>
-## Mac
+## Mac OS X
 
 Download the [Mac OS X package](http://opalang.org/get.xmlt), open it and follow the instructions.
 
