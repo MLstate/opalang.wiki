@@ -7,22 +7,14 @@ To learn the Opa language, check out the [online documentation](http://doc.opala
 ### Table of Contents  
 
 - [Installation](#install)
-   * [Mac OS X](#mac)
-   * [Windows](#windows)
-   * [Ubuntu](#ubuntu)
-   * [FreeBSD](#freebsd)
-   * [Arch Linux](#archlinux)
-   * [SUSE](#suse)
-   * [Other Platforms](#other-platforms)
 - [IDE](#ide)
-
 - [Deploy on Cloud Platforms](#cloud-platforms)
-   * [dotCloud](#dotcloud)
-   * [Cloud Foundry (and other)](#cloud-foundry)
 - [Troubleshooting](#troubleshooting)
 
 <a name="install"></a>
 # Installation
+
+ [Mac OS X](#mac) | [Windows](#windows) | [Ubuntu](#ubuntu) | [FreeBSD](#freebsd) | [Arch Linux](#archlinux) | [SUSE](#suse) | [Other Platforms](#other-platforms)
 
 <a name="mac"></a>
 ## Mac
