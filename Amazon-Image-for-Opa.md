@@ -40,7 +40,7 @@ If you added a new feature or fixed a bug, send us a pull-request and join the [
 <a name="how-to"></a>
 # How to
 
-Launch the [Opa AMI (ami-c9388ca0)](https://console.aws.amazon.com/ec2/home?region=us-east-1#launchAmi=ami-c9388ca0). In the mid-time, [fork](https://github.com/MLstate/opalang/fork_select) the opalang repository.
+Launch the <a href="https://console.aws.amazon.com/ec2/home?region=us-east-1#launchAmi=ami-c9388ca0" target="_blank">Opa AMI (ami-c9388ca0)</a>. In the mid-time, [fork](https://github.com/MLstate/opalang/fork_select) the opalang repository.
 
 When your instance is ready, connect via ssh:
 
