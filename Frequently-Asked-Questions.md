@@ -1,14 +1,13 @@
 We just started this FAQ wiki page! This page can be edited by everyone, don't hesitate to contribute!
-And to learn more about Opa, check out the [Opa Documentation](http://doc.opalang.org), the [API](http://doc.opalang.org/api) and [Reference Card](http://doc.opalang.org/refcard). 
 
-
+To learn more about Opa, check out the [Opa Documentation](http://doc.opalang.org), the [API](http://doc.opalang.org/api) and the [Reference Card](http://doc.opalang.org/refcard). 
 
 ## How to update a record field?
 
 > I have a record representing a user, for example:
 
 > ```opa
-> baby = { name : "Alice", age : 1};
+> baby = { name : "Alice", age : 1 };
 > ```
 
 > I tried this to change the age, but it doesn't work:
