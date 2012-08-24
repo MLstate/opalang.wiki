@@ -26,12 +26,9 @@ But it's much more!
 ### Hack
 
 You want to compile Opa from [sources](https://github.com/MLstate/opalang) and hack the code, but you don't have the time to install the dependencies and developments tools?
-This image is ready to use:
+This image is ready to use. More information in the [how-to section](#how-to).
 
 ```sh
-cd opalang.git
-emacs 
-make
 git commit -m "[feature] Something new for Opa"
 ```
 
