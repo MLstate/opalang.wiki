@@ -76,7 +76,7 @@ sudo make install
 
 A `Medium Instance` is a good start, it will take approximatively 10 min to compile the code the first time on it. But if you are patient then a two times slower `Small Instance` is ok.
 
-A `Micro Instance` can be used to try Opa, but is too slow and haven't enough memory to hack and compile the code. 
+A `Micro Instance` can be used to try Opa, but is too slow and doesn't have enough memory to hack and compile the code. 
 
 ## What is the distribution?
 
