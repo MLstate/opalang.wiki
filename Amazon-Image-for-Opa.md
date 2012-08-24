@@ -29,6 +29,7 @@ You want to compile Opa from [sources](https://github.com/MLstate/opalang) and h
 This image is ready to use:
 
 ```sh
+cd opalang.git
 emacs 
 make
 git commit -m "[feature] Something new for Opa"
