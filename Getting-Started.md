@@ -6,10 +6,7 @@ To learn the Opa language, check out the [online documentation](http://doc.opala
 
 ### Table of Contents  
 
-- [Installation](#install)
-- [IDE](#ide)
-- [Deploy on Cloud Platforms](#cloud-platforms)
-- [Troubleshooting](#troubleshooting)
+[Installation](#install) | [IDE](#ide) | [Deploy on Cloud Platforms](#cloud-platforms) | [Troubleshooting](#troubleshooting)
 
 <a name="install"></a>
 # Installation
