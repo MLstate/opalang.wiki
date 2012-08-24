@@ -149,7 +149,7 @@ This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate
 - Snippets 
 - Tutorials 
 
-You can [download](http://www.sublimetext.com/2). and try SublimeText for free.
+You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
 Follow those [instructions](https://github.com/MLstate/OpaSublimeText) to install the Opa mode. 
 
 __Note:__ This mode works on all platforms.
