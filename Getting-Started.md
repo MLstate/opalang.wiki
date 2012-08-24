@@ -70,12 +70,12 @@ See [troubleshooting](#troubleshooting) section below if necessary.
 <a name="freebsd"></a>
 ## FreeBSD
 
-Follow instructions [here](http://www.freshports.org/lang/opa/).
+Follow those [instructions](http://www.freshports.org/lang/opa/).
 
 <a name="archlinux"></a>
 ## Arch Linux
 
-Download and run the `PKGBUILD` [here](https://aur.archlinux.org/packages.php?ID=61389).
+Download and run this [`PKGBUILD`](https://aur.archlinux.org/packages.php?ID=61389).
 
 <a name="suse"></a>
 ## SUSE
@@ -149,14 +149,14 @@ This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate
 - Snippets 
 - Tutorials 
 
-You can download and try SublimeText for free [here](http://www.sublimetext.com/2).
-Follow instructions [here](https://github.com/MLstate/OpaSublimeText) to install the Opa mode. 
+You can [download](http://www.sublimetext.com/2). and try SublimeText for free.
+Follow those [instructions](https://github.com/MLstate/OpaSublimeText) to install the Opa mode. 
 
 __Note:__ This mode works on all platforms.
 
 ## Emacs and Vim
 
-Follow instructions [here](http://doc.opalang.org/manual/Getting-Opa/Setting-up-your-editor).
+Follow those [instructions](http://doc.opalang.org/manual/Getting-Opa/Setting-up-your-editor).
 
 ## BBEdit
 
