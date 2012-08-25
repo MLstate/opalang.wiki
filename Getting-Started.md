@@ -118,7 +118,7 @@ If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#
 <a name="dotcloud"></a>
 ## dotCloud
 
-To deploy on dotCloud, clone this configuration example: https://github.com/cedricss/opa-on-dotcloud
+To deploy on dotCloud, clone the [Opa on dotCloud configuration example](https://github.com/cedricss/opa-on-dotcloud).
 
 <a name="cloud-foundry"></a>
 ## Cloud Foundry (and other)
