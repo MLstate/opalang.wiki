@@ -1,6 +1,6 @@
 _This is a wiki: feel free to edit this page to improve or complete this guide!_
 
-To learn the Opa language, check out the [online documentation](http://doc.opalang.org/) or the [FAQ wiki page](https://github.com/MLstate/opalang/wiki/Frequently-Asked-Questions). 
+To learn the Opa language, check out the [online documentation](http://doc.opalang.org/) or the [FAQ wiki page](https://github.com/MLstate/opalang/wiki/Frequently-Asked-Questions).
 
 ![opa logo](http://opalang.org/img/opa-cloud-logo.png)
 
@@ -12,6 +12,8 @@ To learn the Opa language, check out the [online documentation](http://doc.opala
 # Installation
 
  [Mac OS X](#mac) | [Windows](#windows) | [Ubuntu](#ubuntu) | [FreeBSD](#freebsd) | [Arch Linux](#archlinux) | [SUSE](#suse) | [Other Platforms](#other-platforms)
+
+`NEW!` A ready to use [Amazon Image](https://github.com/MLstate/opalang/wiki/Amazon-Image-for-Opa) is available.
 
 <a name="mac"></a>
 ## Mac OS X
