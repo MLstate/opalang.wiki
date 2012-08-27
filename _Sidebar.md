@@ -1,5 +1,5 @@
 * [[Getting Started]]
-* [Manual](http://doc.opalang.org)
+* [Tutorials](http://doc.opalang.org)
 
 ----
 * [API](http://doc.opalang.org/api) 
