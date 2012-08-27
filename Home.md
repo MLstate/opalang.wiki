@@ -1,4 +1,4 @@
-![opa logo](http://opalang.org/img/opa-cloud-logo.png) Opa
+![opa logo](http://opalang.org/img/opa-cloud-logo.png)
 ## Documentation
 
 * [[Getting Started]]
