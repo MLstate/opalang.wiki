@@ -179,7 +179,7 @@ previous = Dom.get_content(#postcaret);
 ```
 the compiler will tell you that `String.get` is a `string function(int, string)` but application uses it as `function(string)`, meaning that you forgot the first argument which is an integer.
 
-Opa type system not only manages basic types but complex data-structures, functions and even modules! Check the [following chapter](/manual/The-type-system) for a full presentation.
+Opa type system not only manages basic types but complex data-structures, functions and even modules! Check the [[following chapter|The type system]] for a full presentation.
 
 Database
 --------
