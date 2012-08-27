@@ -2,8 +2,6 @@ _This is a wiki: feel free to edit this page to improve or complete this guide!_
 
 To learn the Opa language, check out the [online documentation](http://doc.opalang.org/) or the [FAQ wiki page](https://github.com/MLstate/opalang/wiki/Frequently-Asked-Questions).
 
-![opa logo](http://opalang.org/img/opa-cloud-logo.png)
-
 ### Table of Contents  
 
 [Installation](#install) | [IDE](#ide) | [Deploy on Cloud Platforms](#cloud-platforms) | [Troubleshooting](#troubleshooting)
