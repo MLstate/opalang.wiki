@@ -1,1 +1,1 @@
-![opa logo](http://opalang.org/img/opa-cloud-logo.png)
+![opa logo](http://opalang.org/img/opa-cloud-logo.png) Opa
