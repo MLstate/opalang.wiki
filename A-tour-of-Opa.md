@@ -30,11 +30,11 @@ making Opa a gateway to web programming.
 You can write a complete Opa program without thinking about the client-server distinction and the Opa compiler will distribute the code as needed for you and take care of all the communication. Should you need to tweak the choices made by the compiler (for instance to improve the application performance) it's very easy with simple keywords like `client`, `server` and more for fine-tuning.
 
 ```
- // Opa decides
+// Opa decides
 function client_or_server(x, y) { ... }
- // Client-side
+// Client-side
 client function client_function(x, y) { ... }
- // Server-side
+// Server-side
 server function server_function(x, y) { ... }
 ```
 
