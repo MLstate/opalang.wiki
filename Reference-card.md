@@ -3,18 +3,20 @@ Getting started
 
 Your first Opa program:
 
-* Get Opa from [its web-page](http://opalang.org/).
+* Get Opa from [its web-page](http://opalang.org/get.xmlt).
 * In `hello.opa` write:
 
+```opa
     Server.start(Server.http,
       { title: "Chat"
       , page: function() { <>Hello web</> }
       }
     )
+```
 
 * Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
-* Run with: `./hello.exe`
-* (You can also combine the two above steps with: `opa --parser js-like hello.opa --`)
+* Run with: `./hello.js`
+* (You can also combine the two above steps with: `opa hello.opa --`)
 * Test by opening [http://localhost:8080](http://localhost:8080) in your browser.
 
 The language
