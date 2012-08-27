@@ -103,7 +103,7 @@ function action(_) {
 <div onclick={action} />
 ```
 
-The best place to start looking at the features of Opa and their syntax is the [reference card](/refcard).
+The best place to start looking at the features of Opa and their syntax is the [[reference card|Reference card]].
 
 Static typing
 -------------
