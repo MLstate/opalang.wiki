@@ -17,7 +17,9 @@ Installing Opa
 
 The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/get.xmlt).
 
-{block}[TIP]
+```
+TIP:
+
 Although Opa offers its own database, the default (and recommended)
 solution is to use MongoDB for data storage, in which case you may additionally
 need MongoDB installed on your system.
@@ -29,7 +31,7 @@ installed on your system.
 In both cases Opa offers help and generated applications are capable of
 automatically downloading and preinstalling MongoDB and/or Node.js, if
 not present and needed.
-{block}
+```
 
 ### Mac OS X
 
