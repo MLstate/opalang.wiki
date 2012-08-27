@@ -1,3 +1,3 @@
-- [Getting Started](https://github.com/MLstate/opalang/wiki/Getting-Started)
-- [Frequently Asked Questions](https://github.com/MLstate/opalang/wiki/Frequently-Asked-Questions)
-- [Troubleshooting](https://github.com/MLstate/opalang/wiki/Troubleshooting)
+* [[Getting Started]]
+* [[Frequently Asked Questions]]
+* [[Troubleshooting]]
