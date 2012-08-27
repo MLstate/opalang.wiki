@@ -29,7 +29,7 @@ making Opa a gateway to web programming.
 
 You can write a complete Opa program without thinking about the client-server distinction and the Opa compiler will distribute the code as needed for you and take care of all the communication. Should you need to tweak the choices made by the compiler (for instance to improve the application performance) it's very easy with simple keywords like `client`, `server` and more for fine-tuning.
 
-```
+```opa
 // Opa decides
 function client_or_server(x, y) { ... }
 // Client-side
@@ -49,7 +49,7 @@ Easy workflow
 To write an application, first type the code in your favorite editor.
 The simplest "Hello, world" application in Opa is written in just a few lines:
 
-```
+```opa
 Server.start(
    Server.http,
    { page: function() { <h1>Hello, world</h1> }
@@ -59,7 +59,7 @@ Server.start(
 ```
 
 The program can be compiled and run with the following single command line:
-`opa hello.opa --`[sh]
+`opa hello.opa --`
 
 The resulting application can be opened in your favorite browser at http://localhost:8080
 
@@ -68,7 +68,7 @@ Familiar syntax
 
 Opa syntax is inspired by popular programming languages, most notably, JavaScript. Below is an extract of a real Opa program:
 
-```
+```opa
 function createUser(username, password) {
     match (findUser(username)) {
     case {none}:
@@ -86,16 +86,16 @@ function createUser(username, password) {
 ```
 
 Opa however extends the classical syntax with advanced features specific to the web. HTML fragments can be inserted directly without quotes:
-`line = <div id="foo">bar</div>;`[opa]
+`line = <div id="foo">bar</div>;`
 
 CSS selectors readily available:
-`selector = #foo;`[opa]
+`selector = #foo;`
 
 And a pointer-like syntax allows to apply a given content to a selector:
-`*selector = line;`[opa]
+`*selector = line;`
 
 Opa provides event-driven programming. For instance, running a function when an event is triggered is accomplished in the following way:
-```
+```opa
 function action(_) {
   #foo = <div id="bar" />;
 }
@@ -111,13 +111,13 @@ Static typing
 One of the most important features of Opa is its typing system. Although Opa may look like and has many advantages of dynamic programming languages, it is a compiled language which relies on a state-of-the-art type system.
 
 Opa checks the types at compile time, which means that no type error can happen at runtime. For instance, the following code
-`foo = 1 + "bar";`[opa]
+`foo = 1 + "bar";`
 raises the following error at compile time:
-`"Types int and string are not compatible"`[sh]
+`"Types int and string are not compatible"`
 
 Unlike C or Java, you don't have to annotate types yourself as Opa features almost complete type inference. For instance, you can just write:
 
-```
+```opa
 function foo(s) {
    String.length(s);
 }
@@ -128,7 +128,7 @@ function bar(x, y) {
 
 and the Opa compilers automatically infers the types, as if you've written:
 
-```
+```opa
 int function foo(string s) {
    String.length(s);
 }
@@ -141,7 +141,7 @@ This system will become your wingman while you code. For instance, we will prese
 
 If you write:
 
-```
+```opa
 element =
         <div>
                 <span>{prompt({none})}</span>
@@ -153,7 +153,7 @@ The compiler will tell you that there is an _"open and close tag mismatch <span>
 
 If you write:
 
-```
+```opa
 case {some: 13}: #status = "Enter"; callback(get());
 case {some: 37}: #status = "Left"; move({lef});
 case {some: 38}: #status = "Up"; move({up});
@@ -163,7 +163,7 @@ The compiler will tell you that the type of this function is not right. _You are
 
 If you write:
 
-```
+```opa
 previous = Dom.get_content(#precaret);
 #precaret = String.sub(0, String.lenght(previous) - 1, previous);
 #postcaret += String.get(String.length(previous) - 1, previous);
@@ -172,7 +172,7 @@ the compiler will tell you that `String` module has no `lenght` function and wil
 
 If you write:
 
-```
+```opa
 previous = Dom.get_content(#postcaret);
 #postcaret = String.sub(1, String.length(previous) - 1, previous);
 #precaret =+ String.get(previous);
@@ -187,18 +187,18 @@ Database
 Opa has extensive support for MongoDB (and, to lesser extent, CouchDB), as well as its own database engine. The latter requires no configuration and is convenient for starting new programs, while the former offer state-of-the-art solution for data storage and retrieval.
 
 Database values are declared by stating their type:
-`database type /path;`[opa]
+`database type /path;`
 for instance
-`database int /counter;`[opa]
+`database int /counter;`
 
 In the line above, `/counter` is called a _path_, as accessing stored values bears similarities to browsing a filesystem.
 Getting a value from the database is simply accomplished with:
-`/counter`[opa]
+`/counter`
 while storing (or replacing) a value with:
-`/path <- value`[opa]
+`/path <- value`
 
 You can store complex datastructures in the database, like maps. A map is a datastructure that associates a value to each key. The path system recognize such datastructures and allows to specify a key directly in the path. For instance, you can write:
-```
+```opa
 database stringmap(string) /dictionary;
 ...
 /dictionary[key];
@@ -212,11 +212,11 @@ Getting started in seconds
 
 Opa offers scaffolding for easy project creation. Just write
 
-`opa create myapp`[sh]
+`opa create myapp`
 
 This will create a skeleton of a new app named `myapp` based on the MVC architecture. Run it with:
 
-```
+```sh
 cd myapp
 make run
 ```
