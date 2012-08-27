@@ -17,30 +17,28 @@ Installing Opa
 
 The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/get.xmlt).
 
-```
-TIP:
+**TIP:**
 
-Although Opa offers its own database, the default (and recommended)
-solution is to use MongoDB for data storage, in which case you may additionally
-need MongoDB installed on your system.
+	Although Opa offers its own database, the default (and recommended)
+	solution is to use MongoDB for data storage, in which case you may additionally
+	need MongoDB installed on your system.
 
-Similarly, Opa has its own server back-end but the default (and recommended)
-approach is to use Node.js as the back-end, which requries Node.js to be
-installed on your system.
+	Similarly, Opa has its own server back-end but the default (and recommended)
+	approach is to use Node.js as the back-end, which requries Node.js to be
+	installed on your system.
 
-In both cases Opa offers help and generated applications are capable of
-automatically downloading and preinstalling MongoDB and/or Node.js, if
-not present and needed.
-```
+	In both cases Opa offers help and generated applications are capable of
+	automatically downloading and preinstalling MongoDB and/or Node.js, if
+	not present and needed.
 
 ### Mac OS X
 
 - If you have not done so yet, install the Xcode tools, provided by Apple with your copy of Mac OS X. If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
 
-{block}[WARNING]
-Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
-You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
-{block}
+**WARNING:**
+
+	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
+	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
 - Download [Opa for Mac OS X](http://www.opalang.org/get.xmlt).
 - Once the download is complete, if your browser does not open automatically the file you have just downloaded, go to your Download folder and open this file. This should open a new Finder window containing the Opa installer package.
@@ -126,10 +124,10 @@ In addition, if you are using Mac OS X, you will need:
 - The Xcode suite, provided by Apple with your copy of Mac OS X (prior to Mac OS X 10.7 Lion).
 - If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
 
-{block}[WARNING]
-Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
-You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
-{block}
+**WARNING:**
+
+	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
+	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
 Once these dependencies are satisfied, take the following steps:
 
@@ -149,19 +147,18 @@ make all install
 
 Do not forget to change your PATH variable if needed after that.
 
-{block}[TIP]
-We also provide a script that will help you install all dependencies needed for building Opa.
-In this case, the only dependencies should be (tested on clean Ubuntu 11.10) :
-- git (to download the source)
-- m4
-- libssl 0.9.8 or later (dev version)
-- zlib 1.2.3.4 or later (dev version)
+**TIP:**
 
-In your opalang diectory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
+	We also provide a script that will help you install all dependencies needed for building Opa.
+	In this case, the only dependencies should be (tested on clean Ubuntu 11.10) :
+	- git (to download the source)
+	- m4
+	- libssl 0.9.8 or later (dev version)
+	- zlib 1.2.3.4 or later (dev version)
 
-You will need to update your PATH variable after that.
+	In your opalang diectory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
 
-{block}
+	You will need to update your PATH variable after that.
 
 Setting up your editor
 ----------------------
@@ -194,31 +191,29 @@ This allows for both Opa syntaxes, JavaScript-like and the Classic mode.
 You can have both in the same editor but not in the same buffer, use the
 line shown here to set the default mode.
 
-{block}[TIP]
-You may want to activate spell-checking on Opa comments and strings. To do so,
-type the command `M-x flyspell-prog-mode` within emacs.
+**TIP:**
 
-And if you want this functionality activated each time you open an OPA file,
-you just need to add the following lines to your configuration file:
+	You may want to activate spell-checking on Opa comments and strings. To do so,
+	type the command `M-x flyspell-prog-mode` within emacs.
 
-```{.lisp}
-(defun enable_flyspell ()
-  (ispell-change-dictionary "american")
-  (flyspell-prog-mode)
-)
+	And if you want this functionality activated each time you open an OPA file,
+	you just need to add the following lines to your configuration file:
 
-;; Enable spell-checking on OPA comments and strings
-(add-hook 'opa-mode-hook 'enable_flyspell)
-```
-{block}
+	(defun enable_flyspell ()
+	  (ispell-change-dictionary "american")
+	  (flyspell-prog-mode)
+	)
+
+	;; Enable spell-checking on OPA comments and strings
+	(add-hook 'opa-mode-hook 'enable_flyspell)
 
 ### Vim
 
 If you are running Linux (resp. Mac OS X), copy files `/usr/share/opa/vim/{ftdetect,syntax}/opa.vim` (resp. `/opt/mlstate/share/opa/vim/{ftdetect,syntax}/opa.vim`) to your `.vim` directory, keeping the directory structure.
 
-{block}[TIP]
-Instead of copying you can create a symbolic link. This will let you be automatically up-to-date with the latest mode every time you install a new version of Opa.
-{block}
+**TIP:**
+
+	Instead of copying you can create a symbolic link. This will let you be automatically up-to-date with the latest mode every time you install a new version of Opa.
 
 ### Eclipse
 
