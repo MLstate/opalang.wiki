@@ -143,11 +143,11 @@ If you write:
 
 ```opa
 element =
-        <div>
-                <span>{prompt({none})}</span>
-                <span>{expr}
-        </div>
-        <div>{Calc.compute(expr)}</div>;
+  <div>
+    <span>{prompt({none})}</span>
+    <span>{expr}
+  </div>
+  <div>{Calc.compute(expr)}</div>;
 ```
 The compiler will tell you that there is an _"open and close tag mismatch <span> vs </div>"_.
 
