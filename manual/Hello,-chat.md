@@ -13,7 +13,7 @@ Overview
 
 Let us start with a picture of the web chat we will develop in this chapter:
 
-![Final version of the Hello chat application](/resources/manual/img/hello_chat/result.png)
+![Final version of the Hello chat application](img/hello_chat/result.png)
 
 This web application offers one chat-room. Connecting users auto automatically
 join this chat-room and can immediately start discussing in real-time. In the
