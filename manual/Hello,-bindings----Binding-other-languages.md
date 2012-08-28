@@ -4,14 +4,14 @@ Hello, bindings -- Binding other languages
 It is possible to bind Opa with other languages thanks to a *BSL*: Binding System Library.
 Currently, there is a native support to JavaScript on the client side, and to OCaml on the server side.
 
-This chapter shows an example of binding between [Opa, OCaml and JavaScript](/manual/Hello--bindings----Binding-other-languages/Binding-Ocaml-and-JavaScript),
-as well as an example to see [C primitives calls from Opa](/manual/Hello--bindings----Binding-other-languages/Binding-C).
+This chapter shows an example of binding between [[Opa, OCaml and JavaScript|Hello, bindings -- Binding other languages#Binding-Ocaml-and-JavaScript]],
+as well as an example to see [[C primitives calls from Opa|Hello, bindings -- Binding other languages#Binding-C]].
 
 A complete example of binding with an external JavaScript library is available in the chapter
-[Hello, reCaptcha](/manual/Hello--reCaptcha-(and-the-rest-of-the-world)).
+[[Hello, reCaptcha|Hello, reCaptcha, and the rest of the world]].
 
 In Opa, a function written in an other language is called a
-[foreign function](/manual/The-core-language/Foreign-function-interface), a _bypass_,
+[[foreign function|The core language#Foreign-function-interface]], a _bypass_,
 or an _external primitive_. All this designations mean that the implementation of the
 function is not written in Opa.
 
@@ -29,20 +29,18 @@ to use functions written in any language supporting an OCaml bindings (C, Java, 
 Although we are working on a native support for binding Opa and _C_ applications,
 this is not available in the distribution of Opa yet. Waiting for this support,
 it is nevertheless possible to bind Opa and _C_ via _OCaml_
-(This chapter contains [an example]((/manual/Hello--bindings----Binding-other-languages/Binding-C)) using a external primitive implemented in _C_,
+(This chapter contains [[an example|Hello, bindings -- Binding other languages#Binding-C]]) using a external primitive implemented in _C_,
 using the _OCaml/C_ binding)
 
-{block}[CAUTION]
-### Client/Server distribution
+**CAUTION: Client/Server distribution**
 
-When you define an external primitive, the function is available only on the
-side of the implementation. (JavaScript on the client side, _OCaml_, _C_ on the server side).
-If you do not provide both client and server sides of the implementation of the external primitive,
-it has an impact on the client/server distribution of the Opa code.
-You have to think about it before deciding to use an external binding.
-Writing a function in pure Opa gives you the guarantee that the function is available on
-both side.
-{block}
+	When you define an external primitive, the function is available only on the
+	side of the implementation. (JavaScript on the client side, _OCaml_, _C_ on the server side).
+	If you do not provide both client and server sides of the implementation of the external primitive,
+	it has an impact on the client/server distribution of the Opa code.
+	You have to think about it before deciding to use an external binding.
+	Writing a function in pure Opa gives you the guarantee that the function is available on
+	both side.
 
 Binding Ocaml and JavaScript
 ----------------------------
@@ -52,8 +50,7 @@ This part shows a complete example, including compilation command line.
     user@computer:~/$ ls
     hello_binding.opa  plugin.js  plugin.ml  Makefile
 
-##### Makefile
-file://opa_bindings_examples/Makefile
+##### [Makefile](https://github.com/MLstate/opa_bindings_examples/blob/master/Makefile)
 
 ### External implementation
 
@@ -69,11 +66,9 @@ used for simulating namespaces. Using the directive `##args` following a `##regi
 directive defining the function `stammer` in the file `plugin` will introduce
 the function named `plugin_stammer`. The use of `##args` is optional, we can write instead:
 
-##### plugin.ml
-[ocaml]file://opa_bindings_examples/plugin.ml
+##### [plugin.ml](https://github.com/MLstate/opa_bindings_examples/blob/master/plugin.ml)
 
-##### plugin.js
-[js]file://opa_bindings_examples/plugin.js
+##### [plugin.js](https://github.com/MLstate/opa_bindings_examples/blob/master/plugin.js)
 
     ##register stammer : string -> string
     function plugin_stammer(s)
@@ -135,15 +130,14 @@ Example: `jquery-1.6.1.js` becomes : `jquery_dash_1_dot_6_dot_1.js`
 
 ### Binding in Opa
 
-The [syntax](/manual/The-core-language/Foreign-function-interface) for introducing external primitives in Opa
+The [[syntax|The core language#Foreign-function-interface]] for introducing external primitives in Opa
 is `%% key %%`, referring to the `key` of the external primitive.
 
     plugin_stammer = %% plugin_stammer %%
 
-{block}[TIP]
-The keys found in the syntax are also normalized by the compiler,
-which means that calls are case insensitive, and so the following lines are equivalent:
-{block}
+**TIP: The keys found in the syntax are also normalized by the compiler,**
+
+	which means that calls are case insensitive, and so the following lines are equivalent:
 
     plugin_stammer = %%plugin.stammer%%
     plugin_stammer = %% plugin.stammer %%
@@ -153,8 +147,10 @@ which means that calls are case insensitive, and so the following lines are equi
 You can find there a simple _Opa_ application for calling either the client or the server
 side implementation of the function `stammer`, with an input for giving the argument.
 
-##### hello_bindings.opa
-[opa|fork=opa_bindings_examples]file://opa_bindings_examples/hello_bindings.opa
+##### [hello_bindings.opa](https://github.com/MLstate/opa_bindings_examples/blob/master/hello_bindings.opa)
+
+[Fork](https://github.com/MLstate/opa_bindings_examples)
+<!-- [opa|fork=opa_bindings_examples]file://opa_bindings_examples/hello_bindings.opa -->
 
 Compiling the application requires an extra argument to be passed to the _Opa_ compiler
 so that it finds the type of the external primitive, and find the
@@ -173,17 +169,19 @@ version of Opa.
     user@computer:~/$ ls
     freq.opa  freq.c  c_binding.ml  Makefile
 
-##### Makefile
-file://opa_bindings_examples/c_binding/Makefile
+##### [Makefile](https://github.com/MLstate/opa_bindings_examples/blob/master/c_binding/Makefile)
+<!-- file://opa_bindings_examples/c_binding/Makefile -->
 
-##### freq.c
-[c]file://opa_bindings_examples/c_binding/freq.c
+##### [freq.c](https://github.com/MLstate/opa_bindings_examples/blob/master/c_binding/freq.c)
+<!-- [c]file://opa_bindings_examples/c_binding/freq.c -->
 
-##### c_binding.ml
-[ocaml]file://opa_bindings_examples/c_binding/c_binding.ml
+##### [c_binding.ml](https://github.com/MLstate/opa_bindings_examples/blob/master/c_binding/c_binding.ml)
+<!-- [ocaml]file://opa_bindings_examples/c_binding/c_binding.ml -->
 
-##### freq.opa
-[opa|fork=opa_bindings_examples]file://opa_bindings_examples/c_binding/freq.opa
+##### [freq.opa](https://github.com/MLstate/opa_bindings_examples/blob/master/c_binding/freq.opa)
+
+[Fork](https://github.com/MLstate/opa_bindings_examples)
+<!-- [opa|fork=opa_bindings_examples]file://opa_bindings_examples/c_binding/freq.opa -->
 
 ### Compilation
 
@@ -199,24 +197,24 @@ Documentation
 -------------
 
 This paragraph describes the exhaustive list of directives handled by `opa-plugin-builder` in OCaml and JavaScript files.
-The [conventions adopted](/manual/The-core-language/Formal-description) to describe the syntax of theses directives are the same as the one used
+The [[conventions adopted|The core language#Formal-description]] to describe the syntax of theses directives are the same as the one used
 for describing the core language syntax.
 
 The directives are used to declare the types and values to export in Opa.
 Opa is type-checked at compile time, hence it is mandatory to declare the types of the external primitives.
 
-{block}[CAUTION]
-There is a restriction about types available in the interface between Opa and foreign implementations.
-You should keep in mind that there are differences of representation of values between languages, a fortiori between
-Opa, OCaml, and JavaScript,
-and a value passed through the register interface should most of the time be translated. For the most common types, an automatic
-projection is done by Opa (constants, bool, option). For more complex values, you will need to handle the projection
-manually, via the ServerLib //<...>
-on the server side, and the ClientLib //<...>
-on the server side.
-When you are designing a new plugin, you should keep in mind that value
-projections may be inefficient, and it often is more convenient to use primitive types only.
-{block}
+**CAUTION: **
+
+	There is a restriction about types available in the interface between Opa and foreign implementations.
+	You should keep in mind that there are differences of representation of values between languages, a fortiori between
+	Opa, OCaml, and JavaScript,
+	and a value passed through the register interface should most of the time be translated. For the most common types, an automatic
+	projection is done by Opa (constants, bool, option). For more complex values, you will need to handle the projection
+	manually, via the ServerLib //<...>
+	on the server side, and the ClientLib //<...>
+	on the server side.
+	When you are designing a new plugin, you should keep in mind that value
+	projections may be inefficient, and it often is more convenient to use primitive types only.
 
 ### General syntax
 
@@ -278,7 +276,7 @@ parameters ::=
 | ( <type-var>+ sep , )
 ```
 
-##### Syntax of arguments for [##extern-type](/manual/Hello--bindings----Binding-other-languages/External_types)
+##### Syntax of arguments for [[extern-type|Hello, bindings -- Binding other languages#External_types]]
 
 
 ```
@@ -293,7 +291,7 @@ arguments(##extern-type) ::=
 ##extern-type black
 ```
 
-##### Syntax of arguments for [##opa-type](/manual/Hello--bindings----Binding-other-languages/Opa_types)
+##### Syntax of arguments for [[opa-type|Hello, bindings -- Binding other languages#Opa_types]]
 
 ```
 arguments(##opa-type) ::=
@@ -320,10 +318,10 @@ arguments(##register) ::=
     ##register int_of_string : string -> option(int)
     ##register int_add \ `Pervasives.( + )` : int, int -> int
 
-{block}[TIP]
-_Backslash_ '*\*' can also be used to dispatch a directive on several lines if
-it does not fit on one line of source, e.g. a function using big types.
-{block}
+**TIP: **
+
+	_Backslash_ '*\*' can also be used to dispatch a directive on several lines if
+	it does not fit on one line of source, e.g. a function using big types.
 
 ##### Example:
 
@@ -352,15 +350,15 @@ Tags are needed for advanced uses only. The casual user can simply ignore them.
 
 ### About Supported Types
 
-{block}[TIP]
-Compiling OCaml plugins, _opa-plugin-builder_ will perform a type check to ensure that the functions
-defined in plugins have consistent types with respect to their registered definition.
-We are also working on a step of JavaScript validation to ensure some consistent properties (functions arities, etc.)
-{block}
+**TIP:**
+
+	Compiling OCaml plugins, _opa-plugin-builder_ will perform a type check to ensure that the functions
+	defined in plugins have consistent types with respect to their registered definition.
+	We are also working on a step of JavaScript validation to ensure some consistent properties (functions arities, etc.)
 
 ##### Example: the following definitions will generate a static error :
 
-```
+```ocaml
 ##register foo : int, int -> int
 let foo a b = a +. b
 
@@ -384,18 +382,18 @@ Before writing a new plugin, you should think about the kind of types you will n
 and the side where the values of theses types will be processed: server only, client only, or both.
 The latter case requires types to be serializable.
 
-{block}[CAUTION]
-You should also try not to use functional arguments.
-The Opa code is rewritten in CPS, and the external function are generally not in CPS.
-Opa proceed to a projection of a CPS function into a non CPS function for passing it to the external
-functional primitive, using an hint about the time needed for this function to compute.
-In general it is not possible to know statically a bound of the time needed for a functional argument to compute :
-typically, in case of an asynchronous function (e.g. with client/server I/O) you may get a runtime error when the
-external functional primitive will be executed, meaning that the response of the function is not available at
-the end of the timeout used in the projection.
-Nevertheless, if you really need to have asynchronous functional arguments, you can contact MLstate
-for a support, or browse the source code of the standard library (looking for the tag _cps-bypass_)
-{block}
+**CAUTION: **
+
+	You should also try not to use functional arguments.
+	The Opa code is rewritten in CPS, and the external function are generally not in CPS.
+	Opa proceed to a projection of a CPS function into a non CPS function for passing it to the external
+	functional primitive, using an hint about the time needed for this function to compute.
+	In general it is not possible to know statically a bound of the time needed for a functional argument to compute :
+	typically, in case of an asynchronous function (e.g. with client/server I/O) you may get a runtime error when the
+	external functional primitive will be executed, meaning that the response of the function is not available at
+	the end of the timeout used in the projection.
+	Nevertheless, if you really need to have asynchronous functional arguments, you can contact MLstate
+	for a support, or browse the source code of the standard library (looking for the tag _cps-bypass_)
 
 #### Automatic projections
 
@@ -405,7 +403,7 @@ is to manipulated OCaml values using a special set of macros and function (`CAML
 to use a manual projection of values between the two languages, e.g. using _Val_int_ for building an OCaml int
 from a C int, etc.
 
-```
+```ocaml
 value add_ocaml_int(value a, value b)
 {
   int ia, ib;
@@ -424,7 +422,7 @@ types allowed in the interface between Opa and foreign languages.
 
 Let's see an example:
 
-```
+```ocaml
 (*
   In the ServerLib, we have the following manipulation of int values :
 
@@ -445,7 +443,7 @@ OCaml ints and Opa ints.
 
 Now, we will save the code into the file `int.ml`, try to register this function and building an Opa plugin.
 
-```
+```ocaml
 ##register add : int, int -> int
 let add a b =
   let ia = ServerLib.unwrap_int a in
@@ -456,7 +454,7 @@ let add a b =
 
 Let's try to compile it:
 
-```{.sh}
+```sh
 user@computer:~/$ opa-plugin-builder int.ml -o int
 > File "intMLRuntime.ml", line 1, characters 0-1:
 > Error: The implementation intMLRuntime.ml
@@ -480,7 +478,7 @@ you want to use it in Opa, so you will need to projects values. To avoid this, _
 the code and inserts the projections, unless you specify in the interface that you are explictly manipulating
 opa values, and want to handle the projection yourself:
 
-```
+```ocaml
 ##register add : opa[int], opa[int] -> opa[int]
 let add a b =
   let ia = ServerLib.unwrap_int a in
@@ -489,25 +487,24 @@ let add a b =
   ServerLib.wrap_int ic
 ```
 
-```{.sh}
+```sh
 user@computer:~/$ opa-plugin-builder int.ml -o int
 # compilation is successfull
 ```
 
-```
+```ocaml
 ##register add : int, int -> int
 let add a b = a + b
 ```
 
-```{.sh}
+```sh
 user@computer:~/$ opa-plugin-builder int.ml -o int
 # compilation is successfull
 ```
 
-{block}[TIP]
-If the version of the compiler knows that some types have the same representation in Opa or in Ocaml,
-projections will not be generated.
-{block}
+**TIP: **
+	If the version of the compiler knows that some types have the same representation in Opa or in Ocaml,
+	projections will not be generated.
 
 #### Representation of values
 
@@ -558,9 +555,9 @@ Nevertheless, it is possible to define a common API on the client and the server
 and providing explicit (de)serialization functions to make types available
 on both side, and able to travel from one side to the other.
 
-{block}[TIP]
-In the standard library, low level arrays are implemented using extern-type definitions.
-{block}
+**TIP: **
+
+	In the standard library, low level arrays are implemented using extern-type definitions.
 
 #### Complete example using external types
 
@@ -570,14 +567,14 @@ This example shows how to use the module `Big_int` of the _OCaml_ standard libra
     user@computer:~/$ ls
     bigint.ml  bigint.opa  Makefile
 
-##### Makefile
-file://opa_bindings_examples/external_types/Makefile
+##### [Makefile](https://github.com/MLstate/opa_bindings_examples/blob/master/external_types/Makefile)
+<!-- file://opa_bindings_examples/external_types/Makefile -->
 
-##### bigint.ml
-file://opa_bindings_examples/external_types/bigint.ml
+##### [bigint.ml](https://github.com/MLstate/opa_bindings_examples/blob/master/external_types/bigint.ml)
+<!-- file://opa_bindings_examples/external_types/bigint.ml -->
 
-##### bigint.opa
-file://opa_bindings_examples/external_types/bigint.opa
+##### [bigint.opa](https://github.com/MLstate/opa_bindings_examples/blob/master/external_types/bigint.opa)
+<!-- file://opa_bindings_examples/external_types/bigint.opa -->
 
 [[Opa_types]]
 ### Opa types
@@ -587,20 +584,20 @@ The purpose of Opa types is to create or to wander Opa structures in the externa
 
 This is needed when you want to return or to take in argument complex values.
 
-{block}[TIP]
-For people familiar with C/Ocaml bindings, the manipulation of opa values using the server_lib or the client_lib
-correspond to the macro CAMLparam, CAMLreturn, Store_field, etc.
-{block}
+**TIP: **
 
-//[[client_lib]]
-//#### ClientLib
-//Coming soon...
-// TODO!
+	For people familiar with C/Ocaml bindings, the manipulation of opa values using the server_lib or the client_lib
+	correspond to the macro CAMLparam, CAMLreturn, Store_field, etc.
 
-//[[server_lib]]
-//#### ServerLib
-//Coming soon...
-// TODO!
+<!-- //[[client_lib]] -->
+<!-- //#### ClientLib -->
+<!-- //Coming soon... -->
+<!-- // TODO! -->
+
+<!-- //[[server_lib]] -->
+<!-- //#### ServerLib -->
+<!-- //Coming soon... -->
+<!-- // TODO! -->
 
 #### Complete example using Opa types manipulation
 
@@ -614,23 +611,23 @@ For compiling the example you need:
 -ndbm dev library;
 -ndbm OCaml binding.
 
-{block}[CAUTION]
-This example is of course heretic because _Opa_ has its own database.
-The purpose is to take benefits of a small example to show that you can really extend _Opa_
-as much as you want using _OCaml_ bindings (ndbm is implemented originally in C).
-{block}
+**CAUTION: **
+
+	This example is of course heretic because _Opa_ has its own database.
+	The purpose is to take benefits of a small example to show that you can really extend _Opa_
+	as much as you want using _OCaml_ bindings (ndbm is implemented originally in C).
 
     user@computer:~/$ ls
     dbm.ml  dbm.opa  Makefile
 
-##### Makefile
-file://opa_bindings_examples/opa_types/Makefile
+##### [Makefile](https://github.com/MLstate/opa_bindings_examples/blob/master/opa_types/Makefile)
+<!-- file://opa_bindings_examples/opa_types/Makefile -->
 
-##### dbm.ml
-file://opa_bindings_examples/opa_types/dbm.ml
+##### [dbm.ml](https://github.com/MLstate/opa_bindings_examples/blob/master/opa_types/dbm.ml)
+<!-- file://opa_bindings_examples/opa_types/dbm.ml -->
 
-##### dbm.opa
-[opa|fork=opa_bindings_examples]file://opa_bindings_examples/opa_types/dbm.opa
+##### [dbm.opa](https://github.com/MLstate/opa_bindings_examples/blob/master/opa_types/dbm.opa)
+<!-- [opa|fork=opa_bindings_examples]file://opa_bindings_examples/opa_types/dbm.opa -->
 
 ### Exercise
 Add a primitive which return a opa-list of entries, and add a button to show all entries of the database.
