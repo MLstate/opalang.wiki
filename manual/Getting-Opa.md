@@ -174,7 +174,7 @@ The package you installed provides two Opa modes, one for Emacs and one for Vim.
 
 On Mac OS X, either you're using Aquamacs and the package installation took care of it, or you should add the following line to your configuration file (which might be `~/.emacs`).
 
-```{.lisp}
+```lisp
 (autoload 'opa-classic-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-mode.el" "OPA CLASSIC editing mode." t)
 (autoload 'opa-js-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-js-mode.el" "OPA JS editing mode." t)
 (add-to-list 'auto-mode-alist '("\\.opa$" . opa-js-mode))
@@ -184,7 +184,7 @@ On Mac OS X, either you're using Aquamacs and the package installation took care
 
 On Linux, add the following lines to your configuration file:
 
-```{.lisp}
+```lisp
 (autoload 'opa-js-mode "/usr/share/opa/emacs/opa-js-mode.el" "OPA JS editing mode." t)
 (autoload 'opa-classic-mode "/usr/share/opa/emacs/opa-mode.el" "OPA CLASSIC editing mode." t)
 (add-to-list 'auto-mode-alist '("\\.opa$" . opa-js-mode)) ;; <-- Set the default mode here
