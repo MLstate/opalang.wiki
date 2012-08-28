@@ -17,7 +17,7 @@ Server.start(Server.http,
 * Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
 * Run with: `./hello.js`
 * (You can also combine the two above steps with: `opa hello.opa --`)
-* Test by opening [http://localhost:8080](http://localhost:8080) in your browser.
+* Test by opening http://localhost:8080 in your browser.
 
 The language
 ============
@@ -134,7 +134,7 @@ Strings are primitive types in Opa.
 
 String literals are constructed using double quotes `"..."`. Please note that single quotes `'...'` are **not allowed** for strings in Opa.
 
-```opa 
+```opa
 string s = "This is a string"
 ```
 
