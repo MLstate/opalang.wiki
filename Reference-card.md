@@ -18,7 +18,7 @@ Server.start(Server.http,
 4. Run with: `./hello.js`
 5. Test by opening http://localhost:8080 in your browser.
 
-[Tip]: You can also combine the two above steps with: `opa hello.opa --`
+[Tip] You can also combine steps 3 and 4 with: `opa hello.opa --`
 
 The language
 ============
