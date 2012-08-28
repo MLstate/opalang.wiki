@@ -3,8 +3,8 @@ Getting started
 
 Your first Opa program:
 
-* Get Opa from [its web-page](http://opalang.org/get.xmlt).
-* In `hello.opa` write:
+1. Get Opa from [its web-page](http://opalang.org/get.xmlt).
+2. In `hello.opa` write:
 
 ```opa
 Server.start(Server.http,
@@ -14,10 +14,11 @@ Server.start(Server.http,
 )
 ```
 
-* Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
-* Run with: `./hello.js`
-* (You can also combine the two above steps with: `opa hello.opa --`)
-* Test by opening http://localhost:8080 in your browser.
+3. Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
+4. Run with: `./hello.js`
+5. Test by opening http://localhost:8080 in your browser.
+
+[Tip]: You can also combine the two above steps with: `opa hello.opa --`
 
 The language
 ============
