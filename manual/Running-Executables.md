@@ -1,17 +1,17 @@
 Running Executables
 ===================
 
-//
-// About this chapter:
-//   Main author:  ?
-//   Paired author:?
-//
-//   Topics:
-//   - The compiler
-//   - Launching and configuring applications
-//   - Launching and configuring distributed stuff
-//   - External tools (e.g. db recovery, db tool, xml import/export, opadoc)
-//
+<!-- // -->
+<!-- // About this chapter: -->
+<!-- //   Main author:  ? -->
+<!-- //   Paired author:? -->
+<!-- // -->
+<!-- //   Topics: -->
+<!-- //   - The compiler -->
+<!-- //   - Launching and configuring applications -->
+<!-- //   - Launching and configuring distributed stuff -->
+<!-- //   - External tools (e.g. db recovery, db tool, xml import/export, opadoc) -->
+<!-- // -->
 
 The compiler : opa
 ------------------
@@ -37,9 +37,9 @@ Same example:
 
     user@computer:~/$ ls
     foo.opa
-    
+
     user@computer:~/$ opa foo.opa
-    
+
     user@computer:~/$ ls
     foo.exe  _build  foo.opa  foo.opx
 
@@ -62,14 +62,13 @@ and these opx files are linked with all OPA applications.
 The linking is the final step in the build process. This produces an standalone executable from
 given previously compiled _opx_ files.
 
-{block}[TIP]
-##### About linking
-It is possible to give some opa file for the linking.
-In this case, they are considered to be all regrouped in the same package.
-This can be used for a quick prototyping, and small applications, but
-this practice is discouraged for medium and big applications. Use rather
-autobuild mode (default) or link only packages previously compiled (_opx_)
-{block}
+**TIP: About linking**
+
+	It is possible to give some opa file for the linking.
+	In this case, they are considered to be all regrouped in the same package.
+	This can be used for a quick prototyping, and small applications, but
+	this practice is discouraged for medium and big applications. Use rather
+	autobuild mode (default) or link only packages previously compiled (_opx_)
 
 #### Example
 
@@ -77,21 +76,21 @@ Example:
 
     user@computer:~/$ ls
     foo.opa
-    
+
     user@computer:~/$ cat foo.opa
     package foo
     do print("this is foo.opa\n")
-    
+
     user@computer:~/$ opa -c foo.opa
-    
+
     user@computer:~/$ ls
     foo.opa  foo.opx
-    
+
     user@computer:~/$ opa -l foo.opx
-    
+
     user@computer:~/$ ls
     a.exe  _build  foo.opa  foo.opx
-    
+
     user@computer:~/$ ./a.exe
     this is foo.opa
 
@@ -138,15 +137,15 @@ For more details about your specific opa version, use _opa --help_
 {| --autocompile | none     | High-level mode, compile every package, but do not link at end, for building e.g. shared opa libraries |}
 {table}
 
-// Other options
-// +++++++++++++
+<!-- // Other options -->
+<!-- // +++++++++++++ -->
 
-// TODO!
+<!-- // TODO! -->
 
-// Common errors
-// ^^^^^^^^^^^^^
+<!-- // Common errors -->
+<!-- // ^^^^^^^^^^^^^ -->
 
-// TODO!
+<!-- // TODO! -->
 
 ### Warnings
 
@@ -180,34 +179,33 @@ constructions. So, the name of this subclass for the command line is _coding.dep
 
 A property set to a class is applied to all children of the class. For example, _--warn-error coding_ implies _--warn-error coding.deprecated_
 
-{block}[TIP]
-##### About the root warning class
-All warning classes have a common ancestor named _root_, this is the root of the tree.
-You can use e.g. _--warn-error root_ for enabling all warnings
-as errors. Although this is the root of the tree, the name 'root'
-does not appear in each warning class name (this is the only exception)
-{block}
+**TIP: About the root warning class**
+
+	All warning classes have a common ancestor named _root_, this is the root of the tree.
+	You can use e.g. _--warn-error root_ for enabling all warnings
+	as errors. Although this is the root of the tree, the name 'root'
+	does not appear in each warning class name (this is the only exception)
 
 Example:
 
     user@computer:~/$ ls
     foo.opa
-    
+
     user@computer:~/$ cat foo.opa
     f(x) = 0
-    
+
     user@computer:~/$ opa foo.opa
     Warning unused
     File "foo.opa", line 1, characters 2-3, (1:2-1:3 | 2-3)
       Unused variable x.
-    
+
     user@computer:~/$ opa --no-warn unused foo.opa
-    
+
     user@computer:~/$ opa --warn-error unused foo.opa
     Warning unused
     File "foo.opa", line 1, characters 2-3, (1:2-1:3 | 2-3)
       Unused variable x.
-    
+
     Error
     Fatal warning: 'unused'
 
@@ -233,10 +231,10 @@ Argument should be :
 * opa files directly ;
 * directories containing opa files
 
-{block}[CAUTION]
-_api_ files are not given in the command line of _opadoc_, but found automatically near _opa_ files
-or in the given directories
-{block}
+**CAUTION: **
+
+	_api_ files are not given in the command line of _opadoc_, but found automatically near _opa_ files
+	or in the given directories
 
 ### Output
 
@@ -264,52 +262,52 @@ packages, etc.
 
     user@computer:~/$ ls
     bar  foo.opa
-    
+
     user@computer:~/$ ls bar
     bar.opa
-    
+
     user@computer:~/$ opa --api bar/bar.opa foo.opa
-    
+
     user@computer:~/$ ls
     bar  foo.api  foo.opa  foo.exe
-    
+
     user@computer:~/$ ls bar
     bar.api  bar.opa
-    
+
     user@computer:~/$ opadoc foo.opa bar -o doc
-    
+
     user@computer:~/$ open doc/index.html
 
-// Common errors
-// ^^^^^^^^^^^^^
+<!-- // Common errors -->
+<!-- // ^^^^^^^^^^^^^ -->
 
-// TODO!
+<!-- // TODO! -->
 
-// Syntax of comments
-// ^^^^^^^^^^^^^^^^^^
+<!-- // Syntax of comments -->
+<!-- // ^^^^^^^^^^^^^^^^^^ -->
 
-// TODO!
+<!-- // TODO! -->
 
-// opa-plugin-builder TODO!
+<!-- // opa-plugin-builder TODO! -->
 
-// Coming soon...
+<!-- // Coming soon... -->
 
-////
+<!-- //// -->
 
-//Arguments, input
-//Output
-//Options
-//Common errors
-//Warnings
-//[|opa_plugin_browser|]
-//opa-plugin-browser
-//Coming soon...
-//Arguments, input
-//Output
-//Options
-//Common errors
-//Warnings
-////
+<!-- //Arguments, input -->
+<!-- //Output -->
+<!-- //Options -->
+<!-- //Common errors -->
+<!-- //Warnings -->
+<!-- //[|opa_plugin_browser|] -->
+<!-- //opa-plugin-browser -->
+<!-- //Coming soon... -->
+<!-- //Arguments, input -->
+<!-- //Output -->
+<!-- //Options -->
+<!-- //Common errors -->
+<!-- //Warnings -->
+<!-- //// -->
 
 ### Opa applications, at run-time
 
@@ -320,22 +318,22 @@ This section details the use of applications built with Opa, including:
 - network administration;
 - environment variables.
 
-///////////////////////////////////////////////
-// Main editor for this section: Louis Gesbert
-///////////////////////////////////////////////
+<!-- /////////////////////////////////////////////// -->
+<!-- // Main editor for this section: Louis Gesbert -->
+<!-- /////////////////////////////////////////////// -->
 
-//////////////////////////////////////////////////////
-// If an item spans several sections, please provide
-// hyperlinks, e.g. type definitions have both a syntax
-// and a more complete definition on the corresponding
-// section
-//////////////////////////////////////////////////////
+<!-- ////////////////////////////////////////////////////// -->
+<!-- // If an item spans several sections, please provide -->
+<!-- // hyperlinks, e.g. type definitions have both a syntax -->
+<!-- // and a more complete definition on the corresponding -->
+<!-- // section -->
+<!-- ////////////////////////////////////////////////////// -->
 
-//////////////////////////////////////////////////////
-// If an item is considered experimental and may or may
-// not survive to future versions, please label it using
-// an Admonition block with style [CAUTION]
-//////////////////////////////////////////////////////
+<!-- ////////////////////////////////////////////////////// -->
+<!-- // If an item is considered experimental and may or may -->
+<!-- // not survive to future versions, please label it using -->
+<!-- // an Admonition block with style [CAUTION] -->
+<!-- ////////////////////////////////////////////////////// -->
 
 ### Accessing privileged system resources
 
@@ -372,9 +370,9 @@ We also log any change to the application logs.
 
 Of course, the file is never saved back into the executable. You'll need recompilation for this kind of thing.
 
-//### Index of command-line arguments
-//- <runtime_arg_debug_editable_js,     --debug-editable-js>
-//- <runtime_arg_debug_editable_css,    --debug-editable-css>
-//- <runtime_arg_debug_editable_file,   --debug-editable-file>
-//- <runtime_arg_debug_editable_all,    --debug-editable-all>
-//- <runtime_arg_debug_list_resources,  --debug-list-resources>
+<!-- //### Index of command-line arguments -->
+<!-- //- <runtime_arg_debug_editable_js,     --debug-editable-js> -->
+<!-- //- <runtime_arg_debug_editable_css,    --debug-editable-css> -->
+<!-- //- <runtime_arg_debug_editable_file,   --debug-editable-file> -->
+<!-- //- <runtime_arg_debug_editable_all,    --debug-editable-all> -->
+<!-- //- <runtime_arg_debug_list_resources,  --debug-list-resources> -->
