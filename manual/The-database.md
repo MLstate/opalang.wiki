@@ -246,7 +246,7 @@ way to write to a path, but since Opa 0.9.0 there are more ways to update them.
 ### Set/Map updating
 
 The values stored inside database sets and maps can be updated as above.
-The difference is how we access the elements (more details in the [querying section](/manual/The-database/Querying)).
+The difference is how we access the elements (more details in the [[querying section|The database#Querying]]).
 Furthermore updates can operates on several paths.
 
     //Increment the field y of the record stored at position 9 of imap
