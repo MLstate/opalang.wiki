@@ -1,16 +1,16 @@
 The core language
 =================
 
-//
-// About this chapter:
-//   Main author:  ?
-//   Paired author:?
-//
-//   Topics:
-//   - Full syntax
-//   - The database
-//   - Key functions of the standard library
-//
+<!-- // -->
+<!-- // About this chapter: -->
+<!-- //   Main author:  ? -->
+<!-- //   Paired author:? -->
+<!-- // -->
+<!-- //   Topics: -->
+<!-- //   - Full syntax -->
+<!-- //   - The database -->
+<!-- //   - Key functions of the standard library -->
+<!-- // -->
 
 While Opa empowers developers with numerous technologies, Opa is first and
 foremost a programming language. For clarity, the features of the language are
@@ -40,7 +40,7 @@ Opa accepts standard C/C++/Java/JavaScript-style comments:
 
 ###### Comments
 
-```
+```opa
 // one line comment
 /*
   multi line comment
@@ -67,17 +67,16 @@ document. Documentation takes the place for special comments, starting with `/**
     **/
     function zero(){ 0 }
 
-{block}[CAUTION]
-###### In progress
-(Soon, a hyperlink to the corresponding chapter)
-{block}
+**CAUTION: In progress**
 
-// TODO TODO The syntax of document comment is described <opadoc, here>
-Ill-formed documentation comments do not break the compilation, they only break the documentation.
+	(Soon, a hyperlink to the corresponding chapter)
+
+<!-- // TODO TODO The syntax of document comment is described <opadoc, here> -->
+<!-- Ill-formed documentation comments do not break the compilation, they only break the documentation. -->
 
 Basic datatypes
 ---------------
-// no need to talk about char I think
+<!-- // no need to talk about char I think -->
 Opa has 3 basic datatypes: strings, integers and floating point numbers.
 
 ### Integers
@@ -247,13 +246,13 @@ At toplevel, you can define an identifier with the following syntax:
     `hello` = "hello"
     _z12 = 1+2
 
-{block}[TIP]
-The compiler will warn you when you define a variable but never use it. The only
-exception is for variables whose name begins with `_`, in which case the
-compiler assumes that the variable is named only for documentation purposes.
-As a consequence, you will also be warned if you use variables starting with `_`.
-And for code generation, preprocessing or any use for which you don't want warnings, you can use variables starting with `__`.
-{block}
+**TIP: **
+
+	The compiler will warn you when you define a variable but never use it. The only
+	exception is for variables whose name begins with `_`, in which case the
+	compiler assumes that the variable is named only for documentation purposes.
+	As a consequence, you will also be warned if you use variables starting with `_`.
+	And for code generation, preprocessing or any use for which you don't want warnings, you can use variables starting with `__`.
 
 Of course, local identifiers can be defined too, and they are visible in the following expression:
 
@@ -293,14 +292,13 @@ In Opa, functions are regular values. As such, the follow the same naming rules 
     // you can write functions in a currified way concisely:
     function f(x)(y){ x + y + 1 }
 
-{block}[CAUTION]
-Note that there _must_ be no space between the function name and its parameters,
-and no spaces between the function expression and its arguments.
+**CAUTION: **
+
+	Note that there _must_ be no space between the function name and its parameters,
+	and no spaces between the function expression and its arguments.
 
     function f (){ ... } // WARNING: parsed as an anonymous function which return a value of type f
     x = f () // NOT VALID: parse error
-
-{block}
 
 ### Partial applications
 
@@ -310,13 +308,13 @@ From a function with N arguments, we may derive a function with less arguments b
     add1 = add(1,_) // which means function add1(y){ add(1,y) }
     x = add1(2) // x is 3
 
-{block}[CAUTION]
-Side effects of the arguments are computed at the site and time of partial application,
+**CAUTION: **
+
+	Side effects of the arguments are computed at the site and time of partial application,
 not each time the function is called:
 
     add1 = add(loop(), _) // this loops right now
                           // not when calling add1
-{block}
 
 [[underscore]]
 All the underscores of a call are regrouped to form the parameters of a unique function
@@ -386,13 +384,13 @@ by the priority of operators, slower operators first.
 {| *  /               | left          |}
 {table}
 
-{block}[CAUTION]
-You cannot put white space as you wish around operators:
+**CAUTION: **
+
+	You cannot put white space as you wish around operators:
 
     x = 1 - 2 // works because you have whitespace before and after the operator
     x = 1-2 // works because you have no whitespace before and no white space after
     x = 1 -2 // NOT VALID: parsed a unary minus
-{block}
 
 Type coercions
 --------------
@@ -468,9 +466,9 @@ This will work just fine, because this is reordered into:
 
 where you have no more recursion.
 
-{block}[CAUTION]
-Since the content of a module is recursive, it is not guaranteed that the content of a module is executed in the order of the source.
-{block}
+**CAUTION: **
+
+	Since the content of a module is recursive, it is not guaranteed that the content of a module is executed in the order of the source.
 
 Sequencing computations
 -----------------------
@@ -487,8 +485,6 @@ In a block if an expression is not binded and if not the last expression, this e
       println("Aww...");
       1
     }
-
-
 
 Datastructures manipulation and flow control
 --------------------------------------------
@@ -539,15 +535,15 @@ The specific case of pattern matching on boolean can be abreviated using a stand
     case {false} : println("That's what I thought!")
     }
 
-{block}[TIP]
-The same way that `f(x,_)` means ([roughly](/manual/The-core-language/Functions/underscore)) `function(y){ f(x,y) }`,
-`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
+**TIP: **
+
+	The same way that `f(x,_)` means ([roughly](/manual/The-core-language/Functions/underscore)) `function(y){ f(x,y) }`,
+	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
 when combined with higher order:
 
     l = [(1,2,3),(4,5,6)]
     l2 = List.map(_.f3,l) // extract the third elements of the tuples of l
                           // ie [3,6]
-{block}
 
 [[pattern]]
 ### Patterns
@@ -589,9 +585,9 @@ The rules of pattern-matching are simple:
 - a value matches a `or` pattern is one of the value matches one of the two sub patterns;
 - in all other cases, the matching fails.
 
-{block}[CAUTION]
-###### Pattern-matching does not test for equality
-Consider the following extract:
+**CAUTION: Pattern-matching does not test for equality**
+
+	Consider the following extract:
 
     x = 1
     y = 2
@@ -600,10 +596,10 @@ Consider the following extract:
     default : println("Or not")
     }
 
-You may expect this code to print result "Or not". This is, however, not what
-happens. As mentioned in the definition of matching rules, pattern `x` matches
-_any value_ and binds the result to identifier `x`. In other words, this extract
-is equivalent to
+	You may expect this code to print result "Or not". This is, however, not what
+	happens. As mentioned in the definition of matching rules, pattern `x` matches
+	_any value_ and binds the result to identifier `x`. In other words, this extract
+	is equivalent to
 
     x = 1
     y = 2
@@ -612,10 +608,9 @@ is equivalent to
     default : println("Or not")
     }
 
-If executed, this would therefore print "Hey, 1=2". Note that, in this case,
-the compiler will reject the program because it notices that the two patterns
-test for the same case, which is clearly an error.
-{block}
+	If executed, this would therefore print "Hey, 1=2". Note that, in this case,
+	the compiler will reject the program because it notices that the two patterns
+	test for the same case, which is clearly an error.
 
 A few examples:
 
@@ -635,18 +630,19 @@ A few examples:
       }
     }
 
-{block}[WARNING]
-At the time of this writing, support for `or` patterns is only partial.
-It can only be used at the toplevel of the patterns, and it duplicates the expression on the right hand side.
-{block}
+**WARNING: **
 
-{block}[WARNING]
-At the time of this writing, support for `as` patterns is only partial.
-In particular, it cannot be put around open records, although this should be available soon.
-{block}
+	At the time of this writing, support for `or` patterns is only partial.
+	It can only be used at the toplevel of the patterns, and it duplicates the expression on the right hand side.
 
-{block}[WARNING]
-A pattern cannot contain an expression:
+**WARNING: **
+
+	At the time of this writing, support for `as` patterns is only partial.
+	In particular, it cannot be put around open records, although this should be available soon.
+
+**WARNING: **
+
+	A pattern cannot contain an expression:
 
     function is_zero(x){ // works fine
       match(x){
@@ -665,10 +661,10 @@ A pattern cannot contain an expression:
     }
     // does not work because the pattern defines zero
     // it does not check that the x is equal to zero
-{block}
 
-{block}[CAUTION]
-You cannot put the same variable several times in the same pattern:
+**CAUTION: **
+
+	You cannot put the same variable several times in the same pattern:
 
     function on_the_diagonal(position){
       match(position){
@@ -682,59 +678,58 @@ You cannot put the same variable several times in the same pattern:
     function on_the_diagonal(position){
       position.x == position.y
     }
-{block}
 
-//Loops
-//-----
-//
-//TODO Rudy - Where are we about loops?
-//
-//At this stage, you may wonder about how to write loops, iterators, etc. in Opa.
-//
-//Surprisingly, Opa does not offer a specific syntax for loops. Rather, Opa offers _function loops_
-//as part of the standard library.
-//
-//    // printing a chain 10 times
-//    // repeat has type : int, (-> void) -> void
-//    do repeat(10,(-> println("Hello!")))
-//
-//    // printing the integer for 1 to 10
-//    // inrange has type int, int, (int -> void) -> void
-//    do inrange(1,10,(i -> println("{i}")))
-//
-//    // summing integer starting from 1 until the sum is greater than 50
-//    // while has type: 'state, ('state -> ('state, bool)) -> 'state
-//    ~{sum ...} =  // we only return the sum, ie the first field of the pair
-//       while({sum=0 i=1},
-//             (~{sum i} ->
-//                sum = sum + i
-//                i = i + 1
-//                ~{sum i}, (sum <= 50)))
-//
-//    // the same function with the for function
-//    // for has type: 'state, ('state -> 'state), ('state -> bool) -> 'state
-//    ~{sum ...} =
-//      for(
-//        {sum=0 i=1}, // the initial state
-//        (~{sum i} -> {sum=sum+i i=i+1}), // the function that computes the next state
-//        (~{sum ...} -> sum <= 50) // the function that tells if we should continue
-//      )
-//
-//    /* the equivalent with an imperative syntax:
-//    sum = 0
-//
-//    for (i = 1; sum <= 50; i=i+1) {
-//        sum=sum+i
-//    }
-//    */
-//
-//In the above,
-//- assignments `sum=0; i=1` correspond to the record `{sum=0 i=1}` above;;
-//- the body of the loop  `sum=sum+i; i=i+1` corresponds to the function `~{sum i} -> {sum=sum+i; i=i+1}`;
-//- the loop condition `sum <= 50` corresponds to `~{sum ...} -> sum <= 50`.
-//
-//Additional loop functions may be easily created, either by building them from
-//these functions, or through <recursion>.
+<!-- //Loops -->
+<!-- //----- -->
+<!-- // -->
+<!-- //TODO Rudy - Where are we about loops? -->
+<!-- // -->
+<!-- //At this stage, you may wonder about how to write loops, iterators, etc. in Opa. -->
+<!-- // -->
+<!-- //Surprisingly, Opa does not offer a specific syntax for loops. Rather, Opa offers _function loops_ -->
+<!-- //as part of the standard library. -->
+<!-- // -->
+<!-- //    // printing a chain 10 times -->
+<!-- //    // repeat has type : int, (-> void) -> void -->
+<!-- //    do repeat(10,(-> println("Hello!"))) -->
+<!-- // -->
+<!-- //    // printing the integer for 1 to 10 -->
+<!-- //    // inrange has type int, int, (int -> void) -> void -->
+<!-- //    do inrange(1,10,(i -> println("{i}"))) -->
+<!-- // -->
+<!-- //    // summing integer starting from 1 until the sum is greater than 50 -->
+<!-- //    // while has type: 'state, ('state -> ('state, bool)) -> 'state -->
+<!-- //    ~{sum ...} =  // we only return the sum, ie the first field of the pair -->
+<!-- //       while({sum=0 i=1}, -->
+<!-- //             (~{sum i} -> -->
+<!-- //                sum = sum + i -->
+<!-- //                i = i + 1 -->
+<!-- //                ~{sum i}, (sum <= 50))) -->
+<!-- // -->
+<!-- //    // the same function with the for function -->
+<!-- //    // for has type: 'state, ('state -> 'state), ('state -> bool) -> 'state -->
+<!-- //    ~{sum ...} = -->
+<!-- //      for( -->
+<!-- //        {sum=0 i=1}, // the initial state -->
+<!-- //        (~{sum i} -> {sum=sum+i i=i+1}), // the function that computes the next state -->
+<!-- //        (~{sum ...} -> sum <= 50) // the function that tells if we should continue -->
+<!-- //      ) -->
+<!-- // -->
+<!-- //    /* the equivalent with an imperative syntax: -->
+<!-- //    sum = 0 -->
+<!-- // -->
+<!-- //    for (i = 1; sum <= 50; i=i+1) { -->
+<!-- //        sum=sum+i -->
+<!-- //    } -->
+<!-- //    */ -->
+<!-- // -->
+<!-- //In the above, -->
+<!-- //- assignments `sum=0; i=1` correspond to the record `{sum=0 i=1}` above;; -->
+<!-- //- the body of the loop  `sum=sum+i; i=i+1` corresponds to the function `~{sum i} -> {sum=sum+i; i=i+1}`; -->
+<!-- //- the loop condition `sum <= 50` corresponds to `~{sum ...} -> sum <= 50`. -->
+<!-- // -->
+<!-- //Additional loop functions may be easily created, either by building them from -->
+<!-- //these functions, or through <recursion>. -->
 
 Parser
 ------
@@ -781,8 +776,9 @@ And the basic subrule is one of:
              // can be escaped
     ( <parser_expression> ) // an anonymous parser
 
-{block}[CAUTION]
-Putting parentheses around a parser can change the type of the parenthesized parsers:
+**CAUTION: **
+
+	Putting parentheses around a parser can change the type of the parenthesized parsers:
 
     parser{
       case x=.* : ... // x as type list(Unicode.character)
@@ -791,9 +787,8 @@ Putting parentheses around a parser can change the type of the parenthesized par
       case x=(.*) -> ... // x has type text
     }
 
-This is because the default value of a parenthesized expression is the text parsed.
-This is the only way of getting the text that was matched by a subrule.
-{block}
+	This is because the default value of a parenthesized expression is the text parsed.
+	This is the only way of getting the text that was matched by a subrule.
 
 A way to use a parser (like `sign_of_integer`) to parse a string is to write:
 
@@ -924,9 +919,9 @@ Inside the import statement, you can have shell-style brace and glob expansion:
 
     import graph.{traversal,components}, somelib.*
 
-{block}[TIP]
-The compiler will warn you whenever you import a non existing package, or if one of the alternatives of a brace expansion matches nothing, or a if a glob expansion matches nothing.
-{block}
+**TIP: **
+
+	The compiler will warn you whenever you import a non existing package, or if one of the alternatives of a brace expansion matches nothing, or a if a glob expansion matches nothing.
 
 Beware that the toplevel is common to all packages.
 As a consequence, it is advised to define packages that export only modules, without other toplevel values.
@@ -934,7 +929,7 @@ As a consequence, it is advised to define packages that export only modules, wit
 Type expressions
 ----------------
 
-Type expressions are used in [type annotations](/manual/The-core-language/Type-coercions), and in [type definitions](/manual/The-core-language/Type-definitions).
+Type expressions are used in [[type annotations|The core language#Type-coercions]], and in [[type definitions|The core language#Type-definitions]].
 
 ### Basic types
 
@@ -971,7 +966,7 @@ simply unions of record types:
 
 ### Type names
 
-Types can be given [names](/manual/The-core-language/Type-definitions), and of course you can refer to names in expressions:
+Types can be given [[names|The core language#Type-definitions]], and of course you can refer to names in expressions:
 
     list(int) x = [1] // the parameters of a type are written just like a function call
     bool x = 1 // except that when there is no parameter, you don't write empty parentheses
@@ -1052,7 +1047,7 @@ Formal description
 
 This syntax recapitulates the syntactic constructs of the language.
 
-//[|grammar_conventions|]
+<!-- //[|grammar_conventions|] -->
 ### Conventions
 
 The following conventions are adopted to describe the grammar.
