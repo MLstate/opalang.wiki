@@ -2,8 +2,6 @@
 
 ## Errors on startup
 
-----
-
 I have this error when I start my application:
 
 ```
