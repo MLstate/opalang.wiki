@@ -994,15 +994,27 @@ Server.start(Server.http, {dispatch: start})
 
 External APIs
 -------------
-![^MongoDB (stdlib.apis.mongo)^]{/package/stdlib.apis.mongo}(http://doc.opalang.org/resources/img/api-mongodb.jpg)
-![^CouchDB (stdlib.apis.couchdb)^]{/package/stdlib.apis.couchdb}(http://doc.opalang.org/resources/img/api-couchdb.jpg)
-![^Dropbox (stdlib.apis.dropbox)^]{/package/stdlib.apis.dropbox}(http://doc.opalang.org/resources/img/api-dropbox.jpg)
-![^Facebook (stdlib.apis.facebook)^]{/package/stdlib.apis.facebook}(http://doc.opalang.org/resources/img/api-facebook.jpg)
-![^GitHub (stdlib.apis.github)^]{/package/stdlib.apis.github}(http://doc.opalang.org/resources/img/api-github.jpg)
-![^Twitter (stdlib.apis.twitter)^]{/package/stdlib.apis.twitter}(http://doc.opalang.org/resources/img/api-twitter.jpg)
-![^Google Maps (stdlib.apis.gmaps)^]{/package/stdlib.apis.gmaps}(http://doc.opalang.org/resources/img/api-google-maps.jpg)
-![^IRC (stdlib.apis.irc)^]{/package/stdlib.apis.irc}(http://doc.opalang.org/resources/img/api-irc.jpg)
-![^OAuth (stdlib.apis.oauth)^]{/package/stdlib.apis.oauth}(http://doc.opalang.org/resources/img/api-oauth.jpg)
-![^RDF (stdlib.apis.rdf)^]{/package/stdlib.apis.rdf}(http://doc.opalang.org/resources/img/api-rdf.jpg)
-![^ReCaptcha (stdlib.apis.recaptcha)^]{/package/stdlib.apis.recaptcha}(http://doc.opalang.org/resources/img/api-recaptcha.jpg)
-![^World Weather Online (stdlib.apis.worldweather)^]{/package/stdlib.apis.worldweather}(http://doc.opalang.org/resources/img/api-worldweatheronline.jpg)
+![MongoDB (stdlib.apis.mongo)](http://doc.opalang.org/resources/img/api-mongodb.jpg)
+<!-- // {/package/stdlib.apis.mongo} -->
+![CouchDB (stdlib.apis.couchdb)](http://doc.opalang.org/resources/img/api-couchdb.jpg)
+<!-- // {/package/stdlib.apis.couchdb} -->
+![Dropbox (stdlib.apis.dropbox)](http://doc.opalang.org/resources/img/api-dropbox.jpg)
+<!-- // {/package/stdlib.apis.dropbox} -->
+![Facebook (stdlib.apis.facebook)](http://doc.opalang.org/resources/img/api-facebook.jpg)
+<!-- // {/package/stdlib.apis.facebook} -->
+![GitHub (stdlib.apis.github)](http://doc.opalang.org/resources/img/api-github.jpg)
+<!-- // {/package/stdlib.apis.github} -->
+![Twitter (stdlib.apis.twitter)](http://doc.opalang.org/resources/img/api-twitter.jpg)
+<!-- // {/package/stdlib.apis.twitter} -->
+![Google Maps (stdlib.apis.gmaps)](http://doc.opalang.org/resources/img/api-google-maps.jpg)
+<!-- // {/package/stdlib.apis.gmaps} -->
+![IRC (stdlib.apis.irc)](http://doc.opalang.org/resources/img/api-irc.jpg)
+<!-- // {/package/stdlib.apis.irc} -->
+![OAuth (stdlib.apis.oauth)](http://doc.opalang.org/resources/img/api-oauth.jpg)
+<!-- // {/package/stdlib.apis.oauth} -->
+![RDF (stdlib.apis.rdf)](http://doc.opalang.org/resources/img/api-rdf.jpg)
+<!-- // {/package/stdlib.apis.rdf} -->
+![ReCaptcha (stdlib.apis.recaptcha)](http://doc.opalang.org/resources/img/api-recaptcha.jpg)
+<!-- // {/package/stdlib.apis.recaptcha} -->
+![World Weather Online (stdlib.apis.worldweather)](http://doc.opalang.org/resources/img/api-worldweatheronline.jpg)
+<!-- // {/package/stdlib.apis.worldweather} -->
