@@ -157,20 +157,20 @@ A particular feature of Opa are *inserts*, which you'll use a lot. They allow to
 x ^ " + " ^ y ^ " = " ^ (x + y)
 ```
 
-You'll see that Opa also features [HTML inserts](/refcard/The-language/Expressions/XHTML).
+Just below, you'll see that Opa also features [[HTML inserts|Reference card#XHTML]].
 
 ### XHTML
 
-XHTML is a [defined](/type/stdlib.core.xhtml/xhtml) not a primitive type in Opa, but there is a built-in syntax support for constructing XHTML values.
+XHTML is a [defined](http://doc.opalang.org/type/stdlib.core.xhtml/xhtml) not a primitive type in Opa, but there is a built-in syntax support for constructing XHTML values.
 
-Here we only present an overview of the syntax used for XHTML; you'll find more info about functions for operating on this data-type [here](/refcard/Standard-library/Web-features/XHTML).
+Here we only present an overview of the syntax used for XHTML:
 
 ```opa
 type xhtml = ...
 // XHTML is a data-type with built-in syntax
 xhtml span = <span class="test">Hello XHTML</span>
-// closing tag is optional, so are the quotes around literal attributes
-span2 = <span class=test>Hello XHTML</>
+// named closing tag is optional, so are the quotes around literal attributes
+another_span = <span class=test>Hello XHTML</>
 ```
 
 Inserts work in XHTML too (both for tags & attributes)
@@ -179,7 +179,7 @@ Inserts work in XHTML too (both for tags & attributes)
 function mk_span(class, body) {
   <span class="{class}">
     {body}
-  </>
+  </span>
 }
 ```
 
@@ -187,22 +187,22 @@ function mk_span(class, body) {
 
 DOM (Document Object Model) is a representation of X(HT)ML. You will often interact with the DOM to dynamically change the content of the page.
 
-You will find more about functions to manipulate the DOM [here](/refcard/Standard-library/Web-features/DOM). Below we just present few syntactical goodies that make it easier to make some most common transformations.
+Below we just present few syntactical goodies that make it easier to make some most common transformations.
 
 ```opa
 // manipulating (replacing/prepending/appending) DOM content for a given ID
-#toto = <h1>Replace</>
-#toto += <h1>Prepend</>
-#toto =+ <h1>Append</>
+#toto = <h1>Replace</h1>
+#toto += <h1>Prepend</h1>
+#toto =+ <h1>Append</h1>
 
 // manipulating DOM selection
 dom_pointer = Dom.select_children(#toto)
-*dom_pointer += <h2>before</>
+*dom_pointer += <h2>Before</h2>
 ```
 
-// manipulating CSS
-// #toto css = {color : blue}
-// [WARNING] manipulating CSS above; syntax doesn't work as of Dec 1, 12:00
+<!-- // manipulating CSS -->
+<!-- // #toto css = {color : blue} -->
+<!-- // [WARNING] manipulating CSS above; syntax doesn't work as of Dec 1, 12:00 -->
 
 ### Records
 
@@ -228,6 +228,8 @@ person3 = { name: name, age: age }
 // meaning: take record 'john' and replace its 'age' field with the given value
 older_john = { john with age: john.age + 1 }
 ```
+
+*[Note]* You need to re-assign the result of the record extension to a variable.
 
 ### Pattern matching
 
@@ -255,18 +257,18 @@ match (url) {
 }
 ```
 
-//### Parsing
-//[TODO]
+<!-- //### Parsing -->
+<!-- //[TODO] -->
 
 Database
 --------
 
 In Opa the database is tightly integrated in the language. At the moment the compiler supports 2 DB backends:
 
-- db3: Opa's internal database
+- Db3: Opa's internal database
 - MongoDB: [http://www.mongodb.org/](http://www.mongodb.org/)
 
-One can choose the back-end with the `--database {mongo/db3}` compiler switch. Combining two different backends in one program is possible.
+One can choose the back-end with the `--database {mongo/db3}` compiler switch. Combining two different backends in one program is possible. By default, Opa will use Mongo backend.
 
 ### Simple types
 
@@ -861,7 +863,7 @@ Server.start(
 
 In Opa XHTML is a data-type, with special syntax support.
 
-See [syntax introduction](/refcard/The-language/Expressions/XHTML) for more info.
+See [[syntax introduction|Reference card#XHTML]] for more information.
 
 ```opa
 page = <span class="hello">Hello web</span>
