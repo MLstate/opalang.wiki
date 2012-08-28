@@ -46,7 +46,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 - Follow the instructions on the screen. You will need the password of an administrative account.
 - Once the installation is complete, the Opa compiler will be installed in the directory
 
-`/opt/mlstate`[sh]
+`/opt/mlstate`
 
 and symbolic links will be created in `/usr/local/bin` hence you should not have to modify your PATH variable to enjoy the Opa compiler and its tools.
 
@@ -59,11 +59,11 @@ The following instructions are also valid for all Debian-based Linux distributio
 - Follow the instructions on the screen. You will need the password of an account with administrative rights.
 - Once the installation is complete, the Opa compiler will be installed in the directory
 
-`/usr/bin`[sh]
+`/usr/bin`
 
 and the documentation and examples will be in
 
-`/usr/share/doc/opa`[sh]
+`/usr/share/doc/opa`
 
 ### Arch Linux
 
@@ -93,7 +93,7 @@ machine, take the following steps:
 - To install system-wide, open a terminal (if you are using KDE, the terminal is called Konsole)
 ** In the terminal, write:
 
-`sudo sh [complete path to the file you have just downloaded]`[sh]
+`sudo sh [complete path to the file you have just downloaded]`
 
 ** Follow the instructions on the screen
 ** By default, the installation is done in `/usr/local`
@@ -133,11 +133,11 @@ Once these dependencies are satisfied, take the following steps:
 
 - Grab the sources from [GitHub](http://github.com/MLstate/opalang) by entering in a terminal:
 
-`git clone https://github.com/MLstate/opalang.git`[sh]
+`git clone https://github.com/MLstate/opalang.git`
 
   - In the same terminal, enter
 
-```{.sh}
+```sh
 cd opalang
 ./configure -prefix SOME_DIRECTORY
 make all install
