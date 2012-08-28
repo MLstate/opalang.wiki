@@ -9,22 +9,22 @@ This section details the type system of Opa, including:
 - type error messages
 - type best practices
 
-/////////////////////////////////////////////////
-// Main editor for this section: Francois Pessaux
-/////////////////////////////////////////////////
+<!-- ///////////////////////////////////////////////// -->
+<!-- // Main editor for this section: Francois Pessaux -->
+<!-- ///////////////////////////////////////////////// -->
 
-//////////////////////////////////////////////////////
-// If an item spans several sections, please provide
-// hyperlinks, e.g. type definitions have both a syntax
-// and a more complete definition on the corresponding
-// section
-//////////////////////////////////////////////////////
+<!-- ////////////////////////////////////////////////////// -->
+<!-- // If an item spans several sections, please provide -->
+<!-- // hyperlinks, e.g. type definitions have both a syntax -->
+<!-- // and a more complete definition on the corresponding -->
+<!-- // section -->
+<!-- ////////////////////////////////////////////////////// -->
 
-//////////////////////////////////////////////////////
-// If an item is considered experimental and may or may
-// not survive to future versions, please label it using
-// an Admonition block with style [CAUTION]
-//////////////////////////////////////////////////////
+<!-- ////////////////////////////////////////////////////// -->
+<!-- // If an item is considered experimental and may or may -->
+<!-- // not survive to future versions, please label it using -->
+<!-- // an Admonition block with style [CAUTION] -->
+<!-- ////////////////////////////////////////////////////// -->
 
 Type system overview
 ------------------------
@@ -220,7 +220,7 @@ Hence, a named type is an identifier followed by as many types comma-separated
 and enclosed between parentheses as the corresponding type definition has
 parameters.
 
-See also the section dealing with [type definitions](/manual/The-core-language/Type-definitions).
+See also the section dealing with [[type definitions|The core language#/Type-definitions]].
 
 [[algebra_sum_type]]
 ### Sum type
@@ -257,14 +257,14 @@ Here follow some examples of correct record types :
 Sums are a form of sequence of records. They can be non-disjoint, meaning that
 some records forming cases may overlap.
 
-{block}[IMPORTANT]
-A strong restriction imposes that an *open sum* must not host *any* case
-that is an open record and any (*closed or open*) *sum* must not
-host *several* cases that are open records.
-Moreover, if several cases (i.e. records) of a sum share a same label, this label
-must have the same type in each cases. Finally, if a sum has several cases,
-none of them must be open.
-{block}
+**IMPORTANT: **
+
+	A strong restriction imposes that an *open sum* must not host *any* case
+	that is an open record and any (*closed or open*) *sum* must not
+	host *several* cases that are open records.
+	Moreover, if several cases (i.e. records) of a sum share a same label, this label
+	must have the same type in each cases. Finally, if a sum has several cases,
+	none of them must be open.
 
 Here follow some correct sum types examples:
 
@@ -278,7 +278,7 @@ Here follow some correct sum types examples:
 [[type_forall]]
 ### Type forall
 
-We saw in section [Type variable](/manual/The-type-system/Type-algebra/type_variable) the difference between *types*
+We saw in section [[Type variable|The type system#type_variable]] the difference between *types*
 and *type schemes*. Variables present in type schemes are universally
 quantified, hence a type scheme represent a family of types. A *type forall*
 embeds a type scheme inside a type and represents the type of a module field.
@@ -354,14 +354,14 @@ type of `m`, since it is a module, all fields having a polymorphic type get
 generalized and turned into forall types. One can notice that `one` being
 not polymorphic, it is not turned into a forall type.
 
-{block}[IMPORTANT]
-Types forall are explicitly created by the developer when he uses a module
-construct: there is hence no automatic type forall creation. Conversely, when
-a type forall appears in an expression, it is automatically instantiated, hence
-leading to a type in which generalized variables are replaced by fresh variables
-and universal quantification disappears (in other words, the type forall
-becomes a type non-forall again).
-{block}
+**IMPORTANT: **
+
+	Types forall are explicitly created by the developer when he uses a module
+	construct: there is hence no automatic type forall creation. Conversely, when
+	a type forall appears in an expression, it is automatically instantiated, hence
+	leading to a type in which generalized variables are replaced by fresh variables
+	and universal quantification disappears (in other words, the type forall
+	becomes a type non-forall again).
 
 Type algebra -- formal grammar
 ------------------------------
@@ -546,18 +546,18 @@ Hence, by adding a type coercion on the parameter `f` of `twice`, we can
 enforce it to be of type `fun_t(int, int)` hence forcing the parameter of `f`
 to be `int` instead of leaving it free like in `twice_general`.
 
-{block}[NOTE]
-Note that both definitions of `fun_t` and `int_string_fun_t` do not really
-create _new_ types. They are aliases, _shortcuts_ for a type expression.
-Instead of using these 2 defined type names, we could directly use their body
-but this would be less handy. Creation of really new types is achieved by
-defining sums and records as described below.
-{block}
+**NOTE: **
+
+	Note that both definitions of `fun_t` and `int_string_fun_t` do not really
+	create _new_ types. They are aliases, _shortcuts_ for a type expression.
+	Instead of using these 2 defined type names, we could directly use their body
+	but this would be less handy. Creation of really new types is achieved by
+	defining sums and records as described below.
 
 #### Using type expressions in a type definition body
 
 The basic type expressions that can be used allow to represent the types
-described in the [Opa type algebra](/manual/The-type-system/Type-algebra).
+described in the [[Opa type algebra|The type system#Type-algebra]].
 
 ##### Basic constant named types
 
@@ -615,15 +615,15 @@ containing two fields, one per component of the pair. Since the pair
 data-structure is naturally polymorphic, this type definition has in effect
 2 parameters `'a` and `'b`.
 
-{block}[IMPORTANT]
-Remember, as already state while presenting Opa type algebra, in the
-[sum types section](/manual/The-type-system/Type-algebra/algebra_sum_type), that a strong restriction imposes that
-an *open sum* must not host *any* case that is an open record and any
-(*closed or open*) *sum* must not host *several* cases that are open records.
-Moreover, if several cases (i.e. records) of a sum share a same label, this label
-must have the same type in each cases. Finally, if a sum has several cases,
-none of them must be open.
-{block}
+**IMPORTANT: **
+
+	Remember, as already state while presenting Opa type algebra, in the
+	[[sum types section|The type system#algebra_sum_type]], that a strong restriction imposes that
+	an *open sum* must not host *any* case that is an open record and any
+	(*closed or open*) *sum* must not host *several* cases that are open records.
+	Moreover, if several cases (i.e. records) of a sum share a same label, this label
+	must have the same type in each cases. Finally, if a sum has several cases,
+	none of them must be open.
 
 ##### Record
 
@@ -700,11 +700,11 @@ all being of the same type, parameter of the type definition. Using
 `t11` in a type expression with `bool` as effective argument will hence
 represent the type of a tuple with 3 components all being booleans.
 
-{block}[NOTE]
-Opa standard library already proposes numerous data-types like lists, maps,
-sets, etc which may be directly used in developments, avoiding the need to
-implement again the related common and widespread algorithms.
-{block}
+**NOTE: **
+
+	Opa standard library already proposes numerous data-types like lists, maps,
+	sets, etc which may be directly used in developments, avoiding the need to
+	implement again the related common and widespread algorithms.
 
 ### Typing expressions
 
@@ -737,7 +737,7 @@ Constant expressions are given their natively defined type:
     > b : bool = { void true }
 
 First, notice the apparition of a construct `ident = ...` we will detail
-deeper [later](/manual/The-type-system/Typing-a-program/identifier_binding). For the intuition, let's simply
+deeper [[later|The type system#identifier_binding]]. For the intuition, let's simply
 say it *binds* (_attaches_ the result of its right-side expression to the
 name `ident`). This allows to name values. Be aware that this is different
 from the notion of *assignment* "à-la C" which permits to modify in place the
@@ -770,7 +770,7 @@ Parameters of the function are bound by the definition, hence are only available
 in the function's body. Obviously, to typecheck the body of the
 function, we will need the types of its arguments. Type schemes bound to
 identifiers (function parameters or identifiers introduced by the
-[identifier binding construct](/manual/The-type-system/Typing-a-program/identifier_binding)) are recorded in
+[[identifier binding construct|The type system#identifier_binding]]) are recorded in
 an internal structure we call here a _typing environment_ acting as the
 memory of _already seen identifiers'_ types.
 
@@ -788,7 +788,7 @@ Typechecking a function expression is performed in 3 steps:
 First, notice the `_ = ...` notation that allows to throw the result of the
 expression laying on its right-side. This is a particular form of identifier
 binding, a construct described in detail
-[later](/manual/The-type-system/Typing-a-program/identifier_binding). For the moment, the intuition to keep
+[[later|The type system#identifier_binding]]. For the moment, the intuition to keep
 is that it binds the result of the expression to _nothing_.
 
 In this sample code, `x` is inserted in the typing environment with a type
@@ -856,7 +856,7 @@ examine the second expression. The arguments expressions `2` and `4` have
 type `int`. We then typecheck the functional expression which is the identifier
 `f`. Even if we don't have described typechecking of identifiers yet, we already
 introduced the notion of _typing environment_ keeping trace of types of
-identifiers (see [Functions](/manual/The-type-system/Typing-a-program/typing_function)). Looking-up in this
+identifiers (see [[Functions|The type system#typing_function]]). Looking-up in this
 environment we find that `f` has type `int, int -> int`. Hence, we see that
 the types of the effective arguments provided in the application are compatible
 with the expected types arguments of `f` (i.e. `int`). Hence the result type
@@ -893,7 +893,7 @@ of the expression to bind to the identifier is computed, all the type
 variables remaining in it with no constraint are considered polymorphic
 and _generalized_. As a consequence, in identifier binding expressions,
 identifiers obtain not a type but a type scheme (see also
-the presentation of [type variables](/manual/The-type-system/Type-algebra/type_variable)) that can be
+the presentation of [[type variables|The type system#type_variable]]) that can be
 polymorphic.
 
 Typechecking this construct processes in 3 steps:
@@ -977,7 +977,7 @@ Typechecking this construct processes in 5 steps:
 
 #### Value identifiers
 
-As we previously introduced (see [Functions](/manual/The-type-system/Typing-a-program/typing_function)), the
+As we previously introduced (see [[Functions|The type system#typing_function]]), the
 typing environment is a memory keeping trace of types inferred and bound
 to identifiers (bound by a function definition or an identifier binding
 construct). More accurately, it contains, not the types, but the *type schemes*
@@ -1235,7 +1235,7 @@ pure record type, i.e. a closed sum. For instance, in:
 
 the field access performed on `x` in the right-side part of the first case
 imposes `x` to be a record (see section dealing with
-[field access](/manual/The-type-system/Typing-a-program/field_access)), i.e. to be plugged into a closed column.
+[[field access|The type system#field_access]]), i.e. to be plugged into a closed column.
 This appears in the type of `g6` since is has any more column variable in
 spite of the catchall pattern. In effect, opening operation is performed after
 typechecking the patterns and before typechecking right-side parts. Hence, the
@@ -1365,15 +1365,15 @@ be, instantiating and closing the ending row variable. Since there is no
 catchall pattern, the resulting sum is not open, hence doesn't show any column
 variable.
 
-{block}[CAUTION]
-What happens if both row and column variables appear ? The answer is that in
-this case, it may be possible to unify types along row or columns, i.e. to
-merge fields of records or to catenate records as sum cases. In some cases,
-there is no better choice and hence no principal type. This weakness of the
-type system is known, as well as the fact that unification "prefers" (first
-tries) to unify along the rows. That's some reasons why some type annotations
-are sometimes required to get out of tying errors.
-{block}
+**CAUTION: **
+
+	What happens if both row and column variables appear ? The answer is that in
+	this case, it may be possible to unify types along row or columns, i.e. to
+	merge fields of records or to catenate records as sum cases. In some cases,
+	there is no better choice and hence no principal type. This weakness of the
+	type system is known, as well as the fact that unification "prefers" (first
+	tries) to unify along the rows. That's some reasons why some type annotations
+	are sometimes required to get out of tying errors.
 
 Let's consider the following example:
 
@@ -1409,15 +1409,16 @@ row and column variables but is only internally used by the typechecker.
 Error messages related to the internal type algebra print types a bit
 differently.
 
-{block}[CAUTION]
-Because a sum type represents an enumeration of cases, possibly open, but
-with each case having a fixed and finite set of fields, sums with cases
-containing row variables are also not legal types. For this reason, even if
-the richer and internal type algebra used by the typechecker temporarily
-tolerates such types, once typecheking ends such types, if they escape are
-rejected and don't fit the public type algebra in which signatures of the
-values are stated. Hence, the following example:
-{block}
+**CAUTION: **
+
+	Because a sum type represents an enumeration of cases, possibly open, but
+	with each case having a fixed and finite set of fields, sums with cases
+	containing row variables are also not legal types. For this reason, even if
+	the richer and internal type algebra used by the typechecker temporarily
+	tolerates such types, once typecheking ends such types, if they escape are
+	rejected and don't fit the public type algebra in which signatures of the
+	values are stated. Hence, the following example:
+
 
     function h6(x) {
       match (x) {
@@ -1501,20 +1502,20 @@ requires `default`, the second parameter of `test` to be of type
 these constraints, we actually find that `test` has type
 `bool, string -> string`.
 
-{block}[NOTE]
-Internally, the binary conditional construct is transformed in a
-pattern-matching on boolean values. In other words,
-`if c then t else e` is rewritten as
+**NOTE: **
+
+	Internally, the binary conditional construct is transformed in a
+	pattern-matching on boolean values. In other words,
+	`if c then t else e` is rewritten as
 
     match (c) {
       case { true }: t
       case { false }: e
     }
 
-That's the reason why, in case
-of typechecking error on a binary conditional, one sometimes get a message
-involving pattern-matching as we could see in some above examples.
-{block}
+	That's the reason why, in case
+	of typechecking error on a binary conditional, one sometimes get a message
+	involving pattern-matching as we could see in some above examples.
 
 #### Modules
 
@@ -1535,14 +1536,14 @@ However their type is not a simple record type. In effect, since each field,
 i.e. definition of the module can be generalized, the type of the definitions
 are especially processed before being part of the module type: if they are
 polymorphic then their type is turned into a type-forall
-(see [types forall](/manual/The-type-system/Type-algebra/type_forall)) to mimic a type scheme.
+(see [[types forall|The type system#type_forall]]) to mimic a type scheme.
 The final type of a module is them a *closed* record type in which labels are
 bound to their respective type (possibly being type-forall), embedded in a *closed*
 sum (i.e. the sum has the record as unique _case_).
 
 Typechecking of a module is performed in 4 steps:
 
-1. Like for record expressions, each field expression `expr_i` is typechecked and like for a recursive identifier binding (see [dedicated section](/manual/The-type-system/Typing-a-program/recursive_identifier_binding)), fields are considered as implicitly mutually recursive. As a result, we obtain as many types `τ_i`.
+1. Like for record expressions, each field expression `expr_i` is typechecked and like for a recursive identifier binding (see [[dedicated section|The type system#recursive_identifier_binding]]), fields are considered as implicitly mutually recursive. As a result, we obtain as many types `τ_i`.
 2. Each type `τ_i` is inspected, any unconstrained type variables get generalized and a type-forall `τ'_i` is built quantifying these variables and whose body it `τ_i`. The related module field is then assigned this new type `τ_i`. However if no such type variable exist in `τ_i`, then no change is done and the module field keeps its initial type `τ_i`.
 3. A closed record type is then built, binding each `label_i` to its related found type.
 4. Finally, an closed sum type is created, plugging the above record type as its unique _case_.
@@ -1927,19 +1928,20 @@ the fields `f` and `g` since they are generalized separatly. And like in the
 previous example, `f` has 2 arguments with different types although `g` have
 its ones of the same type.
 
-{block}[CAUTION]
-Introducing type variables in coercions *doesn't* mean that the annotated
-expression is polymorphic ! This only means that its type is named by this
-type variable. Generalization, i.e. polymorphism introduction is a separate
-process that arises at the end of a definition. In particular, introducing a
-type variable in a annotation will postpone its possible generalization upon the
-end of the current toplevel or module field definition. In effect, as soon as
-a name is introduced for a type, we can't make sure this name will be or not
-used later, until we get out of the definition where it is introduced. For
-this reason, it is not safe to generalize it as soon as we leave the definition
-where it appears since some later type constraints may change this variable
-into a non-variable type, i.e. the variable will not remain a variable hence
-can't be subject to generalization. Let's consider:
+**CAUTION: **
+
+	Introducing type variables in coercions *doesn't* mean that the annotated
+	expression is polymorphic ! This only means that its type is named by this
+	type variable. Generalization, i.e. polymorphism introduction is a separate
+	process that arises at the end of a definition. In particular, introducing a
+	type variable in a annotation will postpone its possible generalization upon the
+	end of the current toplevel or module field definition. In effect, as soon as
+	a name is introduced for a type, we can't make sure this name will be or not
+	used later, until we get out of the definition where it is introduced. For
+	this reason, it is not safe to generalize it as soon as we leave the definition
+	where it appears since some later type constraints may change this variable
+	into a non-variable type, i.e. the variable will not remain a variable hence
+	can't be subject to generalization. Let's consider:
 
     function f1() {
       rec function 'b v1('a x) { v1(x) }
@@ -1963,27 +1965,26 @@ can't be subject to generalization. Let's consider:
     }
     > f3 :  -> (bool -> int) =  <fun>
 
-Let's first have a look at `f1`. It introduces 2 variables, `'a` and
-`'b` that finally get generalized in the final type of `f1` that really
-is polymorphic. However, it must be clear that these 2 type variables were *not*
-generalized at the end of the local definition of `v1` ! They were
-generalized at the end of the toplevel definition of `f1` through the
-generalization of the type of `f1`. In other words, inside the body of
-`f1`, the type of `v1` was not polymorphic because of the presence of the
-type variables. If we used `v1` with several types in the body of `f1`,
-we would get a typing error like it is the case in `f2`.
-The definition of `f3` also shows that `'a` and `'b` are not generalized
-as soon as exiting from the definition of `v1`. In effect, before returning
-`v1` as the result of `f3`, we define a local variable `v2` as being equal
-to `v1` but coercing its type. This implies a unification between the type
-of `v2` which is forced to be `bool -> int` and an instance of the type
-scheme of `v1`. But, because `v1` is not yet generalized, its type scheme
-is "trivial", i.e. has no generic variables. Hence, taking an instance of it
-implies directly sharing its scheme's body, then instantiating its non-generic
-variables during the unification with the type of `v2`. For this reason,
-`'a` becomes `bool` and `'b` becomes `int`, hence leading `f3` to
-finally have type `-> (bool -> int)`.
-{block}
+	Let's first have a look at `f1`. It introduces 2 variables, `'a` and
+	`'b` that finally get generalized in the final type of `f1` that really
+	is polymorphic. However, it must be clear that these 2 type variables were *not*
+	generalized at the end of the local definition of `v1` ! They were
+	generalized at the end of the toplevel definition of `f1` through the
+	generalization of the type of `f1`. In other words, inside the body of
+	`f1`, the type of `v1` was not polymorphic because of the presence of the
+	type variables. If we used `v1` with several types in the body of `f1`,
+	we would get a typing error like it is the case in `f2`.
+	The definition of `f3` also shows that `'a` and `'b` are not generalized
+	as soon as exiting from the definition of `v1`. In effect, before returning
+	`v1` as the result of `f3`, we define a local variable `v2` as being equal
+	to `v1` but coercing its type. This implies a unification between the type
+	of `v2` which is forced to be `bool -> int` and an instance of the type
+	scheme of `v1`. But, because `v1` is not yet generalized, its type scheme
+	is "trivial", i.e. has no generic variables. Hence, taking an instance of it
+	implies directly sharing its scheme's body, then instantiating its non-generic
+	variables during the unification with the type of `v2`. For this reason,
+	`'a` becomes `bool` and `'b` becomes `int`, hence leading `f3` to
+	finally have type `-> (bool -> int)`.
 
 #### Database path
 
@@ -2082,7 +2083,7 @@ are now open.
 [[openrecord_directive]]
 #### @openrecord directive
 
-As presented in the section dedicated to the [record update](/manual/The-type-system/Typing-a-program/record_update)
+As presented in the section dedicated to the [[record update|The type system#record_update]]
 construct, fields borrowed from a record must exist in this record: it is
 forbidden to add a new field. This restriction is imposed for sake of
 consistency of Opa's type system.
@@ -2139,7 +2140,7 @@ having a record type. Applying it to another type will raise an error depending
 on the encountered type.
 
 First, when the type is a variable, for the same kind of reason than explained
-about the [@opensums directive](/manual/The-type-system/Typing-a-program/opensums_directive), it is requested to
+about the [[@opensums directive|The type system#opensums_directive]], it is requested to
 add a type constraint to explicitly precise the type as shown in the following
 example:
 
