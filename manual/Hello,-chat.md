@@ -30,12 +30,13 @@ Starting a new project
 
 To start a new project, our chat application, simply write:
 
-`opa create chat`[sh]
+`opa create chat`
 
 This will create a `chat` directory and generate a scaffolding for a new Opa
 app, with the following content:
 
-`+- chat
+```
++- chat
 | +- Makefile
 | +- Makefile.common
 | +- opa.conf
@@ -48,7 +49,8 @@ app, with the following content:
 | | +- view
 | | | +- page.opa
 | | +- controller
-| | | +- main.opa`[sh]
+| | | +- main.opa
+```
 
 The project includes:
 
@@ -58,23 +60,22 @@ The project includes:
 * an exemplary style file `style.css`,
 * and the sources, following the classical MVC pattern, divided into three sub-directories: `model`, `view` and `controller`, for the standard three application layers.
 
-{block}[TIP]
-You can explore other templates of the `opa-create` tool by trying out
+**TIP:**
 
-`opa-create --help`[sh]
+	You can explore other templates of the `opa-create` tool by trying out
+	`opa-create --help`
 
-For instance:
-
-`opa-create --name wiki --template mvc-wiki`[sh]
-
-will create a simple wiki application that you can experiment with, learn from and build upon.
-We will talk more about building a wiki app in the [next chapter](/manual/Hello--wiki).
-{block}
+	For instance:
+	`opa-create --name wiki --template mvc-wiki`
+	will create a simple wiki application that you can experiment with, learn from and build upon.
+	We will talk more about building a wiki app in the [[next chapter|Hello, wiki]].
 
 To compile and run the project simply execute:
 
-`cd chat
-make run`[sh]
+```sh
+cd chat
+make run
+```
 
 View: Building user interface
 -----------------------------
@@ -84,7 +85,7 @@ at `src/view.opa` (shown below) you will see that it contains a `View` _module_.
 Modules are more powerful than that, but for now you can think of them as containers
 to group together related definitions.
 
-```
+```opa
 module View {
 
    // View code goes here
@@ -136,7 +137,7 @@ Below we present both files after modifications.
 
 #### `src/view.opa`
 
-```
+```opa
 module View {
 
   function page_template(content) {
@@ -172,7 +173,7 @@ module View {
 
 #### `resources/css/style.css`
 
-```
+```css
 #logo {
  background: url("/resources/img/opa-logo.png") no-repeat scroll 0 0 transparent;
  height: 32px;
@@ -227,27 +228,26 @@ Now that we have the skeleton of the user interface in place it is time to bring
 to live by adding application logic. A chat is all about communicating messages between
 users. This means that we need to decide of what _type_ of messages we wish to transmit.
 
-`type message = {string author, string text}`[opa]
+`type message = {string author, string text}`
 
 This extract determines that each `message` is composed of two fields: an `author`
 (which is a `string`, in other words, some text) and a `text` (also a `string`).
 We say that _type_ `message` is a _record_ with two _fields_, `author` and
 `text`. We will see in a few minutes how to manipulate a `message`.
 
-{block}[TIP]
-### About types
-_Types_ are the shape of data manipulated by an application. Opa uses
-types to perform checks on your application, including sanity checks
-(e.g. you are not confusing a length and a color) and security checks (e.g. a
-malicious user is not attempting to insert a malicious program inside a web page
-or to trick the database into confusing information). Opa also uses types to
-perform a number of optimizations.
+**TIP: About types**
 
-In most cases, Opa can work even if you do not provide any type information,
-thanks to a mechanism of _type inference_. However, in this book, for
-documentation purposes and to ease understanding, we will put types in
-many places where they are not needed.
-{block}
+	_Types_ are the shape of data manipulated by an application. Opa uses
+	types to perform checks on your application, including sanity checks
+	(e.g. you are not confusing a length and a color) and security checks (e.g. a
+	malicious user is not attempting to insert a malicious program inside a web page
+	or to trick the database into confusing information). Opa also uses types to
+	perform a number of optimizations.
+
+	In most cases, Opa can work even if you do not provide any type information,
+	thanks to a mechanism of _type inference_. However, in this book, for
+	documentation purposes and to ease understanding, we will put types in
+	many places where they are not needed.
 
 This is the _model_ part of our application, defining application data, its
 manipulation and storage, and therefore we put this declaration in `src/model.opa`.
@@ -264,7 +264,7 @@ For our chat application we have a number of clients connected to the chat-room
 and they all need to be informed of all the messages posted there; therefore
 we will use a network.
 
-`private Network.network(message) room = Network.cloud("room")`[opa]
+`private Network.network(message) room = Network.cloud("room")`
 
 This extract creates a _cloud network_ (ensuring that it will be shared
 between all running instances of the application) called `room`. As everything in Opa,
@@ -280,7 +280,7 @@ We will need two such functions: one to broadcast a message to all clients
 and another one to register a callback, which will be invoked whenever a new
 message has been posted:
 
-```
+```opa
 function broadcast(message) {
   Network.broadcast(message, room);
 }
@@ -297,7 +297,7 @@ Finally we need a function to assign user names to newly connected
 users. As mentioned at the beginning, we will simplify the app by
 choosing those names at random:
 
-```
+```opa
 function new_author() {
   Random.string(8);
 }
@@ -307,7 +307,7 @@ The complete source of the model follows.
 
 #### `src/model.opa`
 
-```
+```opa
 type message = { string author
                , string text
                }
@@ -346,7 +346,7 @@ To show new messages we write an `user_update` function that
 takes a message as an argument and updates the user interface
 to show it to the user.
 
-```
+```opa
 function user_update(message msg) {
   line = <div class="row line">
             <div class="span1 columns userpic" />
@@ -362,21 +362,18 @@ It first constructs an HTML representation of the message (`line`)
 and then prepends this HTML to the DOM element with the `conversation`
 identifier, using the special syntax: `#conversation =+ line`.
 
-{block}[TIP]
-### HTML modifications
-Opa offers three main operators for HTML updates:
+**TIP: HTML modifications**
 
-```
-#identifier = content
-#identifier =+ content
-#identifier += content
-```
+	Opa offers three main operators for HTML updates:
 
-Those constructions operate on the HTML element with the id
-`identifier`. The first variant replaces the content of that element
-with `content`. The second (resp. third) prepend (resp. append)
-`content` to the existing content of that element.
-{block}
+	#identifier = content
+	#identifier =+ content
+	#identifier += content
+
+	Those constructions operate on the HTML element with the id
+	`identifier`. The first variant replaces the content of that element
+	with `content`. The second (resp. third) prepend (resp. append)
+	`content` to the existing content of that element.
 
 Finally the last command of this function scrolls to the bottom
 of the `conversation` element, to ensure that latest messages are
@@ -387,7 +384,7 @@ visible.
 When the user enters new message in the chat we need to send it to
 others. This functionality is accomplished with the following function:
 
-```
+```opa
 function broadcast(author) {
   text = Dom.get_value(#entry);
   Model.broadcast(~{author, text});
@@ -410,19 +407,18 @@ a user sends a new message and that `user_udpate` is invoked whenever
 a new message was sent to the chatroom. For that we will use the
 event handlers/listeners of the DOM.
 
-{block}[TIP]
-### About _event handlers_
-An _event handler_ is a function whose call is triggered by some activity
-in the user interface. Typical event handlers react to user clicking
-(the event is called `click`), pressing _enter_ (event `newline`),
-moving the mouse (event `mousemove`) or the user loading the page
-(event `ready`).
+**TIP: About _event handlers_**
 
-In Opa, an event handler always has type `Dom.event -> void`.
+	An _event handler_ is a function whose call is triggered by some activity
+	in the user interface. Typical event handlers react to user clicking
+	(the event is called `click`), pressing _enter_ (event `newline`),
+	moving the mouse (event `mousemove`) or the user loading the page
+	(event `ready`).
 
-You can find more informations about event handlers in [online Opa API documentation](http://doc.opalang.org/api)
-by searching for entry `Dom.event`.
-{block}
+	In Opa, an event handler always has type `Dom.event -> void`.
+
+	You can find more informations about event handlers in [online Opa API documentation](http://doc.opalang.org/api)
+	by searching for entry `Dom.event`.
 
 We add all the wiring in the `chat_html` function. Firstly we need
 to add an argument to this function, `author`, which is the name of
@@ -434,7 +430,7 @@ the current user. Then we add three event handlers:
 
 After those changes the function looks as follows:
 
-```
+```opa
 function chat_html(author) {
   <div id=#conversation class=container-fluid
     onready={function(_) { Model.register_message_callback(user_update)}} />
@@ -454,31 +450,27 @@ function chat_html(author) {
 That snippet uses anonymous functions and "don't-care" arguments, which
 we explain next.
 
-{block}[TIP]
-### Anonymous functions
+**TIP: Anonymous functions**
 
-In function declarations one can omit the function name to construct
-an _anonymous function_, such as this one:
+	In function declarations one can omit the function name to construct
+	an _anonymous function_, such as this one:
 
-`function(x, y) { x + y }`
+	`function(x, y) { x + y }`
 
-Such functions are particularly useful to pass as argument to other functions
-or to define event handlers.
-{block}
+	Such functions are particularly useful to pass as argument to other functions
+	or to define event handlers.
 
-{block}[TIP]
-### "Don't care" arguments
+**TIP: "Don't care" arguments**
 
-Sometimes we need to write a function with an argument that is not needed.
-For instance if we write event handlers, they always take an argument of
-type `Dom.event`, describing the event being handled. But often the fact
-that the event occurred is all the information we need and we don't need
-to inspect this argument. In this case we can replace the argument name
-with underscore (`_`); if we just used a regularly named argument instead,
-the compiler would emit a warning about an unused argument, as that is
-often an indication that we forgot to do something in the function
-definition.
-{block}
+	Sometimes we need to write a function with an argument that is not needed.
+	For instance if we write event handlers, they always take an argument of
+	type `Dom.event`, describing the event being handled. But often the fact
+	that the event occurred is all the information we need and we don't need
+	to inspect this argument. In this case we can replace the argument name
+	with underscore (`_`); if we just used a regularly named argument instead,
+	the compiler would emit a warning about an unused argument, as that is
+	often an indication that we forgot to do something in the function
+	definition.
 
 Running the chat application
 ----------------------------
@@ -486,7 +478,7 @@ Running the chat application
 We are now ready to compile and run the application. With the `Makefile`
 generated by `opa-create` it is as simple as invoking
 
-`make run`[sh]
+`make run`
 
 from the project directory. This command will:
 
@@ -634,51 +626,47 @@ are not uncommon in real applications.
 Safely determining which variant was used to construct a value of a sum type
 can be accomplished with pattern matching.
 
-{block}[TIP]
-### About pattern-matching
-The operation used to branch according to the case of a sum type
-is called _pattern-matching_. A good example of pattern-matching
-is `if ... then ... else ...` . The more general syntax for pattern matching is
-```
-match (EXPR) {
-  case CASE_1: EXPR_1
-  case CASE_2: EXPR_2
-  default: EXPR_n
-}
-```
+**TIP: About pattern-matching**
 
-The operation is actually more powerful than just determining which case of a
-sum type is used. Indeed, if we use the vocabulary of languages such as Java or
-C#, pattern-matching combines features of `if`, `switch`, `instanceof`/`is`,
-multiple assignment and dereferenciation, but without the possible safety issues
-of `instanceof`/`is` and with fewer chances of misuse than `switch`.
+	The operation used to branch according to the case of a sum type
+	is called _pattern-matching_. A good example of pattern-matching
+	is `if ... then ... else ...` . The more general syntax for pattern matching is
 
-As an example, you can check whether boolean `b` is true or false by using
-`if b then ... else ...` or, equivalently,
-```
-match (b) {
-  case {true}: ...
-  case {false}: ...
-}
-```
-{block}
+	match (EXPR) {
+	case CASE_1: EXPR_1
+	case CASE_2: EXPR_2
+	default: EXPR_n
+	}
+
+	The operation is actually more powerful than just determining which case of a
+	sum type is used. Indeed, if we use the vocabulary of languages such as Java or
+	C#, pattern-matching combines features of `if`, `switch`, `instanceof`/`is`,
+	multiple assignment and dereferenciation, but without the possible safety issues
+	of `instanceof`/`is` and with fewer chances of misuse than `switch`.
+
+	As an example, you can check whether boolean `b` is true or false by using
+	`if b then ... else ...` or, equivalently,
+
+	match (b) {
+	case {true}: ...
+	case {false}: ...
+	}
 
 ### Distinguishing messages between users
 
 Customize the chat so that your messages are distinguished from messages by other users: your messages should be displayed with one icon and everybody else's messages should be displayed with the default icon.
 
-// - Now, expand this beyond two icons. Of course, each user's icon should remain constant during the conversation.
+<!-- // - Now, expand this beyond two icons. Of course, each user's icon should remain constant during the conversation. -->
 
 ### User customization
 
 - Let users choose their own user name.
 - Let users choose their own icon. You can let them enter a URI, for instance.
 
-{block}[CAUTION]
-### More about `xhtml`
-For security reasons, values with type `xhtml` cannot be transmitted from a client to another one.
-So you will have to find another way of sending one user's icon to all other users.
-{block}
+**CAUTION: More about `xhtml`**
+
+	For security reasons, values with type `xhtml` cannot be transmitted from a client to another one.
+	So you will have to find another way of sending one user's icon to all other users.
 
 ### Security
 
