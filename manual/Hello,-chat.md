@@ -591,37 +591,34 @@ and other users see
 
     User 8dh335 has joined the room
 
-{block}[TIP]
-### About comparison
-To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes).
-When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of
-a comparison is a boolean. We write that the type of function
-`\`==\`` is `'a,'a -> bool`.
-{block}
+**TIP: About comparison**
 
-{block}[TIP]
-### About _booleans_
-In Opa, booleans are values `{true: void}` and `{false: void}`, or, more
-concisely but equivalently, `{true}` and `{false}`.
+	To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes).
+	When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of
+	a comparison is a boolean. We write that the type of function
+	`\`==\`` is `'a,'a -> bool`.
 
-Their type declaration looks as follow: `type bool = {true} or {false}`.
-Such types, admitting one of a number of variants, are called sum types.
-{block}
+**TIP: About _booleans_**
 
-{block}[TIP]
-### About sum types
-A value has a _sum type_ `t or u`, meaning that the values of this type are either
-of the two variants: either a value of type `t` or a value of type `u`.
+	In Opa, booleans are values `{true: void}` and `{false: void}`, or, more
+	concisely but equivalently, `{true}` and `{false}`.
 
-A good example of sum type are the aforementioned boolean values, which are defined
-as `type bool = {false} or {true}`.
+	Their type declaration looks as follow: `type bool = {true} or {false}`.
+	Such types, admitting one of a number of variants, are called sum types.
 
-Another good example of sum type is the type `list` of linked lists; its definition
-can be summed up as `{nil} or {... hd, list tl}`.
+**TIP: About sum types**
 
-Note that sum types are not limited to two cases. Sum types with tens of cases
-are not uncommon in real applications.
-{block}
+	A value has a _sum type_ `t or u`, meaning that the values of this type are either
+	of the two variants: either a value of type `t` or a value of type `u`.
+
+	A good example of sum type are the aforementioned boolean values, which are defined
+	as `type bool = {false} or {true}`.
+
+	Another good example of sum type is the type `list` of linked lists; its definition
+	can be summed up as `{nil} or {... hd, list tl}`.
+
+	Note that sum types are not limited to two cases. Sum types with tens of cases
+	are not uncommon in real applications.
 
 Safely determining which variant was used to construct a value of a sum type
 can be accomplished with pattern matching.
