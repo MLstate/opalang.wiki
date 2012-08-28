@@ -414,12 +414,10 @@ construction for which the library offers a predefined text parser called
 	A text parser is introduced with keyword `parser` and has a syntax roughly comparable
 	to pattern-matching:
 
-	```opa
 	parser {
 	case y=Rule.natural : //do something with y
 	case y=Rule.hex     : //do something with y
 	case "none"         : //...
-	```
 
 	This parser will accept any non-negative integer and execute the first branch,
 	or any hexadecimal integer and execute the second branch, or the character
