@@ -399,7 +399,7 @@ After all those operations we have:
 
 ### Sets and Maps
 
-Sets and maps are very powerful concepts allowing to better organize and query data.
+Sets and maps are very powerful concepts allowing to organize better and query data.
 
 #### Declaring
 
@@ -436,18 +436,9 @@ We can fetch a single value from a set with a given key:
 ```opa
 key = {id: 123}
 user user1 = /users/all[key]
-```
-
-{block}[WARNING]
-
-Note that in Opa 0.9.0 abbreviating the above with
-
-```opa
+// equivalent abbreviation
 user user1 = /users/all[{id: 123}]
 ```
-
-is not possible. This will be fixed in the subsequent version.
-{block}
 
 Similarly for maps:
 
@@ -455,11 +446,11 @@ Similarly for maps:
 string v = /map/m[123]
 ```
 
-For an overview of querying syntax and options we refer to the [relevant chapter](/manual/Hello--database/Sets-and-Maps) in the manual. Here we will just provide some examples.
+For an overview of querying syntax and options you may refer to the [relevant chapter](http://doc.opalang.org/manual/Hello--database/Sets-and-Maps) in the manual. Here we will just provide some examples.
 
 Examples for sets:
 
-// TODO First example should just return a single value
+<!-- // TODO First example should just return a single value -->
 
 ```opa
 user /users/all[id == 123]  // accessing single entry by its primary key
@@ -468,8 +459,8 @@ dbset(user, _) underages = /users/all[age < 18]
 dbset(user, _) non_admins = /users/all[status in [{regular}, {premium}]]
 dbset(user, _) /users/all[age >= 18 and status == {admin}]
 dbset(user, _) /users/all[not status == {admin}]
- // showing second 50 results for users that are below 18 or above 62,
- // sorted by age (ascending) and then id (descending)
+// showing second 50 results for users that are below 18 or above 62,
+// sorted by age (ascending) and then id (descending)
 dbset(user, _) users1 = /users/all[age <= 18 or age >= 62; skip 50; limit 50; order +age, -id]
 ```
 
@@ -480,16 +471,16 @@ string /map/m[123]  // unique map association
 intmap(string) /map/m[< 123 and > 456] // a sub-map for keys below 123 and above 456
 ```
 
-// TODO: Add updating; one example doesn't work for now...
-//#### Updating
+#### Updating
 
-//Complete, single-value update:
+Complete, single-value update:
 
-//    /users/all[id == 123] <- {name: "John Doe", age: 32, status: {regular}}
+```opa
+/users/all[id == 123] <- {name: "John Doe", age: 32, status: {regular}}
+```
 
-//Partial, many-values update:
-
-//    /users/all[age < 32] <- {age++}
+<!-- Partial, many-values update: BUGGED -->
+<!--     /users/all[age < 32] <- {age++} -->
 
 Structuring programs
 --------------------
@@ -534,23 +525,25 @@ module OuterModule {
 }
 ```
 
-//[TODO]: Add functors...
+<!-- //[TODO]: Add functors... -->
 
 Debugging Opa
 -------------
 
-[Log](/module/stdlib.core/Log) messages
+[Log](http://doc.opalang.org//module/stdlib.core/Log) messages
 
 ```opa
 // Add logs with Log.debug/info/notice/warning/error/fatal
 Log.info("event_type", "debug msg, x={x}, v={v}")
-/* note that the log will either appear in the browser (use Development Console to see it)
- * or in the terminal where you executed your server, depending on where the code with
- * the debug command is executed
+/* Note that the log will either appear in the browser (use Development Console to see it)
+ * or in the terminal where you executed your server,
+ * depending on where the code with the debug command is executed.
+ * The terminal will only display log higher than notice by default.
+ * All logs go in error.log file.
  */
 ```
 
-The compile cycle is rather long and you don't want to use it to tweak with resources (CSS) etc. Instead you can:
+The compile cycle is a bit long and you don't want to use teh compiler to tweak with resources (CSS) etc. Instead you can:
 
 * compile your app in development mode (without `--compile-release` switch);
 * run it with the `-d` switch (or `--debug-editable-css` or similar);
@@ -561,24 +554,24 @@ The compile cycle is rather long and you don't want to use it to tweak with reso
 Standard library
 ================
 
-//General structure
-//~~~~~~~~~~~~~~~~~
+<!-- //General structure -->
+<!-- //~~~~~~~~~~~~~~~~~ -->
 
-//* +stdlib.core+: core packages.
-//* +stdlib.widgets+: web widgets (stateless)
-//* +stdlib.components+: web components (_i.e._ stateful widgets)
-//* +stdlib.api+: APIs to external services, (_ex._ Facebook, Twitter, ...)
+<!-- //* +stdlib.core+: core packages. -->
+<!-- //* +stdlib.widgets+: web widgets (stateless) -->
+<!-- //* +stdlib.components+: web components (_i.e._ stateful widgets) -->
+<!-- //* +stdlib.apis+: APIs to external services, (_ex._ Facebook, Twitter, ...) -->
 
-//Important packages
-//------------------
+<!-- //Important packages -->
+<!-- //------------------ -->
 
-// parser?
+<!-- // parser? -->
 
-//* <<datatypes,*General data-types*>>: <<bool,bool>>, <<float,float>> <<int,int>>, <<string,string>>, <<date,date>>, <<option,option>>.
-//* <<containers,*Containers*>>: <<list,list>>, <<map,map>>, <<set,set>>.
-//* <<webfeatures,*Web features*>>: <<Server,Server>>, <<xhtml,XHTML>>, <<css,CSS>>, <<dom,DOM>>, <<uri,URLs>>, <<resource,Resource>>, http://ap.opalang.org/module/stdlib.core.color/Color[color], /package/stdlib.web.canvas[canvas], /package/stdlib.web.mail[mail]
-//* <<other,*Other*>>: <<markdown,Markdown>>, <<parsing,Parsing>>
-//* <<external_apis, *External APIs*>>: /package/stdlib.apis.couchdb[CouchDB], /package/stdlib.apis.facebook[Facebook], /package/stdlib.apis.github[GitHub], /package/stdlib.apis.gmaps[Google Maps], /package/stdlib.apis.irc[IRC], /package/stdlib.apis.mongo[MongoDB], /package/stdlib.apis.oauth[OAuth], /package/stdlib.apis.rdf[RDF], /package/stdlib.apis.recaptcha[ReCaptcha], /package/stdlib.apis.twitter[Twitter], /package/stdlib.apis.worldweather[World Weather Online]
+<!-- //* <<datatypes,*General data-types*>>: <<bool,bool>>, <<float,float>> <<int,int>>, <<string,string>>, <<date,date>>, <<option,option>>. -->
+<!-- //* <<containers,*Containers*>>: <<list,list>>, <<map,map>>, <<set,set>>. -->
+<!-- //* <<webfeatures,*Web features*>>: <<Server,Server>>, <<xhtml,XHTML>>, <<css,CSS>>, <<dom,DOM>>, <<uri,URLs>>, <<resource,Resource>>, http://ap.opalang.org/module/stdlib.core.color/Color[color], /package/stdlib.web.canvas[canvas], /package/stdlib.web.mail[mail] -->
+<!-- //* <<other,*Other*>>: <<markdown,Markdown>>, <<parsing,Parsing>> -->
+<!-- //* <<external_apis, *External APIs*>>: /package/stdlib.apis.couchdb[CouchDB], /package/stdlib.apis.facebook[Facebook], /package/stdlib.apis.github[GitHub], /package/stdlib.apis.gmaps[Google Maps], /package/stdlib.apis.irc[IRC], /package/stdlib.apis.mongo[MongoDB], /package/stdlib.apis.oauth[OAuth], /package/stdlib.apis.rdf[RDF], /package/stdlib.apis.recaptcha[ReCaptcha], /package/stdlib.apis.twitter[Twitter], /package/stdlib.apis.worldweather[World Weather Online] -->
 
 General data types
 ------------------
@@ -598,7 +591,7 @@ match (b) {
 }
 ```
 
-[#See the full API#](/module/stdlib.core/Bool)
+[See the full API](http://doc.opalang.org/module/stdlib.core/Bool)
 
 ### float
 
@@ -619,7 +612,7 @@ string s = "Value of f is: {f}"
 option(float) f = Parser.try_parse(Rule.float, "3.14159")
 ```
 
-[#See the full API#](/module/stdlib.core/Float)
+[See the full API](http://doc.opalang.org/module/stdlib.core/Float)
 
 ### int
 
@@ -638,7 +631,7 @@ string s = "Value of i is: {i}"
 option(int) i = Parser.try_parse(Rule.integer, "42")
 ```
 
-[#See the full API#](/module/stdlib.core/Int)
+[See the full API](http://doc.opalang.org/module/stdlib.core/Int)
 
 ### string
 
@@ -647,24 +640,25 @@ option(int) i = Parser.try_parse(Rule.integer, "42")
 string s = "This is a string"
 // concatenation
 s = s1 ^ s2
+s = s1 + s2
 // or with inserts
 s = "Hey, {name}, nice to meet you!"
 // length
 String.length("Hello") == 5
 // n'th character
-String.get(1, "Hello")  == "e"
+String.get(1, "Hello") == "e"
 // dividing at a separator
-String.explode(",", "1,2,3")  == ["1", "2", "3"]
+String.explode(",", "1,2,3") == ["1", "2", "3"]
 // flattening a list of string
 String.flatten(["1", "2", "3"]) == "123"
 ```
 
-See also: [String.capitalize](/value/stdlib.core/String/capitalize), [String.get_prefix](/value/stdlib.core/String/get_prefix), [String.get_suffix](/value/stdlib.core/String/get_suffix), [String.has_prefix](/value/stdlib.core/String/has_prefix), [String.has_suffix](/value/stdlib.core/String/has_suffix), [String.init](/value/stdlib.core/String/init), [String.lowercase](/value/stdlib.core/String/lowercase), [String.print_list](/value/stdlib.core/String/print_list), [String.replace](/value/stdlib.core/String/replace), [String.reverse](/value/stdlib.core/String/reverse), [String.substring](/value/stdlib.core/String/substring), [String.trim](/value/stdlib.core/String/trim), [String.uppercase](/value/stdlib.core/String/uppercase)
+See also: [String.capitalize](http://doc.opalang.org/value/stdlib.core/String/capitalize), [String.get_prefix](http://doc.opalang.org/value/stdlib.core/String/get_prefix), [String.get_suffix](http://doc.opalang.org/value/stdlib.core/String/get_suffix), [String.has_prefix](http://doc.opalang.org/value/stdlib.core/String/has_prefix), [String.has_suffix](http://doc.opalang.org/value/stdlib.core/String/has_suffix), [String.init](http://doc.opalang.org/value/stdlib.core/String/init), [String.lowercase](http://doc.opalang.org/value/stdlib.core/String/lowercase), [String.print_list](http://doc.opalang.org/value/stdlib.core/String/print_list), [String.replace](http://doc.opalang.org/value/stdlib.core/String/replace), [String.reverse](http://doc.opalang.org/value/stdlib.core/String/reverse), [String.substring](http://doc.opalang.org/value/stdlib.core/String/substring), [String.trim](http://doc.opalang.org/value/stdlib.core/String/trim), [String.uppercase](http://doc.opalang.org/value/stdlib.core/String/uppercase)
 
-[#See the full API#](/module/stdlib.core/String)
+[See the full API](http://doc.opalang.org/module/stdlib.core/String)
 
-//### date
-//[TODO]
+<!-- //### date -->
+<!-- //[TODO] -->
 
 ### option
 
@@ -685,9 +679,9 @@ match (opt) {
 string s = opt ? "default"
 ```
 
-See also: [Option.map](/value/stdlib.core/Option/map), [Option.switch](/value/stdlib.core/Option/switch)
+See also: [Option.map](http://doc.opalang.org/value/stdlib.core/Option/map), [Option.switch](http://doc.opalang.org/value/stdlib.core/Option/switch)
 
-[#See the full API#](/module/stdlib.core/Option)
+[See the full API](http://doc.opalang.org/module/stdlib.core/Option)
 
 Containers
 ----------
@@ -731,9 +725,9 @@ List.mem(3, [6, 3]) == true
 List.to_string([1, 3, 5]) = "[1, 3, 5]"
 ```
 
-See also: [List.assoc](/value/stdlib.core/List/assoc), [List.exists](/value/stdlib.core/List/exists), [List.filter](/value/stdlib.core/List/filter), [List.find](/value/stdlib.core/List/find), [List.flatten](/value/stdlib.core/List/flatten), [List.get](/value/stdlib.core/List/get), [List.init](/value/stdlib.core/List/init), [/value/stdlib.core/List/nth](List.nth), [List.remove](/value/stdlib.core/List/remove), [List.rev](/value/stdlib.core/List/rev).
+See also: [List.assoc](http://doc.opalang.org/value/stdlib.core/List/assoc), [List.exists](http://doc.opalang.org/value/stdlib.core/List/exists), [List.filter](http://doc.opalang.org/value/stdlib.core/List/filter), [List.find](http://doc.opalang.org/value/stdlib.core/List/find), [List.flatten](http://doc.opalang.org/value/stdlib.core/List/flatten), [List.get](http://doc.opalang.org/value/stdlib.core/List/get), [List.init](http://doc.opalang.org/value/stdlib.core/List/init), [List.nth](http://doc.opalang.org/value/stdlib.core/List/nth), [List.remove](http://doc.opalang.org/value/stdlib.core/List/remove), [List.rev](http://doc.opalang.org/value/stdlib.core/List/rev).
 
-[#See the full API#](/module/stdlib.core/List)
+[See the full API](http://doc.opalang.org/module/stdlib.core/List)
 
 ### map
 
@@ -761,11 +755,11 @@ if (Map.mem("seven", map)) { ... } else { ... }
 option(int) v = Map.get("seven", map)
 ```
 
-Iterators: `fold`, `map`, `iter`, `filter` -- similar to [lists](/refcard/Standard-library/Containers/list).
+Iterators: `fold`, `map`, `iter`, `filter` -- similar to [[lists|Reference card#list]].
 
-[#See the full API#](/package/stdlib.core.map)
+[See the full API](http://doc.opalang.org/package/stdlib.core.map)
 
-//[TODO] add See also
+<!-- //[TODO] add See also -->
 
 ### set
 
@@ -792,10 +786,11 @@ if (Set.mem("Dave", set)) { ... } else { ... }
 option(int) v = Set.get("Alice")
 ```
 
-Iterators: `fold`, `map`, `iter` -- similar to [lists](/refcard/Standard-library/Containers/list) and [maps](/refcard/Standard-library/Containers/map)
+Iterators: `fold`, `map`, `iter` -- similar to [[lists|Reference card#list]] and [[maps|Reference card#map]].
 
-[#See the full API#](/package/stdlib.core.set)
-//[TODO] add See also
+[See the full API](http://doc.opalang.org/package/stdlib.core.set)
+
+<!-- //[TODO] add See also -->
 
 Web features
 ------------
@@ -857,7 +852,7 @@ Server.start(
 )
 ```
 
-[#See the full API#](/module/stdlib.core.web.server/Server)
+[See the full API](http://doc.opalang.org/module/stdlib.core.web.server/Server)
 
 ### XHTML
 
@@ -878,10 +873,11 @@ function block(title, content) {
   <div class=block>
     <span class="{class}">
     </span>
+  </div>
 }
 ```
 
-[#See the full API#](/module/stdlib.core.xhtml/Xhtml)
+[See the full API](http://doc.opalang.org/module/stdlib.core.xhtml/Xhtml)
 
 ### CSS
 
@@ -894,14 +890,14 @@ span = <span style={red_style} />
 function div(width, height, content) {
   <div style={ css { height: {height}px; width: {width}px }}>
     {content}
-  </>
+  </div>
 }
 
-// a top-level css section defines application-wide css
-css = css
-  .body {
-    background: red
-  }
+<!-- // a top-level css section defines application-wide css -->
+<!-- css = css -->
+<!--   .body { -->
+<!--     background: red -->
+<!--   } -->
 
 // one can also register external css (from a separate project file)
 Server.start(Server.http,
@@ -910,15 +906,13 @@ Server.start(Server.http,
   ])
 ```
 
-It's very easy to use [Bootstrap](http://twitter.github.com/bootstrap) in Opa. Check [this page](http://bootstrap.opalang.org) for more info.
+<!-- It's very easy to use [Bootstrap](http://twitter.github.com/bootstrap) in Opa. Check [this page](http://bootstrap.opalang.org) for more info. -->
 
-See [syntax introduction](/refcard/The-language/Expressions/XHTML) for more info.
-
-[#See the full API#](/module/stdlib.core.xhtml/Css)
+[See the full API](http://doc.opalang.org/module/stdlib.core.xhtml/Css)
 
 ### DOM
 
-See [syntax introduction](/refcard/The-language/Expressions/XHTML) for some introduction to DOM manipulation.
+See [[syntax introduction|Reference card#XHTML]] for some introduction to DOM manipulation.
 
 ```opa
 // get a fresh ID
@@ -927,7 +921,7 @@ Dom.fresh_id()
 // DOM selections
 #test                   // element with ID "test"
 #{test}                 // element with ID equal to (string) variable 'test'
-Dom.select_all()        // complete document
+Dom.select_document()   // complete document
 Dom.select_class(class) // all elements with class 'class'
 // and much more...
 
@@ -936,9 +930,9 @@ Dom.transition(#some_id, Dom.Effect.fade_out())
 Dom.transition(dom_selection, Dom.Effect.slide_in())
 ```
 
-For more effects and ways of applying them see the: /module/stdlib.core.xhtml/Dom/Effect[Dom.Effect] module.
+For more effects and ways of applying them see the: [Dom.Effect](http://doc.opalang.org/module/stdlib.core.xhtml/Dom/Effect) module.
 
-[#See the full API#](/module/stdlib.core.xhtml/Dom)
+[See the full API](http://doc.opalang.org/module/stdlib.core.xhtml/Dom)
 
 ### URLs
 
@@ -964,7 +958,7 @@ function dispatch(url) {
 Server.start(Server.http, { dispatch: start })
 ```
 
-[#See the full API#](/module/stdlib.core.web.core/Uri)
+[See the full API](http://doc.opalang.org/module/stdlib.core.web.core/Uri)
 
 ### Resource
 
@@ -993,26 +987,26 @@ function start(url) {
 Server.start(Server.http, {dispatch: start})
 ```
 
-[#See the full API#](/module/stdlib.core.web.resource/Resource)
+[See the full API](http://doc.opalang.org/module/stdlib.core.web.resource/Resource)
 
-//Other
-//-----
-//### Markdown
-//[TODO]
-//### Parsing
-//[TODO]
+<!-- //Other -->
+<!-- //----- -->
+<!-- //### Markdown -->
+<!-- //[TODO] -->
+<!-- //### Parsing -->
+<!-- //[TODO] -->
 
 External APIs
 -------------
-![^MongoDB (stdlib.apis.mongo)^]{/package/stdlib.apis.mongo}(/resources/img/api-mongodb.jpg)
-![^CouchDB (stdlib.apis.couchdb)^]{/package/stdlib.apis.couchdb}(/resources/img/api-couchdb.jpg)
-![^Dropbox (stdlib.apis.dropbox)^]{/package/stdlib.apis.dropbox}(/resources/img/api-dropbox.jpg)
-![^Facebook (stdlib.apis.facebook)^]{/package/stdlib.apis.facebook}(/resources/img/api-facebook.jpg)
-![^GitHub (stdlib.apis.github)^]{/package/stdlib.apis.github}(/resources/img/api-github.jpg)
-![^Twitter (stdlib.apis.twitter)^]{/package/stdlib.apis.twitter}(/resources/img/api-twitter.jpg)
-![^Google Maps (stdlib.apis.gmaps)^]{/package/stdlib.apis.gmaps}(/resources/img/api-google-maps.jpg)
-![^IRC (stdlib.apis.irc)^]{/package/stdlib.apis.irc}(/resources/img/api-irc.jpg)
-![^OAuth (stdlib.apis.oauth)^]{/package/stdlib.apis.oauth}(/resources/img/api-oauth.jpg)
-![^RDF (stdlib.apis.rdf)^]{/package/stdlib.apis.rdf}(/resources/img/api-rdf.jpg)
-![^ReCaptcha (stdlib.apis.recaptcha)^]{/package/stdlib.apis.recaptcha}(/resources/img/api-recaptcha.jpg)
-![^World Weather Online (stdlib.apis.worldweather)^]{/package/stdlib.apis.worldweather}(/resources/img/api-worldweatheronline.jpg)
+![^MongoDB (stdlib.apis.mongo)^]{/package/stdlib.apis.mongo}(http://doc.opalang.org/resources/img/api-mongodb.jpg)
+![^CouchDB (stdlib.apis.couchdb)^]{/package/stdlib.apis.couchdb}(http://doc.opalang.org/resources/img/api-couchdb.jpg)
+![^Dropbox (stdlib.apis.dropbox)^]{/package/stdlib.apis.dropbox}(http://doc.opalang.org/resources/img/api-dropbox.jpg)
+![^Facebook (stdlib.apis.facebook)^]{/package/stdlib.apis.facebook}(http://doc.opalang.org/resources/img/api-facebook.jpg)
+![^GitHub (stdlib.apis.github)^]{/package/stdlib.apis.github}(http://doc.opalang.org/resources/img/api-github.jpg)
+![^Twitter (stdlib.apis.twitter)^]{/package/stdlib.apis.twitter}(http://doc.opalang.org/resources/img/api-twitter.jpg)
+![^Google Maps (stdlib.apis.gmaps)^]{/package/stdlib.apis.gmaps}(http://doc.opalang.org/resources/img/api-google-maps.jpg)
+![^IRC (stdlib.apis.irc)^]{/package/stdlib.apis.irc}(http://doc.opalang.org/resources/img/api-irc.jpg)
+![^OAuth (stdlib.apis.oauth)^]{/package/stdlib.apis.oauth}(http://doc.opalang.org/resources/img/api-oauth.jpg)
+![^RDF (stdlib.apis.rdf)^]{/package/stdlib.apis.rdf}(http://doc.opalang.org/resources/img/api-rdf.jpg)
+![^ReCaptcha (stdlib.apis.recaptcha)^]{/package/stdlib.apis.recaptcha}(http://doc.opalang.org/resources/img/api-recaptcha.jpg)
+![^World Weather Online (stdlib.apis.worldweather)^]{/package/stdlib.apis.worldweather}(http://doc.opalang.org/resources/img/api-worldweatheronline.jpg)
