@@ -930,6 +930,7 @@ For more effects and ways of applying them see the: [Dom.Effect](http://doc.opal
 
 ### URLs
 
+```opa
 // URI definition:
 type Uri.uri = Uri.absolute or Uri.relative or Uri.mailto
 // where Uri.relative is:
