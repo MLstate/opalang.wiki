@@ -28,7 +28,9 @@ where to find the distant REST server.
 
 If you are curious, this is the full source code of the REST wiki client (which also acts as a server):
 
-[opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa
+[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa)
+
+<!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa -->
 
 The web client
 --------------
@@ -37,7 +39,7 @@ To connect to distant servers and services, Opa offers a module called
 `WebClient`. The following extract adapts `load_source` to perform loading from
 a distant service:
 
-```
+```opa
 exposed function load_source(topic) {
     match (WebClient.Get.try_get(uri_for_topic(topic))) {
     case {failure: _} : "Error, could not connect";
@@ -77,18 +79,17 @@ perform a rough decoding of the server response and categorize it as a success
 etc.)  (`default` case). In case of success, we return the content of the response,
 e.g. `success.content`.
 
-{block}[TIP]
-### There's more to distribution than REST
-Do not forget that this web client is a demonstration of REST. In Opa, REST is
-but one of the many ways of handling distribution. Indeed, as long
-as your application is written only in Opa, Opa can perform distribution
-automatically, using protocols that are largely more efficient for this purpose
-than REST.
-{block}
+**TIP: There's more to distribution than REST**
+
+	Do not forget that this web client is a demonstration of REST. In Opa, REST is
+	but one of the many ways of handling distribution. Indeed, as long
+	as your application is written only in Opa, Opa can perform distribution
+	automatically, using protocols that are largely more efficient for this purpose
+	than REST.
 
 Function `remove_topic` is even simpler (we ignore the result of the operation):
 
-```
+```opa
 function remove_topic(topic) {
     _ = WebClient.Delete.try_delete(uri_for_topic(topic));
     void;
@@ -98,7 +99,7 @@ function remove_topic(topic) {
 We can similarly adapt `load_rendered`, with a slight change to use the API
 we have previously published:
 
-```
+```opa
 exposed function load_rendered(topic) {
     source = load_source(topic);
     Markdown.xhtml_of_string(Markdown.default_options, source);
@@ -107,7 +108,7 @@ exposed function load_rendered(topic) {
 
 Finally, we can adapt `save_source`, as follows:
 
-```
+```opa
 exposed function save_source(topic, source) {
     match (WebClient.Post.try_post(uri_for_topic(topic), source)) {
     case { failure: _ }:
@@ -136,7 +137,7 @@ Improving error reporting
 We add a `<div>` called `show_messages` to the HTML-like user interface,
 and we update it in `edit` and `save`, as follows:
 
-```
+```opa
 function display(topic) {
   Resource.styled_page("About {topic}", ["/resources/css.css"],
     <div id=#header><div id=#logo></div>About {topic}</div>
@@ -174,14 +175,13 @@ Working with URIs
 We have already been using URIs by performing pattern-matching on them inside dispatchers. It is now
 time to build new URIs for our function `uri_for_topic`.
 
-{block}[TIP]
-### About absolute URIs
-Many languages consider that a URI is simply a `string`. In Opa, URIs come in several flavors.
-So far, we have been using _absolute uris_, as defined
-by the following type:
+**TIP: About absolute URIs**
 
-```
-type Uri.absolute =
+	Many languages consider that a URI is simply a `string`. In Opa, URIs come in several flavors.
+	So far, we have been using _absolute uris_, as defined
+	by the following type:
+
+	type Uri.absolute =
     { option(string)        schema
     , Uri.uri_credentials   credentials
     , string                domain
@@ -191,29 +191,27 @@ type Uri.absolute =
     , option(string)        fragment
     }
 
-type Uri.uri_credentials =
+	type Uri.uri_credentials =
     { option(string) username
     , option(string) password
     }
-```
 
-Other flavor exists, e.g. to handle e-mail addresses, relative URIs, etc.
+	Other flavor exists, e.g. to handle e-mail addresses, relative URIs, etc.
 
-The most general form of URI is `Uri.uri`, whose definition looks like:
+	The most general form of URI is `Uri.uri`, whose definition looks like:
 
     type Uri.uri = Uri.absolute or Uri.relative or ...
 
-To cast an `Uri.absolute` into a `Uri.uri`, use function `Uri.of_absolute`.
-To build a `Uri.absolute`, you can either construct a record manually or
-_derive_ one from `Uri.default_absolute`.
-{block}
+	To cast an `Uri.absolute` into a `Uri.uri`, use function `Uri.of_absolute`.
+	To build a `Uri.absolute`, you can either construct a record manually or
+	_derive_ one from `Uri.default_absolute`.
 
 To match the API we have defined earlier, we need to place requests for `topic`
 at URI `http://myserver/_rest_/topic`. In other words, we may write:
 
 ###### `uri_for_topic` (first version)
 
-```
+```opa
 function uri_for_topic(topic) {
   Uri.of_absolute(
     { schema: {some: "http"}
@@ -234,7 +232,7 @@ to mention that they are not used. So we will prefer to _derive_ a uri from
 
 ###### `uri_for_topic` (with derivation)
 
-```
+```opa
 function uri_for_topic(topic) {
   Uri.of_absolute(
     {Uri.default_absolute with
@@ -247,26 +245,24 @@ function uri_for_topic(topic) {
 }
 ```
 
-{block}[TIP]
+**TIP: Record derivation**
 
-### Record derivation
 
-Use _record derivation_ to construct a record from another one by modifying several fields.
-For instance, if we have
+	Use _record derivation_ to construct a record from another one by modifying several fields.
+	For instance, if we have
 
     foo = {a: 1, b: 2}
 
-we may write
+	we may write
 
     bar = {foo with b: 17}
 
-This is equivalent to the following
+	This is equivalent to the following
 
     bar = {a: foo.a, b: 17}
 
-Using record derivation is a good habit, as it is not only more readable than
-copying field values from one record to another, but also faster.
-{block}
+	Using record derivation is a good habit, as it is not only more readable than
+	copying field values from one record to another, but also faster.
 
 With this, your client wiki is complete:
 
@@ -292,7 +288,7 @@ our horizon.
 
 In this case, expanding our horizon starts by rewriting `uri_for_topic` as follows:
 
-```
+```opa
 uri_for_topic =
   function(topic) {
     Uri.of_absolute({Uri.default_absolute with
@@ -308,7 +304,7 @@ So far, this is absolutely equivalent to what we had written earlier.
 While we have not changed the behavior of the function at all, this rewrite is a
 nice opportunity to split the construction URI in two parts, as follows:
 
-```
+```opa
 uri_for_topic =
   base_uri = {Uri.default_absolute with
      schema: {some: "http"},
@@ -328,15 +324,14 @@ function itself is built, it first initializes a (local) value called `base_uri`
 which it uses whenever the function is called. This is an example use of
 _closures_.
 
-{block}[TIP]
-### About closures
-You have already met closures in previous chapters. Indeed, most of the event handlers
-we have been using so far are closures.
+**TIP: About closures**
 
-Rigorously, a _closure_ is a function which uses some values that are local but
-defined outside of the function itself. Closures are a very powerful mechanism
-used in many places in Opa, in particular for event handlers.
-{block}
+	You have already met closures in previous chapters. Indeed, most of the event handlers
+	we have been using so far are closures.
+
+	Rigorously, a _closure_ is a function which uses some values that are local but
+	defined outside of the function itself. Closures are a very powerful mechanism
+	used in many places in Opa, in particular for event handlers.
 
 With this rewrite, the only task we still have ahead of us is changing `base_uri`
 so that it uses options specified on the command-line or in an option file. For
@@ -344,7 +339,7 @@ both purposes, Opa offers a module `CommandLine`:
 
 ###### `uri_for_topic` with command-line filter (incomplete)
 
-```
+```opa
 uri_for_topic =
   default_uri =
     {Uri.default_absolute with
@@ -382,7 +377,7 @@ parser_) to our family, as follows:
 
 ###### Parsing option `--wiki-server-port`
 
-```
+```opa
 port_parser =
   {CommandLine.default_parser with
     names: ["--wiki-server-port"],
@@ -408,31 +403,30 @@ reject it. Here, we just want a non-negative integer (aka a "natural number"), a
 construction for which the library offers a predefined text parser called
 `Rule.natural`.  We call the result `y`.
 
-{block}[TIP]
-### About text parsers
-Opa offers a powerful text analysis feature with text parsers. Text parsers have roughly
-the same role as regular expressions engines found in many web-related languages,
-but they are considerably more powerful.
+**TIP: About text parsers**
 
-A text parser is introduced with keyword `parser` and has a syntax roughly comparable
-to pattern-matching:
+	Opa offers a powerful text analysis feature with text parsers. Text parsers have roughly
+	the same role as regular expressions engines found in many web-related languages,
+	but they are considerably more powerful.
 
-```
-parser {
-case y=Rule.natural : //do something with y
-case y=Rule.hex     : //do something with y
-case "none"         : //...
-```
+	A text parser is introduced with keyword `parser` and has a syntax roughly comparable
+	to pattern-matching:
 
-This parser will accept any non-negative integer and execute the first branch,
-or any hexadecimal integer and execute the second branch, or the character
-string `"none"` and execute the third branch. If none of the branches matches
-the text, parsing fails.
+	```opa
+	parser {
+	case y=Rule.natural : //do something with y
+	case y=Rule.hex     : //do something with y
+	case "none"         : //...
+	```
 
-The core function for applying a text parser to some text is `Parser.try_parse`.
-You can find a number of predefined parsing functions in module `Rule`. Additional
-modules offer custom parsing, e.g. `Uri.uri_parser`.
-{block}
+	This parser will accept any non-negative integer and execute the first branch,
+	or any hexadecimal integer and execute the second branch, or the character
+	string `"none"` and execute the third branch. If none of the branches matches
+	the text, parsing fails.
+
+	The core function for applying a text parser to some text is `Parser.try_parse`.
+	You can find a number of predefined parsing functions in module `Rule`. Additional
+	modules offer custom parsing, e.g. `Uri.uri_parser`.
 
 The result of `on_param` must have one of three shapes:
 
@@ -448,7 +442,7 @@ We can now define in the exact same manner the command-line parser for the host:
 
 ###### Parsing option `--wiki-server-domain`
 
-```
+```opa
 domain_parser =
   {CommandLine.default_parser with
     names: ["--wiki-server-domain"],
@@ -465,7 +459,7 @@ additional documentation, we obtain:
 
 ###### Command-line arguments (complete)
 
-```
+```opa
 uri_for_topic =
   domain_parser =
     {CommandLine.default_parser with
@@ -520,30 +514,26 @@ Modify the wiki of the previous exercise so that:
 * if no server is specified from the command-line, it behaves exactly as the non-REST wiki;
 * otherwise, behave as the wiki of the previous exercise.
 
-{block}[TIP]
-### Using tuples
-For this exercise, you may need to define not just one function using the command-line
-but several. In this case, it will probably be interesting to use a _tuple_ definition,
-such as
+**TIP: Using tuples**
 
-```
-(a, b) =
-    x = 50;
-    (x, x+1)
-```
+	For this exercise, you may need to define not just one function using the command-line
+	but several. In this case, it will probably be interesting to use a _tuple_ definition,
+	such as
 
-This tuple definition defines both `a = 50` and `b = 51`. You can, of course, use
-more complex expressions instead of `50`.
-{block}
+	(a, b) =
+	  x = 50;
+	  (x, x+1)
+
+	This tuple definition defines both `a = 50` and `b = 51`. You can, of course, use
+	more complex expressions instead of `50`.
 
 ### Architecting a REST chat
 
 How would you design a chat distributed among servers using only REST for communications between servers?
 
-{block}[TIP]
-### A REST chat?
-While it is definitely possible to write a REST-based chat in Opa, this is not the preferred
-way of implementing a multi-server application. But it is an interesting exercise, if
-only to experience the contrast between manual REST-style distribution and
-automated Opa-style distribution.
-{block}
+**TIP: A REST chat?**
+
+	While it is definitely possible to write a REST-based chat in Opa, this is not the preferred
+	way of implementing a multi-server application. But it is an interesting exercise, if
+	only to experience the contrast between manual REST-style distribution and
+	automated Opa-style distribution.
