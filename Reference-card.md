@@ -959,6 +959,7 @@ Server.start(Server.http, { dispatch: start })
 
 Resources are objects that can be served by the server to the clients, such as web pages, images, scripts, stylesheets etc.
 
+```opa
 // Constructing resources
 Resource.page("Page title", <span>Page body</>)     // HTML page
 Resource.styled_page(title,
