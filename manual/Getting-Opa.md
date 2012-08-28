@@ -40,7 +40,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
 	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
-- Download [Opa for Mac OS X](http://www.opalang.org/get.xmlt).
+- Download [Opa for Mac OS X](http://opalang.org/get.xmlt).
 - Once the download is complete, if your browser does not open automatically the file you have just downloaded, go to your Download folder and open this file. This should open a new Finder window containing the Opa installer package.
 - Open the Opa installer package by double-clicking on it.
 - Follow the instructions on the screen. You will need the password of an administrative account.
