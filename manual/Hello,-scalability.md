@@ -40,7 +40,7 @@ Firstly, make sure that you can connect through ssh to computers you want instan
 Secondly, check whether these computers have *base64* installed.
 Thirdly, check whether *HAProxy* is installed on your localhost.
 
-If you don't know how to do any of these steps, don't panic and have a look at the [FAQ](/manual/Hello--scalability/Frequently-Asked-Questions)
+If you don't know how to do any of these steps, don't panic and have a look at the [[FAQ|Hello, scalability#Frequently-Asked-Questions]]
 
 It's now time to distribute !
 
@@ -117,12 +117,11 @@ launched_ will return the _same_ network. Consequently, whenever a client calls
 
 We will detail this further in the reference chapters.
 
-{block}[TIP]
-### Non-cloud networks
-You can of course declare networks that you do not want to publish in the
-distribution directory. For this purpose, use function `Network.empty`
-rather than `Network.cloud`.
-{block}
+**TIP: Non-cloud networks**
+
+	You can of course declare networks that you do not want to publish in the
+	distribution directory. For this purpose, use function `Network.empty`
+	rather than `Network.cloud`.
 
 ### How does Hello, wiki work?
 
@@ -192,9 +191,9 @@ You can of course distribute your service on more then one instance, and not onl
 
 You can, of course, use Amazon's load-balancer instead of Opa's load balancer.
 
-{block}[WARNING]
-Check that each instance can reach every other one e.g. launching EC2 instances from a computer in a local network may raise issues because the EC2 instances won't be able to reach hosts in the sub-network.
-{block}
+**WARNING: **
+
+	Check that each instance can reach every other one e.g. launching EC2 instances from a computer in a local network may raise issues because the EC2 instances won't be able to reach hosts in the sub-network.
 
 ### My application does not use any database, do I have to get it started anyway?
 
