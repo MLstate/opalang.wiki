@@ -141,7 +141,7 @@ String literals are constructed using double quotes `"..."`. Please note that si
 string s = "This is a string"
 ```
 
-String concatenation are done with the `^` operator, or `+` operator. See also [[here|reference card#string]] for more about functions for string manipulation.
+String concatenation are done with the `^` operator, or `+` operator. See [[later below|reference card#string]] for more about functions for string manipulation.
 
 ```opa
 string hello = "Hello" ^ " world"
