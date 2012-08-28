@@ -71,10 +71,10 @@ type option('a) = {'a some} or {none}
 
 // recursive type
 type list('a) = {nil} or {'a hd, list('a) tl}
-type bin_tree('a) = {'a leaf} or {tree('a) left, tree('b) right}
+type bin_tree('a) = {'a leaf} or {bin_tree('a) left, bin_tree('b) right}
 ```
 
-//[TODO]: Add module types and functor types
+<!-- //[TODO]: Add module types and functor types -->
 
 Expressions
 -----------
@@ -90,7 +90,9 @@ function int incr(int x) {
 }
 
 // type annotations for arguments and results can be omitted
-function incr_alt(x) { x + 1 }
+function incr_alt(x) {
+  x + 1
+}
 
 // function with local bindings and using tuples for arguments
 function distance((x1, y1), (x2, y2)) {
@@ -105,11 +107,11 @@ function(x) { x + 1 }
 // mutually recursive functions; 'recursive' and 'and' only
 // needed for *local* functions (not needed at top-level)
 recursive function odd(x) { if (x == 1) true else even(x-1) }
-and function even(x) { if (x == 0) true else odd(x-1) }
+      and function even(x) { if (x == 0) true else odd(x-1) }
 ```
 
-//[TODO]: Add recursive functions
-//[TODO]: Add partial application
+<!-- //[TODO]: Add recursive functions -->
+<!-- //[TODO]: Add partial application -->
 
 #### Function/module modifiers
 
@@ -139,7 +141,7 @@ String literals are constructed using double quotes `"..."`. Please note that si
 string s = "This is a string"
 ```
 
-String concatenation. See also [here](/refcard/Standard-library/General-data-types/string) for more about functions for string manipulation.
+String concatenation. See also [here](#string) for more about functions for string manipulation.
 
 ```opa
 string hello = "Hello" ^ " world"
