@@ -141,7 +141,7 @@ String literals are constructed using double quotes `"..."`. Please note that si
 string s = "This is a string"
 ```
 
-String concatenation. See also [here](#string) for more about functions for string manipulation.
+String concatenation. See also [[here|#string]] for more about functions for string manipulation.
 
 ```opa
 string hello = "Hello" ^ " world"
