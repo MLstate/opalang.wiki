@@ -141,10 +141,11 @@ String literals are constructed using double quotes `"..."`. Please note that si
 string s = "This is a string"
 ```
 
-String concatenation. See also [[here|reference card#string]] for more about functions for string manipulation.
+String concatenation are done with the `^` operator, or `+` operator. See also [[here|reference card#string]] for more about functions for string manipulation.
 
 ```opa
 string hello = "Hello" ^ " world"
+string hello = "Hello" + " world"
 ```
 
 A particular feature of Opa are *inserts*, which you'll use a lot. They allow to insert values into a string using curly braces.
