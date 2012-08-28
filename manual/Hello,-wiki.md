@@ -16,7 +16,7 @@ Overview
 
 Let us start with a picture of the wiki application we will develop in this chapter:
 
-![Final version of the Hello wiki application](/resources/manual/img/hello_wiki/result.png)
+![Final version of the Hello wiki application](http://doc.opalang.org/resources/manual/img/hello_wiki/result.png)
 
 This web application stores pages and lets users edit them, using [Markdown syntax](http://en.wikipedia.org/wiki/Markdown),
 which is a popular markup language that supports headings, links, lists, images etc.
