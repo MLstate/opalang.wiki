@@ -721,7 +721,7 @@ reCaptcha, you should register your own public/private key pair.
 
 We may now compile the application, as usual
 
-    opa recaptcha.opp hello_recaptcha.opa
+    opa recaptcha.opp hello_recaptcha_test.opa
 
 Questions
 ---------
