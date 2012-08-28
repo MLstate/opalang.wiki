@@ -15,7 +15,7 @@ Overview
 
 As in previous chapters, let us start with a picture of the application we will develop in this chapter:
 
-![Final version of the Hello reCaptcha application](/resources/manual/img/hello_recaptcha/result.png)
+![Final version of the Hello reCaptcha application](http://doc.opalang.org/resources/manual/img/hello_recaptcha/result.png)
 
 This simple application prompts users to recognize words that are considered too
 difficult to read by a computer in the current state of the art of character
@@ -29,19 +29,18 @@ server (to contact Google's servers and check the validity of the answer).
 
 If you are curious, this is the full source code of our application:
 
-[opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha_app.opa
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha) | [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_app.opa)
+
+<!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha_app.opa -->
 
 Of course, since the features are provided by Google reCaptcha, the most
 interesting aspects of the code are not to be found in the source of the
 application itself, but in how we define the binding of reCaptcha for Opa.
 
-This is done in two parts. At high-level, we find the Opa package:
+This is done in two parts. At high-level, we find [the Opa package](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa).
+<!-- [opa]file://hello_recaptcha/hello_recaptcha.opa -->
 
-[opa]file://hello_recaptcha/hello_recaptcha.opa
-
-At low level, we find the JavaScript binding:
-
-[js]file://hello_recaptcha/recaptcha.js
+At low level, we find [the JavaScript binding](https://github.com/MLstate/hello_recaptcha/blob/master/recaptcha.js).
 
 In the rest of the chapter, we will walk you through all the concepts and
 constructions introduced in these listings.
@@ -53,22 +52,21 @@ The [documentation of the reCaptcha API](http://code.google.com/apis/recaptcha/d
 details five methods of a JavaScript object called `Recaptcha`,
 that should be called at distinct stages of the use of the API. Our first step
 will therefore be to bind each of these methods to Opa, through the mechanism of
-the [Binding System Library](/manual/Hello--bindings----Binding-other-languages).
+the [[Binding System Library|Hello, bindings -- Binding other languages]].
 
-{block}[TIP]
-### About the BSL
-The Binding System Library was developed to allow _binding_ external features
-to Opa. The mechanism is used at low-level in Opa itself, to bind Opa to
-browser features, but also to server features.
+**TIP: About the BSL**
 
-At the time of this writing, the BSL provides native bindings with JavaScript
-and OCaml, and can be used to bind to most languages, including C.
+	The Binding System Library was developed to allow _binding_ external features
+	to Opa. The mechanism is used at low-level in Opa itself, to bind Opa to
+	browser features, but also to server features.
 
-This chapter shows how to plug Opa with some JavaScript client code.
-The chapter about the [BSL](/manual/Hello--bindings----Binding-other-languages) will also show how to
-[bind Opa and Ocaml](/manual/Hello--bindings----Binding-other-languages/Binding-Ocaml-and-JavaScript), and
-[how to use C primitives from Opa](/manual/Hello--bindings----Binding-other-languages/Binding-C).
-{block}
+	At the time of this writing, the BSL provides native bindings with JavaScript
+	and OCaml, and can be used to bind to most languages, including C.
+
+	This chapter shows how to plug Opa with some JavaScript client code.
+	The chapter about the [[BSL|Hello, bindings -- Binding other languages]] will also show how to
+	[[bind Opa and Ocaml|Hello, bindings -- Binding other languages#Binding-Ocaml-and-JavaScript]], and
+	[[how to use C primitives from Opa|Hello, bindings -- Binding other languages#Binding-C]].
 
 For this purpose, we will create a file called `recaptcha.js`, and that we
 will populate with Opa-to-JavaScript bindings.
@@ -76,7 +74,7 @@ will populate with Opa-to-JavaScript bindings.
 Let us start with initialization. The documentation states that any use of
 the JavaScript API must initialize the `Recaptcha` object as follows:
 
-```
+```opa
 Recaptcha.create(pubkey,
    id,
    {
@@ -98,7 +96,7 @@ We specify this as follows:
 
 ###### Binding initialization (extract of `recaptcha.js`)
 
-```
+```opa
 ##register init: string, string, string -> void
 ##args(id, pubkey, theme)
 {
@@ -125,22 +123,21 @@ checks.
 The rest of the extract is regular JavaScript, copied directly from the
 documentation of reCaptcha.
 
-{block}[CAUTION]
-### About `void`
-The only surprise may be that there is no final
-`return`. Indeed, in regular JavaScript, functions with no `return` value actually
-return `undefined`. By opposition, Opa is stricter and does not allow
-`undefined` values. Since our definition states that `init` always
-returns a `void`, the BSL will apply an automatic transformation
-of the Javascrit code so that once bined in Opa, the function returns
-`void`.
+**CAUTION: About `void`**
 
-In Opa, functions always return a value, even if this value is `void`. This is
-true even of functions implemented in JavaScript.
+	The only surprise may be that there is no final
+	`return`. Indeed, in regular JavaScript, functions with no `return` value actually
+	return `undefined`. By opposition, Opa is stricter and does not allow
+	`undefined` values. Since our definition states that `init` always
+	returns a `void`, the BSL will apply an automatic transformation
+	of the Javascrit code so that once bined in Opa, the function returns
+	`void`.
 
-Therefore, if a BSL JavaScript function has type `... -> void`, once in Opa,
-it returns `void`.
-{block}
+	In Opa, functions always return a value, even if this value is `void`. This is
+	true even of functions implemented in JavaScript.
+
+	Therefore, if a BSL JavaScript function has type `... -> void`, once in Opa,
+	it returns `void`.
 
 The rest of the API is quite similar. Functions `reload` and `destroy`,
 which serve respectively to display a new challenge or to clean the
@@ -148,7 +145,7 @@ screen once the reCaptcha has become useless, are bound as follows:
 
 ###### Binding `reload`, `destroy` (extract of `recaptcha.js`)
 
-```
+```opa
 ##register reload: -> void
 ##args()
 {
@@ -172,7 +169,7 @@ second returns the text entered by the user.
 
 ###### Binding `get_challenge` and `get_response` (extract of `recaptcha.js`)
 
-```
+```opa
 ##register get_challenge: -> string
 ##args()
 {
@@ -192,12 +189,11 @@ that, in some (undocumented) cases, these functions return value `null`,
 which is definitely not a valid Opa `string`. For this purpose, we normalize
 the `null` value to the empty string `""`.
 
-{block}[CAUTION]
-### About `null`
-In Opa, the JavaScript value `null` is meaningless. An Opa function implemented
-as JavaScript and which returns `null` (or an object in which some fields are `null`)
-is a programmer error.
-{block}
+**CAUTION: About `null`**
+
+	In Opa, the JavaScript value `null` is meaningless. An Opa function implemented
+	as JavaScript and which returns `null` (or an object in which some fields are `null`)
+	is a programmer error.
 
 With this, the source code for the [BSL bindings](/manual/Hello--bindings----Binding-other-languages) is complete. Before proceeding
 to the Opa side, we just need to compile this source code:
@@ -225,7 +221,7 @@ We group these arguments as a record type, as follows:
 
 ###### The reCaptcha configuration
 
-```
+```opa
 type Recaptcha.config =
 {
    {
@@ -267,7 +263,7 @@ we will prefer a sum type, which we define as follows:
 
 ###### reCaptcha results
 
-```
+```opa
 type Recaptcha.success = {captcha_solved} /**The captcha is correct.*/
 type Recaptcha.failure =
     { WebClient.failure captcha_not_reachable } /**Could not reach the distant server.*/
@@ -283,7 +279,7 @@ And finally, we define one last type, that of the reCaptcha _implementation_, as
 
 ###### Type of the reCaptcha implementation (first version)
 
-```
+```opa
 type Recaptcha.implementation = {
       /**Place a request to the reCaptcha server to verify that user entry is correct.
         @param challenge
@@ -305,19 +301,18 @@ earlier. The third, `validate`, is a more powerful function whose role will be
 to send to the reCaptcha server the challenge, the response entered by the user,
 to wait for the server response and to trigger a function with the result.
 
-{block}[TIP]
-### Objects in Opa
-Opa is not an Object-Oriented Programming Language in the traditional sense of the term.
-However, it is a _Higher-Order Programming Language_, which means among other things that
-all the major features of Object-Oriented Programming can be found in Opa, and more.
+**TIP: Objects in Opa**
 
-In our listing, values of type `Recaptcha.implementation` contain fields, some
-of which are functions -- not unlike Objects in OO languages may contain fields
-and methods.
+	Opa is not an Object-Oriented Programming Language in the traditional sense of the term.
+	However, it is a _Higher-Order Programming Language_, which means among other things that
+	all the major features of Object-Oriented Programming can be found in Opa, and more.
 
-Although this is a slight misues of the term, we often call such records, that
-is records containing fields, some of which are functions, _Objects_.
-{block}
+	In our listing, values of type `Recaptcha.implementation` contain fields, some
+	of which are functions -- not unlike Objects in OO languages may contain fields
+	and methods.
+
+	Although this is a slight misues of the term, we often call such records, that
+	is records containing fields, some of which are functions, _Objects_.
 
 Now that the types are ready, we can write the functions that manipulate them.
 
@@ -329,7 +324,7 @@ prior to initializing the reCaptcha. We handle this in a function `onready` whic
 
 ###### Function `onready` (first version)
 
-```
+```opa
 function void onready(string id, string pubkey, string theme)
 {
    Client.Script.load_uri_then(path_js_uri,
@@ -351,21 +346,20 @@ argument is a function that makes use of a construction you have never seen:
 
 This is simply function `init`, as we defined it a few minutes ago in JavaScript.
 
-{block}[TIP]
-### Calling the BSL
-To use an Opa value defined in the BSL (that is, in JavaScript, C, OCaml, or any
-other language), the syntax is
+**TIP: Calling the BSL**
+
+	To use an Opa value defined in the BSL (that is, in JavaScript, C, OCaml, or any
+	other language), the syntax is
 
     (%% NameOfThePlugin.name_of_the_value %%)
 
-Replace `NameOfThePlugin` by the name of the file you have passed
-to `opa-plugin-builder` and `name_of_the_value` by the name you have
-registered with `##register`. Capitalization of plug-in names is ignored.
+	Replace `NameOfThePlugin` by the name of the file you have passed
+	to `opa-plugin-builder` and `name_of_the_value` by the name you have
+	registered with `##register`. Capitalization of plug-in names is ignored.
 
-The contains between the two `%%` is called the _key_ of the external primitive.
-A part of the binding system reference details
-[how keys are associated to primitives](/manual/Hello--bindings----Binding-other-languages/key_normalization).
-{block}
+	The contains between the two `%%` is called the _key_ of the external primitive.
+	A part of the binding system reference details
+	[how keys are associated to primitives](/manual/Hello--bindings----Binding-other-languages/key_normalization).
 
 In other words, this function `onready` loads the JavaScript provided by Google,
 then initializes the reCaptcha. To call this function, we will make use of a
@@ -373,18 +367,17 @@ then initializes the reCaptcha. To call this function, we will make use of a
 browser that actually makes use of the reCaptcha. We will need this
 initialization in our constructor for `Recaptcha.implementation`.
 
-{block}[TIP]
-### Multiple loads
-Module `Client.Script` provides several functions for loading JavaScript.
-These functions ensure that a JavaScript URI will only be loaded once.
-In other words, you do not have to worry about the same JavaScript being
-loaded and executed multiple times.
-{block}
+**TIP: Multiple loads**
+
+	Module `Client.Script` provides several functions for loading JavaScript.
+	These functions ensure that a JavaScript URI will only be loaded once.
+	In other words, you do not have to worry about the same JavaScript being
+	loaded and executed multiple times.
 
 The second important function, which we will also need to build our
 `Recaptcha.implementation`, is the validation. We implement it as follows:
 
-```
+```opa
 function validate(challenge, response, (Recaptcha.result -> void) callback)
 {
   //By convention, do not even post a request if the data is empty
@@ -437,7 +430,7 @@ associations, as are built by HTML forms, into a raw, `string`-based request. Al
 From `validate`, as well as our JavaScript implementations of `reload` and `destroy`, we may now
 construct our `Recaptcha.implementation`, as follows:
 
-```
+```opa
 function Recaptcha.implementation make_implementation(string privkey)
 {
    function validate(challenge, response, (Recaptcha.result -> void) callback)
@@ -486,7 +479,7 @@ With this function, we implement a new function `make`, to construct both the
 `Recaptcha.implementation` and the user interface `xhtml` component that connects
 to this implementation:
 
-```
+```opa
 function (Recaptcha.implementation, xhtml) make(Recaptcha.config config) {
     id = Dom.fresh_id();
     xhtml = <div id={id} onready={function(_) { onready(id, config.cfg_public.pubkey, config.cfg_public.theme?"red") }}/>;
@@ -496,7 +489,7 @@ function (Recaptcha.implementation, xhtml) make(Recaptcha.config config) {
 
 One more utility function will be useful, to read the user interface and clean it up immediately:
 
-```
+```opa
 function {string challenge, string response} get_token() {
     result = ({ challenge: (%%Recaptcha.get_challenge%%)()
                 , response: (%%Recaptcha.get_response%%)()
@@ -521,61 +514,58 @@ as follows:
 
     package tutorial.recaptcha
 
-{block}[TIP]
-### About packages
-In Opa, a _package_ is a unit of compilation and abstraction. Packages
-can be distributed separately as compiled code, packages can hold private
-values, abstract types, etc.
+**TIP: About packages**
 
-The following declaration states that the current file is part of
-package `package_name`:
+	In Opa, a _package_ is a unit of compilation and abstraction. Packages
+	can be distributed separately as compiled code, packages can hold private
+	values, abstract types, etc.
+
+	The following declaration states that the current file is part of
+	package `package_name`:
 
     package package_name
 
-Conversely, the following declaration states that the current file makes
-use of package `package_name`:
+	Conversely, the following declaration states that the current file makes
+	use of package `package_name`:
 
     import package_name
 
-Generally, in Opa, packages are assembled into package hierarchies,
-using reverse domain notation.
-{block}
+	Generally, in Opa, packages are assembled into package hierarchies,
+	using reverse domain notation.
 
 Now that we have placed our code in a package, we may decide that
 some of our types are _abstract_, by adding an `@abstract` directive as follows:
 
-```
+```opa
 abstract type Recaptcha.implementation = { ... }
 ```
 
-{block}[TIP]
-### About _abstract_ types
+**TIP: About _abstract_ types**
 
-An _abstract_ type is a type whose _definition_ can only be used in the
-package in which it was defined, although its _name_ might be used outside of the
-package.
+	An _abstract_ type is a type whose _definition_ can only be used in the
+	package in which it was defined, although its _name_ might be used outside of the
+	package.
 
-This feature provides a very powerful mechanism for avoiding errors and ensuring
-that data invariants remain unbroken, but also to ensure that third-party developers
-do not base their work on characteristics that may change at a later stage.
+	This feature provides a very powerful mechanism for avoiding errors and ensuring
+	that data invariants remain unbroken, but also to ensure that third-party developers
+	do not base their work on characteristics that may change at a later stage.
 
-Consider the following example:
+	Consider the following example:
 
-```
-package example
+	```opa
+	package example
 
-abstract type cost = float
-```
+	abstract type cost = float
+	```
 
-In this example, type `cost` is defined as a synonym of `float`. In package
-`example`, any `float` can be used as a `cost` and reciprocally.  However,
-outside of package `example`, `cost` and `float` are two distinct types.  In
-particular, we have ensured that only the code of package `example` can create
-new values of type `cost`. If our specifications expect that a `cost` is always
-strictly positive, we have succesfully restriced the perimeter of the code we
-need to check to ensure that this invariant remains unbroken: only package
-`example` needs to be verified.
-{block}
+	In this example, type `cost` is defined as a synonym of `float`. In package
+	`example`, any `float` can be used as a `cost` and reciprocally.  However,
+	outside of package `example`, `cost` and `float` are two distinct types.  In
+	particular, we have ensured that only the code of package `example` can create
+	new values of type `cost`. If our specifications expect that a `cost` is always
+	strictly positive, we have succesfully restriced the perimeter of the code we
+	need to check to ensure that this invariant remains unbroken: only package
+	`example` needs to be verified.
 
 With this change, methods `validate`, `destroy` and `reload` can now be called only
 from our package. As these methods offer important features, we certainly wish to
@@ -583,7 +573,7 @@ provide some form of access to the methods, as follows:
 
 ###### Exporting features (first version)
 
-```
+```opa
 function void validate(Recaptcha.implementation implementation, (Recaptcha.result -> void) callback) {
     t = get_token();
     implementation.validate(t.challenge, t.response, callback);
@@ -601,7 +591,7 @@ function void destroy(Recaptcha.implementation implementation) {
 For further modularization, we will group all our functions as a _module_, and take the opportunity
 to hide the function and constants that should not be called from the outside of the module:
 
-```
+```opa
 module Recaptcha
 {
    function (Recaptcha.implementation, xhtml) make(Recaptcha.config config) {
@@ -690,17 +680,16 @@ module Recaptcha
 }
 ```
 
-{block}[TIP]
-### About modules
-A _module_ is an extended form of record introduced with `module ModuleName { ... }` instead of `{ ... }`.
+**TIP: About modules**
 
-Modules offer a few syntactic enrichments:
-- any field may be declared as `private`, which forbids from using it outside of the module;
-- fields can be declared in any order, even if they have dependencies (including circular dependencies).
+	A _module_ is an extended form of record introduced with `module ModuleName { ... }` instead of `{ ... }`.
 
-In addition, modules are typed slightly differently from regular records. We will detail this in
-another chapter.
-{block}
+	Modules offer a few syntactic enrichments:
+	- any field may be declared as `private`, which forbids from using it outside of the module;
+	- fields can be declared in any order, even if they have dependencies (including circular dependencies).
+
+	In addition, modules are typed slightly differently from regular records. We will detail this in
+	another chapter.
 
 And with this, our binding is complete.
 
@@ -710,14 +699,16 @@ We may compile our package with
 
 Let us recapitulate the Opa source code:
 
-[opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha.opa
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha) | [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa)
+
+<!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha.opa -->
 
 Testing the API
 ---------------
 
-To test the API, we may write a simple application:
+To test the API, we may write a [simple application](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_test.opa).
 
-[opa]file://hello_recaptcha/hello_recaptcha_app.opa
+<!-- [opa]file://hello_recaptcha/hello_recaptcha_test.opa -->
 
 With the exception of directives `server protected`, this listing should not
 surprise you. Here, we placed directives `server protected` as a sanity check, to
@@ -749,9 +740,8 @@ manipulate it as an object ensures that the user only ever needs to access
 methods -- and such methods can always be transmitted from the client to the
 server, making the object data structure side-independent.
 
-{block}[TIP]
-### Making objects
-When a BSL extension to the Opa platform introduces a data structure implemented
-only on one side, the user _must_ never manipulate this data structure directly.
-_Always_ hide this data structure behind an object, whose only fields are functions.
-{block}
+**TIP: Making objects**
+
+	When a BSL extension to the Opa platform introduces a data structure implemented
+	only on one side, the user _must_ never manipulate this data structure directly.
+	_Always_ hide this data structure behind an object, whose only fields are functions.
