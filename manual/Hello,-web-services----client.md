@@ -266,7 +266,9 @@ function uri_for_topic(topic) {
 
 With this, your client wiki is complete:
 
-[opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client.opa
+[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client.opa)
+
+<!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client.opa -->
 
 Launch the server wiki, launch the client wiki on a different port (use option
 `-p` or `--opa-server-port` to select a port) and behold, you can edit your wiki from two
@@ -492,7 +494,9 @@ and supports command-line configuration.
 
 The full source code follows:
 
-[opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa
+[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa)
+
+<!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa -->
 
 Exercises
 ---------
