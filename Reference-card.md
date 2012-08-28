@@ -893,12 +893,6 @@ function div(width, height, content) {
   </div>
 }
 
-<!-- // a top-level css section defines application-wide css -->
-<!-- css = css -->
-<!--   .body { -->
-<!--     background: red -->
-<!--   } -->
-
 // one can also register external css (from a separate project file)
 Server.start(Server.http,
   [ {register: {css: ["resources/css/style.css"]}}
