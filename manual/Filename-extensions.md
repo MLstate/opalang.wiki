@@ -11,10 +11,10 @@ This part describes for each kind of file in an Opa project :
 * an input section, documenting what tool or what application actually reads these files
 
 
-// TODO: add hyperlink to other part mentionning and/or handling these files
-// exemple: api ==> opadoc, etc.
+<!-- // TODO: add hyperlink to other part mentionning and/or handling these files -->
+<!-- // exemple: api ==> opadoc, etc. -->
 
-// Alphabetically
+<!-- // Alphabetically -->
 
 api
 ---
@@ -56,7 +56,7 @@ or in one of the subdirectories of the commnand line :
 
     user@computer:~/$ opadoc foo.opa bar -o doc
 
-// TODO hyperlink=>opadoc
+<!-- // TODO hyperlink=>opadoc -->
 
 api-txt
 -------
@@ -111,25 +111,22 @@ Then it follows the entry point _packages_ of this grammar :
 
     package_entry <- $package_name / $extension_package_name
 
-{block}[TIP]
-### About _filename_
+**TIP: About _filename_**
 
- * Relative path of filenames are given from the emplacement of the conf file itself
- * It is possible to refer to _environment variables_ in a conf file
-{block}
 
-{block}[TIP]
-### About package_name
+	* Relative path of filenames are given from the emplacement of the conf file itself
+	* It is possible to refer to _environment variables_ in a conf file
 
-They follows the same conventions as the _import_ construct in Opa,
-but no spaces are allowed using the extension syntax, as in these examples:
-examples:
+**TIP: About package_name**
 
-    import stdlib.*
-    import toto.{foo,bar}
-{block}
+	They follows the same conventions as the _import_ construct in Opa,
+	but no spaces are allowed using the extension syntax, as in these examples:
+	examples:
 
-//[float]
+	import stdlib.*
+	import toto.{foo,bar}
+
+<!-- //[float] -->
 ##### Example
 
 Here is a small example:
