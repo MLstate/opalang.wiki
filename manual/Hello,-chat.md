@@ -130,7 +130,7 @@ of the [View module](https://github.com/MLstate/hello_chat/blob/master/src/view.
 to obtain the desired look & feel for our app. The template also automatically places
 a CSS style-sheet in `resources/css/style.css`, which we need to
 [modify](https://github.com/MLstate/hello_chat/blob/master/resources/css/style.css)
-as well. Both steps are "business as usual"to if you have any experience with HTML/CSS.
+as well. Both steps are "business as usual" if you have any experience with HTML/CSS.
 
 Below we present both files after modifications.
 
