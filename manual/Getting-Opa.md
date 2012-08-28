@@ -79,24 +79,29 @@ do not use the .deb system, or if you do not have administrative rights on your
 machine, take the following steps:
 
 - Using your package manager, install packages:
-**    `libssl-devel`
-**    `zlib1g-devel`
+*    `libssl-devel`
+*    `zlib1g-devel`
+
 - Or, if these packages do not exist in your distribution, install whichever packages provide
-**  library `libssl.so`
-**  library `libz.so`
+*  library `libssl.so`
+*  library `libz.so`
+
 - Download the [Linux self-extracting package](http://www.opalang.org/get.xmlt).
+
 - When prompted by your browser, choose to save the file in a temporary directory, for instance, `/tmp`.
+
 - To install as a user:
-** Set the execution permission on the downloaded program
-** Run it and follow the instructions on the screen
-** The compiler is installed by default in `~/mlstate-opa/bin`
+* Set the execution permission on the downloaded program
+* Run it and follow the instructions on the screen
+* The compiler is installed by default in `~/mlstate-opa/bin`
+
 - To install system-wide, open a terminal (if you are using KDE, the terminal is called Konsole)
-** In the terminal, write:
+* In the terminal, write:
 
 `sudo sh [complete path to the file you have just downloaded]`
 
-** Follow the instructions on the screen
-** By default, the installation is done in `/usr/local`
+* Follow the instructions on the screen
+* By default, the installation is done in `/usr/local`
 - This installation comes with an un-installation script, in `[install prefix]/share/opa/uninstall.sh`
 
 Building Opa from the sources
