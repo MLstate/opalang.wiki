@@ -1,28 +1,28 @@
 Hello, scalability
 ==================
 
-// [WARNING]
-// .You may need to upgrade Opa
-// =============
-// Examples in this chapter require a version of Opa dated from May the 25th, 2011, or later
-// i.e. build 28532 or greater.
-// =============
+<!-- // [WARNING] -->
+<!-- // .You may need to upgrade Opa -->
+<!-- // ============= -->
+<!-- // Examples in this chapter require a version of Opa dated from May the 25th, 2011, or later -->
+<!-- // i.e. build 28532 or greater. -->
+<!-- // ============= -->
 
-//
-// About this chapter:
-//   Main author:  ?
-//   Paired author:?
-//
-//   Topics:
-//     - shared networks, shared sessions
-//     - executing with distributed sessions
-//     - distributed database
-//     - executed with distributed database
-//     - deploying a load-balancer
-//     - creating a web service
-//     - accessing a web service
-//     - deploying on EC2
-//
+<!-- // -->
+<!-- // About this chapter: -->
+<!-- //   Main author:  ? -->
+<!-- //   Paired author:? -->
+<!-- // -->
+<!-- //   Topics: -->
+<!-- //     - shared networks, shared sessions -->
+<!-- //     - executing with distributed sessions -->
+<!-- //     - distributed database -->
+<!-- //     - executed with distributed database -->
+<!-- //     - deploying a load-balancer -->
+<!-- //     - creating a web service -->
+<!-- //     - accessing a web service -->
+<!-- //     - deploying on EC2 -->
+<!-- // -->
 
 From the ground up, Opa was designed for scalability. This means that any
 application written in Opa can (almost) automatically take advantage of

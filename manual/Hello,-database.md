@@ -6,7 +6,7 @@ In this chapter we will explore data storage possibilities. Opa has its own inte
 MongoDB: Quickstart
 -------------------
 
-In this section we will take the simple counter example from the [Opa tour chapter](/manual/A-tour-of-Opa) and run it using MongoDB.
+In this section we will take the simple counter example from the [[Opa tour chapter|A tour of Opa]] and run it using MongoDB.
 
 First, unless done already, you need to [download](http://www.mongodb.org/downloads), [install & run](http://www.mongodb.org/display/DOCS/Quickstart) the MongoDB server. Installation essentially means unpacking the downloaded archive. And you can run the server with a command such as:
 
@@ -218,7 +218,7 @@ Also with updates we can only update some of the fields:
 Lists
 -----
 
-List in Opa are just (recursive) [records](/type/stdlib.core/list) and can be manipulated as such:
+List in Opa are just (recursive) [records](http://doc.opalang.org/type/stdlib.core/list) and can be manipulated as such:
 
 ```opa
 /movie/cast/stars <- []
@@ -276,7 +276,7 @@ and possibly some options (*semicolon* separated)
 - `limit n`: limit the result to the maximum of `n` results (`n` an expression of type `int`)
 - `order fld (, fld)+`: order the results by given fields. Possible variants include: `fld`, `+fld` (sort ascending), `-fld` (sort descending), `fld=expr` (where `expr` needs to be of type `{up} or {down}`).
 
-Note that if the result of a query is not fully constained by the primary key and hence can contain multiple values then the result of the query is of type [dbset](/module/stdlib.database.mongo/DbSet) (for sets) or of the initial map type (for maps, giving a sub-map). You can manipulate a dbset with `DbSet.iterator` and [Iter](/module/stdlib.core.iter/Iter).
+Note that if the result of a query is not fully constained by the primary key and hence can contain multiple values then the result of the query is of type [dbset](http://doc.opalang.org/module/stdlib.database.mongo/DbSet) (for sets) or of the initial map type (for maps, giving a sub-map). You can manipulate a dbset with `DbSet.iterator` and [Iter](http://doc.opalang.org/module/stdlib.core.iter/Iter).
 
 Examples for sets:
 
