@@ -7,30 +7,29 @@ and come back later.
 
 Binary packages of Opa are [available](http://opalang.org/get.xmlt) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based) and Windows.
-We do not provide binary packages for other Unixes, FreeBSD, and 32-bit
-variants, but you should be able to build Opa from sources on these systems
-(see below). Note however that server performance may be suboptimal on
-32-bit architectures.
+We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below). Note however that server performance may be suboptimal on 32-bit architectures.
 
+<a name="install"/>
 Installing Opa
 --------------
 
 The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/get.xmlt).
 
-**TIP:**
+<!-- **TIP:** -->
 
-	Although Opa offers its own database, the default (and recommended)
-	solution is to use MongoDB for data storage, in which case you may additionally
-	need MongoDB installed on your system.
+<!-- 	Although Opa offers its own database, the default (and recommended) -->
+<!-- 	solution is to use MongoDB for data storage, in which case you may additionally -->
+<!-- 	need MongoDB installed on your system. -->
 
-	Similarly, Opa has its own server back-end but the default (and recommended)
-	approach is to use Node.js as the back-end, which requries Node.js to be
-	installed on your system.
+<!-- 	Similarly, Opa has its own server back-end but the default (and recommended) -->
+<!-- 	approach is to use Node.js as the back-end, which requries Node.js to be -->
+<!-- 	installed on your system. -->
 
-	In both cases Opa offers help and generated applications are capable of
-	automatically downloading and preinstalling MongoDB and/or Node.js, if
-	not present and needed.
+<!-- 	In both cases Opa offers help and generated applications are capable of -->
+<!-- 	automatically downloading and preinstalling MongoDB and/or Node.js, if -->
+<!-- 	not present and needed. -->
 
+<a name="mac"/>
 ### Mac OS X
 
 - If you have not done so yet, install the Xcode tools, provided by Apple with your copy of Mac OS X. If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
@@ -44,12 +43,9 @@ The easiest solution for installing Opa is to download an installer from [our we
 - Once the download is complete, if your browser does not open automatically the file you have just downloaded, go to your Download folder and open this file. This should open a new Finder window containing the Opa installer package.
 - Open the Opa installer package by double-clicking on it.
 - Follow the instructions on the screen. You will need the password of an administrative account.
-- Once the installation is complete, the Opa compiler will be installed in the directory
+- Once the installation is complete, the Opa compiler will be installed in the directory `/opt/mlstate` and symbolic links will be created in `/usr/local/bin` hence you should not have to modify your PATH variable to enjoy the Opa compiler and its tools.
 
-`/opt/mlstate`
-
-and symbolic links will be created in `/usr/local/bin` hence you should not have to modify your PATH variable to enjoy the Opa compiler and its tools.
-
+<a name="ubuntu"/>
 ### Ubuntu Linux, Debian Linux
 
 The following instructions are also valid for all Debian-based Linux distributions.
@@ -57,24 +53,63 @@ The following instructions are also valid for all Debian-based Linux distributio
 - Download the [Ubuntu Linux package](http://www.opalang.org/get.xmlt).
 - Once the download is complete, your operating system will offer you to install Opa using a tool such as `gdebi` or `kdebi`.
 - Follow the instructions on the screen. You will need the password of an account with administrative rights.
-- Once the installation is complete, the Opa compiler will be installed in the directory
+- Once the installation is complete, the Opa compiler will be installed in the directory `/usr/bin` and the documentation and examples will be in `/usr/share/doc/opa`
 
-`/usr/bin`
+Alternatively, you can install everything from the command line:
 
-and the documentation and examples will be in
+```sh
+# Install Opa:
+$ wget http://download.opalang.org/ubuntu/opa_1.0.X%2BbuildXXXX_XXXX.deb
+$ sudo dpkg --force-depends -i opa_1.0.X+buildXXXX_XXXX.deb
 
-`/usr/share/doc/opa`
+# Install nodejs, npm and make:
+$ sudo apt-get install python-software-properties
+$ sudo add-apt-repository ppa:chris-lea/node.js
+$ sudo apt-get update
+$ sudo apt-get install make nodejs npm
 
+# Install required Node modules:
+$ sudo npm install -g mongodb formidable nodemailer simplesmtp imap
+```
+
+See [troubleshooting](#troubleshooting) section below if necessary.
+
+<a name="archlinux"/>
 ### Arch Linux
 
-A community package is a work in progress at
-[AUR](https://aur.archlinux.org/packages.php?ID=51140). It is not
-officially supported by us, and we have not tested it, but we are
+Download and run this [`PKGBUILD`](https://aur.archlinux.org/packages.php?ID=61389).
+It is not officially supported by us, and we have not tested it, but we are
 interested by any feedback about it.
+
+<a name="freebsd"/>
+### FreeBSD
+
+Follow those [instructions](http://www.freshports.org/lang/opa/).
+
+<a name="suse"/>
+### SUSE
+
+Copy the link to the [Linux package](http://opalang.org/get.xmlt) you want to install.
+
+Install Opa:
+
+	curl http://download.opalang.org/linux/opa_1.0.X+buildXXXX_XXXX.run > opa.run
+	chmod a+x opa.run
+	./opa.run
+
+Install nodejs, npm and make:
+
+	zypper ar http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_XX.X/ NodeJSBuildService
+	# replace XX.X with your SUSE version
+	zypper in make nodejs nodejs-devel
+
+Install required modules:
+
+	npm -g install mongodb formidable nodemailer simplesmtp imap
 
 ### Other Linux distribution
 
-To install Opa on Suse, Red Hat, Fedora and other distributions of Linux which
+To install Opa on Red Hat, Fedora and other Linux distributions which
 do not use the .deb system, or if you do not have administrative rights on your
 machine, take the following steps:
 
@@ -103,6 +138,34 @@ machine, take the following steps:
 * Follow the instructions on the screen
 * By default, the installation is done in `/usr/local`
 - This installation comes with an un-installation script, in `[install prefix]/share/opa/uninstall.sh`
+
+<a name="other-platforms"/>
+### Other Platforms
+
+You can try the [packages](http://opalang.org/get.xmlt) on other platforms and add a section to this page if you have succeeded.
+
+If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#opa). And send a pull-request if you have a fix to share.
+
+<a name="cloud-platforms"/>
+### Deploy on Cloud Platforms
+
+<a name="dotcloud"/>
+#### dotCloud
+
+To deploy on dotCloud, clone the [Opa on dotCloud configuration example](https://github.com/cedricss/opa-on-dotcloud).
+
+<a name="cloud-foundry"/>
+## Cloud Foundry (and other)
+
+Opa applications run on top of Node.js and MongoDB. So any platform these technologies should work. Here is an example to access to environment variables in Opa:
+
+	import-plugin unix
+
+	get_env = %% BslSys.get_env_var %%
+	port = Int.of_string(Option.default("8080", get_env("VCAP_APP_PORT")))
+
+	Server.start({ Server.http with ~port }, { ~custom })
+
 
 Building Opa from the sources
 -----------------------------
@@ -165,11 +228,28 @@ Do not forget to change your PATH variable if needed after that.
 
 	You will need to update your PATH variable after that.
 
+<a name="ide"/>
 Setting up your editor
 ----------------------
 
+<a name="sublimetext"></a>
+## SublimeText
+
+This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
+
+- Syntax highlighting
+- Build system
+- Save and build automatically
+- Code completion
+- Contextual access to the online API documentation
+- Snippets
+- Tutorials
+
+You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
+
 The package you installed provides two Opa modes, one for Emacs and one for Vim.
 
+<a name="emacs"/>
 ### Emacs
 
 On Mac OS X, either you're using Aquamacs and the package installation took care of it, or you should add the following line to your configuration file (which might be `~/.emacs`).
@@ -212,6 +292,7 @@ line shown here to set the default mode.
 	;; Enable spell-checking on OPA comments and strings
 	(add-hook 'opa-mode-hook 'enable_flyspell)
 
+<a name="vim"/>
 ### Vim
 
 If you are running Linux (resp. Mac OS X), copy files `/usr/share/opa/vim/{ftdetect,syntax}/opa.vim` (resp. `/opt/mlstate/share/opa/vim/{ftdetect,syntax}/opa.vim`) to your `.vim` directory, keeping the directory structure.
@@ -220,6 +301,7 @@ If you are running Linux (resp. Mac OS X), copy files `/usr/share/opa/vim/{ftdet
 
 	Instead of copying you can create a symbolic link. This will let you be automatically up-to-date with the latest mode every time you install a new version of Opa.
 
+<a name="eclipse"/>
 ### Eclipse
 
 An experimental Eclipse plugin is available from
@@ -227,6 +309,17 @@ An experimental Eclipse plugin is available from
 functional, but it is good start, and we hope that the open source
 community can help us.
 
+<a name="bbedit"/>
+### BBEdit
+Try this [basic mode](https://github.com/hbbio/BBEOpa).
+
+<a name="other_editors"/>
 ### Other editors
 
 Although we do not provide configuration files for other editors yet, we would be very happy to hear about it.
+
+<a name="troubleshooting"/>
+Troubleshooting
+---------------
+
+If you have some errors, the dedicated [troubleshooting page](https://github.com/MLstate/opalang/wiki/Troubleshooting) may help.
