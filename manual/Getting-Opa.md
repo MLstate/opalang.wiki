@@ -247,7 +247,7 @@ This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate
 
 You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
 
-The package you installed provides two Opa modes, one for Emacs and one for Vim.
+The package you installed provides two Opa modes, one for [Emacs](#emacs) and one for [Vim](#vim).
 
 <a name="emacs"/>
 ### Emacs
