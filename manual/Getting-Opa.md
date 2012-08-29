@@ -233,7 +233,7 @@ Setting up your editor
 ----------------------
 
 <a name="sublimetext"></a>
-## SublimeText
+### SublimeText
 
 This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
 
