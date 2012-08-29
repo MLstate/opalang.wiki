@@ -154,7 +154,7 @@ If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#
 To deploy on dotCloud, clone the [Opa on dotCloud configuration example](https://github.com/cedricss/opa-on-dotcloud).
 
 <a name="cloud-foundry"/>
-## Cloud Foundry (and other)
+#### Cloud Foundry (and other)
 
 Opa applications run on top of Node.js and MongoDB. So any platform these technologies should work. Here is an example to access to environment variables in Opa:
 
