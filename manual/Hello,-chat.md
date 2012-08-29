@@ -92,16 +92,16 @@ module View {
 
   function page_template(title, content) {
     html =
-      <div class="navbar navbar-fixed-top">
+      <div class="navbar navbar-inverse navbar-fixed-top">
         <div class=navbar-inner>
           <div class=container>
             <a class=brand href="./index.html">chat</>
-          </>
-        </>
-      </>
-      <div id=#main class=container-fluid>
+          </div>
+        </div>
+      </div>
+      <div id=#main>
         {content}
-      </>
+      </div>
     Resource.page(title, html)
   }
 
@@ -109,7 +109,7 @@ module View {
     content =
       <div class="hero-unit">
         <>Page content goes here...</>
-      </>
+      </div>
     page_template("Default page", content)
   }
 
@@ -141,16 +141,16 @@ Below we present both files after modifications.
 module View {
 
   function page_template(content) {
-    <>
-      <div class="navbar navbar-fixed-top">
-        <div class=navbar-inner>
-          <div class=container>
-            <div id=#logo />
-          </>
-        </>
-      </>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+      <div class=navbar-inner>
+        <div class=container>
+          <div id=#logo />
+        </div>
+      </div>
+    </div>
+    <div id=#main>
       {content}
-    </>
+    </div>
   }
 
   chat_html =
@@ -158,11 +158,11 @@ module View {
     <div id=#footer class="navbar navbar-fixed-bottom">
       <div class=container>
         <div class=input-append>
-          <input id=#entry class=input-xlarge type=text>
+          <input id=#entry class=input-xxlarge type=text>
           <button class="btn btn-primary" type=button>Post</>
-        </>
-      </>
-    </>
+        </div>
+      </div>
+    </div>
 
   function default_page() {
     Resource.page("Opa chat", page_template(chat_html))
@@ -212,11 +212,15 @@ module View {
  font-weight: bold;
 }
 
-.message{
+.message {
  color:#666;
 }
 
-footer {
+#entry {
+  margin-top: 6px;
+}
+
+#footer {
  background:#eee;
 }
 ```
@@ -235,19 +239,19 @@ This extract determines that each `message` is composed of two fields: an `autho
 We say that _type_ `message` is a _record_ with two _fields_, `author` and
 `text`. We will see in a few minutes how to manipulate a `message`.
 
-**TIP: About types**
-
-	_Types_ are the shape of data manipulated by an application. Opa uses
-	types to perform checks on your application, including sanity checks
-	(e.g. you are not confusing a length and a color) and security checks (e.g. a
-	malicious user is not attempting to insert a malicious program inside a web page
-	or to trick the database into confusing information). Opa also uses types to
-	perform a number of optimizations.
-
-	In most cases, Opa can work even if you do not provide any type information,
-	thanks to a mechanism of _type inference_. However, in this book, for
-	documentation purposes and to ease understanding, we will put types in
-	many places where they are not needed.
+> **TIP: About types**
+>
+> 	_Types_ are the shape of data manipulated by an application. Opa uses
+> 	types to perform checks on your application, including sanity checks
+> 	(e.g. you are not confusing a length and a color) and security checks (e.g. a
+> 	malicious user is not attempting to insert a malicious program inside a web page
+> 	or to trick the database into confusing information). Opa also uses types to
+> 	perform a number of optimizations.
+>
+> 	In most cases, Opa can work even if you do not provide any type information,
+> 	thanks to a mechanism of _type inference_. However, in this book, for
+> 	documentation purposes and to ease understanding, we will put types in
+> 	many places where they are not needed.
 
 This is the _model_ part of our application, defining application data, its
 manipulation and storage, and therefore we put this declaration in `src/model.opa`.
@@ -362,18 +366,18 @@ It first constructs an HTML representation of the message (`line`)
 and then prepends this HTML to the DOM element with the `conversation`
 identifier, using the special syntax: `#conversation =+ line`.
 
-**TIP: HTML modifications**
-
-	Opa offers three main operators for HTML updates:
-
-	#identifier = content
-	#identifier =+ content
-	#identifier += content
-
-	Those constructions operate on the HTML element with the id
-	`identifier`. The first variant replaces the content of that element
-	with `content`. The second (resp. third) prepend (resp. append)
-	`content` to the existing content of that element.
+> **TIP: HTML modifications**
+>
+> 	Opa offers three main operators for HTML updates:
+>
+> 	#identifier = content
+> 	#identifier =+ content
+> 	#identifier += content
+>
+> 	Those constructions operate on the HTML element with the id
+> 	`identifier`. The first variant replaces the content of that element
+> 	with `content`. The second (resp. third) prepend (resp. append)
+> 	`content` to the existing content of that element.
 
 Finally the last command of this function scrolls to the bottom
 of the `conversation` element, to ensure that latest messages are
@@ -407,18 +411,18 @@ a user sends a new message and that `user_udpate` is invoked whenever
 a new message was sent to the chatroom. For that we will use the
 event handlers/listeners of the DOM.
 
-**TIP: About _event handlers_**
-
-	An _event handler_ is a function whose call is triggered by some activity
-	in the user interface. Typical event handlers react to user clicking
-	(the event is called `click`), pressing _enter_ (event `newline`),
-	moving the mouse (event `mousemove`) or the user loading the page
-	(event `ready`).
-
-	In Opa, an event handler always has type `Dom.event -> void`.
-
-	You can find more informations about event handlers in [online Opa API documentation](http://doc.opalang.org/api)
-	by searching for entry `Dom.event`.
+> **TIP: About _event handlers_**
+>
+> 	An _event handler_ is a function whose call is triggered by some activity
+> 	in the user interface. Typical event handlers react to user clicking
+> 	(the event is called `click`), pressing _enter_ (event `newline`),
+> 	moving the mouse (event `mousemove`) or the user loading the page
+> 	(event `ready`).
+>
+> 	In Opa, an event handler always has type `Dom.event -> void`.
+>
+> 	You can find more informations about event handlers in [online Opa API documentation](http://doc.opalang.org/api)
+> 	by searching for entry `Dom.event`.
 
 We add all the wiring in the `chat_html` function. Firstly we need
 to add an argument to this function, `author`, which is the name of
@@ -450,27 +454,27 @@ function chat_html(author) {
 That snippet uses anonymous functions and "don't-care" arguments, which
 we explain next.
 
-**TIP: Anonymous functions**
+> **TIP: Anonymous functions**
+>
+> 	In function declarations one can omit the function name to construct
+> 	an _anonymous function_, such as this one:
+>
+> 	`function(x, y) { x + y }`
+>
+> 	Such functions are particularly useful to pass as argument to other functions
+> 	or to define event handlers.
 
-	In function declarations one can omit the function name to construct
-	an _anonymous function_, such as this one:
-
-	`function(x, y) { x + y }`
-
-	Such functions are particularly useful to pass as argument to other functions
-	or to define event handlers.
-
-**TIP: "Don't care" arguments**
-
-	Sometimes we need to write a function with an argument that is not needed.
-	For instance if we write event handlers, they always take an argument of
-	type `Dom.event`, describing the event being handled. But often the fact
-	that the event occurred is all the information we need and we don't need
-	to inspect this argument. In this case we can replace the argument name
-	with underscore (`_`); if we just used a regularly named argument instead,
-	the compiler would emit a warning about an unused argument, as that is
-	often an indication that we forgot to do something in the function
-	definition.
+> **TIP: "Don't care" arguments**
+>
+> 	Sometimes we need to write a function with an argument that is not needed.
+> 	For instance if we write event handlers, they always take an argument of
+> 	type `Dom.event`, describing the event being handled. But often the fact
+> 	that the event occurred is all the information we need and we don't need
+> 	to inspect this argument. In this case we can replace the argument name
+> 	with underscore (`_`); if we just used a regularly named argument instead,
+> 	the compiler would emit a warning about an unused argument, as that is
+> 	often an indication that we forgot to do something in the function
+> 	definition.
 
 Running the chat application
 ----------------------------
@@ -591,63 +595,63 @@ and other users see
 
     User 8dh335 has joined the room
 
-**TIP: About comparison**
+> **TIP: About comparison**
+>
+> 	To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes).
+> 	When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of
+> 	a comparison is a boolean. We write that the type of function
+> 	`\`==\`` is `'a,'a -> bool`.
 
-	To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes).
-	When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of
-	a comparison is a boolean. We write that the type of function
-	`\`==\`` is `'a,'a -> bool`.
+> **TIP: About _booleans_**
+>
+> 	In Opa, booleans are values `{true: void}` and `{false: void}`, or, more
+> 	concisely but equivalently, `{true}` and `{false}`.
+>
+> 	Their type declaration looks as follow: `type bool = {true} or {false}`.
+> 	Such types, admitting one of a number of variants, are called sum types.
 
-**TIP: About _booleans_**
-
-	In Opa, booleans are values `{true: void}` and `{false: void}`, or, more
-	concisely but equivalently, `{true}` and `{false}`.
-
-	Their type declaration looks as follow: `type bool = {true} or {false}`.
-	Such types, admitting one of a number of variants, are called sum types.
-
-**TIP: About sum types**
-
-	A value has a _sum type_ `t or u`, meaning that the values of this type are either
-	of the two variants: either a value of type `t` or a value of type `u`.
-
-	A good example of sum type are the aforementioned boolean values, which are defined
-	as `type bool = {false} or {true}`.
-
-	Another good example of sum type is the type `list` of linked lists; its definition
-	can be summed up as `{nil} or {... hd, list tl}`.
-
-	Note that sum types are not limited to two cases. Sum types with tens of cases
-	are not uncommon in real applications.
+> **TIP: About sum types**
+>
+> 	A value has a _sum type_ `t or u`, meaning that the values of this type are either
+> 	of the two variants: either a value of type `t` or a value of type `u`.
+>
+> 	A good example of sum type are the aforementioned boolean values, which are defined
+> 	as `type bool = {false} or {true}`.
+>
+> 	Another good example of sum type is the type `list` of linked lists; its definition
+> 	can be summed up as `{nil} or {... hd, list tl}`.
+>
+> 	Note that sum types are not limited to two cases. Sum types with tens of cases
+> 	are not uncommon in real applications.
 
 Safely determining which variant was used to construct a value of a sum type
 can be accomplished with pattern matching.
 
-**TIP: About pattern-matching**
-
-	The operation used to branch according to the case of a sum type
-	is called _pattern-matching_. A good example of pattern-matching
-	is `if ... then ... else ...` . The more general syntax for pattern matching is
-
-	match (EXPR) {
-	case CASE_1: EXPR_1
-	case CASE_2: EXPR_2
-	default: EXPR_n
-	}
-
-	The operation is actually more powerful than just determining which case of a
-	sum type is used. Indeed, if we use the vocabulary of languages such as Java or
-	C#, pattern-matching combines features of `if`, `switch`, `instanceof`/`is`,
-	multiple assignment and dereferenciation, but without the possible safety issues
-	of `instanceof`/`is` and with fewer chances of misuse than `switch`.
-
-	As an example, you can check whether boolean `b` is true or false by using
-	`if b then ... else ...` or, equivalently,
-
-	match (b) {
-	case {true}: ...
-	case {false}: ...
-	}
+> **TIP: About pattern-matching**
+>
+> 	The operation used to branch according to the case of a sum type
+> 	is called _pattern-matching_. A good example of pattern-matching
+> 	is `if ... then ... else ...` . The more general syntax for pattern matching is
+>
+> 	match (EXPR) {
+> 	case CASE_1: EXPR_1
+> 	case CASE_2: EXPR_2
+> 	default: EXPR_n
+> 	}
+>
+> 	The operation is actually more powerful than just determining which case of a
+> 	sum type is used. Indeed, if we use the vocabulary of languages such as Java or
+> 	C#, pattern-matching combines features of `if`, `switch`, `instanceof`/`is`,
+> 	multiple assignment and dereferenciation, but without the possible safety issues
+> 	of `instanceof`/`is` and with fewer chances of misuse than `switch`.
+>
+> 	As an example, you can check whether boolean `b` is true or false by using
+> 	`if b then ... else ...` or, equivalently,
+>
+> 	match (b) {
+> 	case {true}: ...
+> 	case {false}: ...
+> 	}
 
 ### Distinguishing messages between users
 
@@ -660,10 +664,10 @@ Customize the chat so that your messages are distinguished from messages by othe
 - Let users choose their own user name.
 - Let users choose their own icon. You can let them enter a URI, for instance.
 
-**CAUTION: More about `xhtml`**
-
-	For security reasons, values with type `xhtml` cannot be transmitted from a client to another one.
-	So you will have to find another way of sending one user's icon to all other users.
+> **CAUTION: More about `xhtml`**
+>
+> 	For security reasons, values with type `xhtml` cannot be transmitted from a client to another one.
+> 	So you will have to find another way of sending one user's icon to all other user.
 
 ### Security
 
