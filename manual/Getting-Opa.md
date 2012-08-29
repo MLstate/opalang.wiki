@@ -133,10 +133,7 @@ machine, take the following steps:
 * The compiler is installed by default in `~/mlstate-opa/bin`
 
 - To install system-wide, open a terminal (if you are using KDE, the terminal is called Konsole)
-* In the terminal, write:
-
-`sudo sh [complete path to the file you have just downloaded]`
-
+* In the terminal, write: `sudo sh [complete path to the file you have just downloaded]`
 * Follow the instructions on the screen
 * By default, the installation is done in `/usr/local`
 - This installation comes with an un-installation script, in `[install prefix]/share/opa/uninstall.sh`
