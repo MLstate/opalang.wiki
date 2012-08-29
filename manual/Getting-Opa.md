@@ -7,7 +7,9 @@ and come back later.
 
 Binary packages of Opa are [available](http://opalang.org/get.xmlt) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based) and Windows.
-We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below). Note however that server performance may be suboptimal on 32-bit architectures.
+We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
+
+Note however that server performance may be suboptimal on 32-bit architectures.
 
 <a name="install"/>
 Installing Opa
@@ -34,10 +36,10 @@ The easiest solution for installing Opa is to download an installer from [our we
 
 - If you have not done so yet, install the Xcode tools, provided by Apple with your copy of Mac OS X. If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
 
-**WARNING:**
-
-	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
-	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
+> **WARNING:**
+>
+>	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
+>	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
 - Download [Opa for Mac OS X](http://opalang.org/get.xmlt).
 - Once the download is complete, if your browser does not open automatically the file you have just downloaded, go to your Download folder and open this file. This should open a new Finder window containing the Opa installer package.
