@@ -226,7 +226,7 @@ cd myapp
 make run
 ```
 
-Edit the sources in the `src` and resources in `resource` directory. You can also try `opa-create --help` for more options.
+Edit the sources in the `src` and resources in the `resources` directory. You can also try `opa create --help` for more options.
 
 <!-- Summary -->
 <!-- ------- -->
