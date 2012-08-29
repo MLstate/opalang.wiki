@@ -15,10 +15,10 @@ Let us start with a picture of the web chat we will develop in this chapter:
 
 ![Final version of the Hello chat application](http://doc.opalang.org/resources/manual/img/hello_chat/result.png)
 
-This web application offers one chat-room. Connecting users auto automatically
+This web application offers one chat-room. Connecting users automatically
 join this chat-room and can immediately start discussing in real-time. In the
 picture, we have two users, using regular web browsers. For the sake of
-simplicity will choose names of users randomly.
+simplicity, we will choose user names randomly.
 
 If you are curious, you can see the complete, finished application
 [here](https://github.com/MLstate/hello_chat). In the rest of the chapter, we
@@ -60,15 +60,15 @@ The project includes:
 * an exemplary style file `style.css`,
 * and the sources, following the classical MVC pattern, divided into three sub-directories: `model`, `view` and `controller`, for the standard three application layers.
 
-**TIP:**
-
-	You can explore other templates of the `opa-create` tool by trying out
-	`opa-create --help`
-
-	For instance:
-	`opa-create --name wiki --template mvc-wiki`
-	will create a simple wiki application that you can experiment with, learn from and build upon.
-	We will talk more about building a wiki app in the [[next chapter|Hello, wiki]].
+> **TIP:**
+>
+> 	You can explore other templates of the `opa-create` tool by trying out
+> 	`opa-create --help`
+>
+> 	For instance:
+> 	`opa-create --name wiki --template mvc-wiki`
+> 	will create a simple wiki application that you can experiment with, learn from and build upon.
+> 	We will talk more about building a wiki app in the [[next chapter|Hello, wiki]].
 
 To compile and run the project simply execute:
 
