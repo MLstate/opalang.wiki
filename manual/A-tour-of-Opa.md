@@ -12,7 +12,7 @@ Opa unifies in one single language:
 
 * _server_ (backend) programming (runnning on [Node.js](http://nodejs.org) or compiled to native code with Opa's own backend),
 * _client_ (frontend) programming (compiled to JavaScript) and
-* _database_ programming (using [MongoDB](http://www.mongodb.org) or Opa's own database engine).
+* _database_ programming (using [MongoDB](http://www.mongodb.org)).
 
 Throughout the pages of this manual, we will introduce you to the many features of Opa.
 It will help if you have some knowledge of programming (any language should do) and web
@@ -39,8 +39,8 @@ server function server_function(x, y) { ... }
 ```
 
 The database code can also be written directly in Opa. Opa supports the major
-NoSQL database, MongoDB, and has its own internal database as well. The latter
-requires no configuration at all and is recommended for beginners, while the
+NoSQL database: MongoDB. The latter requires no configuration at all
+and is recommended for beginners, while the
 former offers state-of-the-art reliability and performance.
 
 Easy workflow
@@ -52,8 +52,8 @@ The simplest "Hello, world" application in Opa is written in just a few lines:
 ```opa
 Server.start(
    Server.http,
-   { page: function() { <h1>Hello, world</h1> }
-   , title: "Hello, world"
+   { title: "Hello, world"
+   , page: function() { <h1>Hello, world</h1> }
    }
 )
 ```
@@ -61,7 +61,7 @@ Server.start(
 The program can be compiled and run with the following single command line:
 `opa hello.opa --`
 
-The resulting application can be opened in your favorite browser at http://localhost:8080
+The resulting application can be opened in your favorite browser at [http://localhost:8080](http://localhost:8080)
 
 Familiar syntax
 ---------------
@@ -70,18 +70,18 @@ Opa syntax is inspired by popular programming languages, most notably, JavaScrip
 
 ```opa
 function createUser(username, password) {
-    match (findUser(username)) {
-    case {none}:
-        user =
-            { username: username
-              , fullname: ""
-              , password: Crypto.Hash.sha2(password)
-            };
-        saveUser(user);
-    default:
-        displayMessage("This username exists");
-    };
-    Client.goto("/login");
+  match (findUser(username)) {
+  case {none}:
+    user =
+      { username: username
+      , fullname: ""
+      , password: Crypto.Hash.sha2(password)
+      };
+    saveUser(user);
+  default:
+    displayMessage("This username exists");
+  };
+  Client.goto("/login");
 }
 ```
 
@@ -96,7 +96,7 @@ And a pointer-like syntax allows to apply a given content to a selector:
 
 Opa provides event-driven programming. For instance, running a function when an event is triggered is accomplished in the following way:
 ```opa
-function action(_) {
+function action(event) {
   #foo = <div id="bar" />;
 }
 ...
@@ -113,7 +113,14 @@ One of the most important features of Opa is its typing system. Although Opa may
 Opa checks the types at compile time, which means that no type error can happen at runtime. For instance, the following code
 `foo = 1 + "bar";`
 raises the following error at compile time:
-`"Types int and string are not compatible"`
+```
+Type Conflict
+  (1:7-1:7)           int
+  (1:11-1:15)         string
+
+  The types of the first argument and the second argument
+    of function + of stdlib.core should be the same
+```
 
 Unlike C or Java, you don't have to annotate types yourself as Opa features almost complete type inference. For instance, you can just write:
 
@@ -149,7 +156,7 @@ element =
   </div>
   <div>{Calc.compute(expr)}</div>;
 ```
-The compiler will tell you that there is an _"open and close tag mismatch <span> vs </div>"_.
+The compiler will tell you that there is an _"Open and close tag mismatch <span>,found at (48:8-48:11), vs </div>."_.
 
 If you write:
 
@@ -168,7 +175,7 @@ previous = Dom.get_content(#precaret);
 #precaret = String.sub(0, String.lenght(previous) - 1, previous);
 #postcaret += String.get(String.length(previous) - 1, previous);
 ```
-the compiler will tell you that `String` module has no `lenght` function and will suggest that maybe you meant `int function length(string)` instead?
+the compiler will tell you that `String` module has no `lenght` function and will suggest that maybe you meant `length or init` instead?
 
 If you write:
 
@@ -177,14 +184,14 @@ previous = Dom.get_content(#postcaret);
 #postcaret = String.sub(1, String.length(previous) - 1, previous);
 #precaret =+ String.get(previous);
 ```
-the compiler will tell you that `String.get` is a `string function(int, string)` but application uses it as `function(string)`, meaning that you forgot the first argument which is an integer.
+the compiler will tell you that `String.get` takes 2 arguments, but only 1 is given. And will suggest that the 1st-argument is of type `int`.
 
 Opa type system not only manages basic types but complex data-structures, functions and even modules! Check the [[following chapter|The type system]] for a full presentation.
 
 Database
 --------
 
-Opa has extensive support for MongoDB (and, to lesser extent, CouchDB), as well as its own database engine. The latter requires no configuration and is convenient for starting new programs, while the former offer state-of-the-art solution for data storage and retrieval.
+Opa has extensive support for MongoDB (and, to lesser extent, CouchDB) offering a state-of-the-art solution for data storage and retrieval.
 
 Database values are declared by stating their type:
 `database type /path;`
@@ -235,7 +242,7 @@ Going further
 
 In the following chapters, we will introduce you to various features and use-cases of Opa.
 Each chapter concentrates on writing one specific application, and on how best to achieve this using combination of skills developed in previous and current chapter.
-At the end of the book, additional reference chapters introduce all the concepts of the language and the platform in more detail.
+At the end of the manual, additional reference chapters introduce all the concepts of the language and the platform in more detail.
 
 If you have any question or feedback, do not hesitate to contact us. A few ways to get in touch:
 
