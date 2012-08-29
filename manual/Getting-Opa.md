@@ -38,7 +38,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 
 > **WARNING:**
 >
->	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
+>	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to `Preferences > Downloads > Components > Command Line Tools` and click Install.
 >	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
 - Download [Opa for Mac OS X](http://opalang.org/get.xmlt).
@@ -194,10 +194,10 @@ In addition, if you are using Mac OS X, you will need:
 - The Xcode suite, provided by Apple with your copy of Mac OS X (prior to Mac OS X 10.7 Lion).
 - If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
 
-**WARNING:**
-
-	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to Preferences > Downloads > Components > Command Line Tools and click Install.
-	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
+> **WARNING:**
+>
+>	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to `Preferences > Downloads > Components > Command Line Tools` and click Install.
+>	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
 Once these dependencies are satisfied, take the following steps:
 
@@ -217,18 +217,18 @@ make all install
 
 Do not forget to change your PATH variable if needed after that.
 
-**TIP:**
-
-	We also provide a script that will help you install all dependencies needed for building Opa.
-	In this case, the only dependencies should be (tested on clean Ubuntu 11.10) :
-	- git (to download the source)
-	- m4
-	- libssl 0.9.8 or later (dev version)
-	- zlib 1.2.3.4 or later (dev version)
-
-	In your opalang diectory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
-
-	You will need to update your PATH variable after that.
+> **TIP:**
+>
+> 	We also provide a script that will help you install all dependencies needed for building Opa.
+> 	In this case, the only dependencies should be (tested on clean Ubuntu 11.10) :
+> 	- git (to download the source)
+> 	- m4
+> 	- libssl 0.9.8 or later (dev version)
+> 	- zlib 1.2.3.4 or later (dev version)
+>
+> 	In your opalang diectory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
+>
+> 	You will need to update your PATH variable after that.
 
 <a name="ide"/>
 Setting up your editor
@@ -278,30 +278,30 @@ This allows for both Opa syntaxes, JavaScript-like and the Classic mode.
 You can have both in the same editor but not in the same buffer, use the
 line shown here to set the default mode.
 
-**TIP:**
-
-	You may want to activate spell-checking on Opa comments and strings. To do so,
-	type the command `M-x flyspell-prog-mode` within emacs.
-
-	And if you want this functionality activated each time you open an OPA file,
-	you just need to add the following lines to your configuration file:
-
-	(defun enable_flyspell ()
-	  (ispell-change-dictionary "american")
-	  (flyspell-prog-mode)
-	)
-
-	;; Enable spell-checking on OPA comments and strings
-	(add-hook 'opa-mode-hook 'enable_flyspell)
+> **TIP:**
+>
+> 	You may want to activate spell-checking on Opa comments and strings. To do so,
+> 	type the command `M-x flyspell-prog-mode` within emacs.
+>
+> 	And if you want this functionality activated each time you open an OPA file,
+> 	you just need to add the following lines to your configuration file:
+>
+> 	(defun enable_flyspell ()
+> 	  (ispell-change-dictionary "american")
+> 	  (flyspell-prog-mode)
+> 	)
+>
+> 	;; Enable spell-checking on OPA comments and strings
+> 	(add-hook 'opa-mode-hook 'enable_flyspell)
 
 <a name="vim"/>
 ### Vim
 
 If you are running Linux (resp. Mac OS X), copy files `/usr/share/opa/vim/{ftdetect,syntax}/opa.vim` (resp. `/opt/mlstate/share/opa/vim/{ftdetect,syntax}/opa.vim`) to your `.vim` directory, keeping the directory structure.
 
-**TIP:**
-
-	Instead of copying you can create a symbolic link. This will let you be automatically up-to-date with the latest mode every time you install a new version of Opa.
+> **TIP:**
+>
+> 	Instead of copying you can create a symbolic link. This will let you be automatically up-to-date with the latest mode every time you install a new version of Opa.
 
 <a name="eclipse"/>
 ### Eclipse
