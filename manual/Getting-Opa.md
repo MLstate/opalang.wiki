@@ -143,7 +143,7 @@ machine, take the following steps:
 
 You can try the [packages](http://opalang.org/get.xmlt) on other platforms and add a section to this page if you have succeeded.
 
-If necessary, compile and hack Opa [sources](https://github.com/MLstate/opalang#opa). And send a pull-request if you have a fix to share.
+If necessary, compile and hack Opa from [sources](#build_sources). And send a pull-request if you have a fix to share.
 
 <a name="cloud-platforms"/>
 ### Deploy on Cloud Platforms
@@ -165,7 +165,7 @@ Opa applications run on top of Node.js and MongoDB. So any platform these techno
 
 	Server.start({ Server.http with ~port }, { ~custom })
 
-
+<a name="build_sources"/>
 Building Opa from the sources
 -----------------------------
 
