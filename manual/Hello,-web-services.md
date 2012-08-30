@@ -245,7 +245,7 @@ Add a REST API to your chat, with the following feature:
 
 * use a `{post}` request send a message for immediate display into the chat (for the moment, we will assume that the message has been written by author "ghost").
 
->**TIP: **
+>**TIP:**
 >
 >	To deal with several entry points, you will have to rewrite your `server` and replace `one_page_bundle` by a dispatcher. For these
 >	exercises, we decide that any request placed on path `_rest_` is a REST request.
