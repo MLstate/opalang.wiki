@@ -26,9 +26,9 @@ original wiki: we remove the database, we handle error cases in case of
 communication issues, and we introduce command-line options to let users specify
 where to find the distant REST server.
 
-If you are curious, this is the full source code of the REST wiki client (which also acts as a server):
+If you are curious, this is the [full source code]((https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa)) of the REST wiki client (which also acts as a server):
 
-[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa)
+[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services/fork_select)
 
 <!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa -->
 
@@ -79,13 +79,13 @@ perform a rough decoding of the server response and categorize it as a success
 etc.)  (`default` case). In case of success, we return the content of the response,
 e.g. `success.content`.
 
-**TIP: There's more to distribution than REST**
-
-	Do not forget that this web client is a demonstration of REST. In Opa, REST is
-	but one of the many ways of handling distribution. Indeed, as long
-	as your application is written only in Opa, Opa can perform distribution
-	automatically, using protocols that are largely more efficient for this purpose
-	than REST.
+>**TIP: There's more to distribution than REST**
+>
+>	Do not forget that this web client is a demonstration of REST. In Opa, REST is
+>	but one of the many ways of handling distribution. Indeed, as long
+>	as your application is written only in Opa, Opa can perform distribution
+>	automatically, using protocols that are largely more efficient for this purpose
+>	than REST.
 
 Function `remove_topic` is even simpler (we ignore the result of the operation):
 
@@ -175,36 +175,40 @@ Working with URIs
 We have already been using URIs by performing pattern-matching on them inside dispatchers. It is now
 time to build new URIs for our function `uri_for_topic`.
 
-**TIP: About absolute URIs**
-
-	Many languages consider that a URI is simply a `string`. In Opa, URIs come in several flavors.
-	So far, we have been using _absolute uris_, as defined
-	by the following type:
-
-	type Uri.absolute =
-    { option(string)        schema
-    , Uri.uri_credentials   credentials
-    , string                domain
-    , option(int)           port
-    , list(string)          path
-    , list((string,string)) query
-    , option(string)        fragment
-    }
-
-	type Uri.uri_credentials =
-    { option(string) username
-    , option(string) password
-    }
-
-	Other flavor exists, e.g. to handle e-mail addresses, relative URIs, etc.
-
-	The most general form of URI is `Uri.uri`, whose definition looks like:
-
-    type Uri.uri = Uri.absolute or Uri.relative or ...
-
-	To cast an `Uri.absolute` into a `Uri.uri`, use function `Uri.of_absolute`.
-	To build a `Uri.absolute`, you can either construct a record manually or
-	_derive_ one from `Uri.default_absolute`.
+>**TIP: About absolute URIs**
+>
+>	Many languages consider that a URI is simply a `string`. In Opa, URIs come in several flavors.
+>	So far, we have been using _absolute uris_, as defined
+>	by the following type:
+>
+>   ```
+>	type Uri.absolute =
+>     { option(string)        schema
+>     , Uri.uri_credentials   credentials
+>     , string                domain
+>     , option(int)           port
+>     , list(string)          path
+>     , list((string,string)) query
+>     , option(string)        fragment
+>     }
+>   ```
+>
+>   ```
+>	type Uri.uri_credentials =
+>     { option(string) username
+>     , option(string) password
+>     }
+>   ```
+>
+>	Other flavor exists, e.g. to handle e-mail addresses, relative URIs, etc.
+>
+>	The most general form of URI is `Uri.uri`, whose definition looks like:
+>
+>   `type Uri.uri = Uri.absolute or Uri.relative or ...`
+>
+>	To cast an `Uri.absolute` into a `Uri.uri`, use function `Uri.of_absolute`.
+>	To build a `Uri.absolute`, you can either construct a record manually or
+>	_derive_ one from `Uri.default_absolute`.
 
 To match the API we have defined earlier, we need to place requests for `topic`
 at URI `http://myserver/_rest_/topic`. In other words, we may write:
@@ -245,28 +249,28 @@ function uri_for_topic(topic) {
 }
 ```
 
-**TIP: Record derivation**
-
-
-	Use _record derivation_ to construct a record from another one by modifying several fields.
-	For instance, if we have
-
-    foo = {a: 1, b: 2}
-
-	we may write
-
-    bar = {foo with b: 17}
-
-	This is equivalent to the following
-
-    bar = {a: foo.a, b: 17}
-
-	Using record derivation is a good habit, as it is not only more readable than
-	copying field values from one record to another, but also faster.
+>**TIP: Record derivation**
+>
+>
+>	Use _record derivation_ to construct a record from another one by modifying several fields.
+>	For instance, if we have
+>
+>   `foo = {a: 1, b: 2}`
+>
+>	we may write
+>
+>   `bar = {foo with b: 17}`
+>
+>	This is equivalent to the following
+>
+>   `bar = {a: foo.a, b: 17}`
+>
+>	Using record derivation is a good habit, as it is not only more readable than
+>	copying field values from one record to another, but also faster.
 
 With this, your client wiki is complete:
 
-[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client.opa)
+[Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client.opa) | [Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services/fork_select)
 
 <!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client.opa -->
 
@@ -326,14 +330,14 @@ function itself is built, it first initializes a (local) value called `base_uri`
 which it uses whenever the function is called. This is an example use of
 _closures_.
 
-**TIP: About closures**
-
-	You have already met closures in previous chapters. Indeed, most of the event handlers
-	we have been using so far are closures.
-
-	Rigorously, a _closure_ is a function which uses some values that are local but
-	defined outside of the function itself. Closures are a very powerful mechanism
-	used in many places in Opa, in particular for event handlers.
+>**TIP: About closures**
+>
+>	You have already met closures in previous chapters. Indeed, most of the event handlers
+>	we have been using so far are closures.
+>
+>	Rigorously, a _closure_ is a function which uses some values that are local but
+>	defined outside of the function itself. Closures are a very powerful mechanism
+>	used in many places in Opa, in particular for event handlers.
 
 With this rewrite, the only task we still have ahead of us is changing `base_uri`
 so that it uses options specified on the command-line or in an option file. For
@@ -405,28 +409,30 @@ reject it. Here, we just want a non-negative integer (aka a "natural number"), a
 construction for which the library offers a predefined text parser called
 `Rule.natural`.  We call the result `y`.
 
-**TIP: About text parsers**
-
-	Opa offers a powerful text analysis feature with text parsers. Text parsers have roughly
-	the same role as regular expressions engines found in many web-related languages,
-	but they are considerably more powerful.
-
-	A text parser is introduced with keyword `parser` and has a syntax roughly comparable
-	to pattern-matching:
-
-	parser {
-	case y=Rule.natural : //do something with y
-	case y=Rule.hex     : //do something with y
-	case "none"         : //...
-
-	This parser will accept any non-negative integer and execute the first branch,
-	or any hexadecimal integer and execute the second branch, or the character
-	string `"none"` and execute the third branch. If none of the branches matches
-	the text, parsing fails.
-
-	The core function for applying a text parser to some text is `Parser.try_parse`.
-	You can find a number of predefined parsing functions in module `Rule`. Additional
-	modules offer custom parsing, e.g. `Uri.uri_parser`.
+>**TIP: About text parsers**
+>
+>	Opa offers a powerful text analysis feature with text parsers. Text parsers have roughly
+>	the same role as regular expressions engines found in many web-related languages,
+>	but they are considerably more powerful.
+>
+>	A text parser is introduced with keyword `parser` and has a syntax roughly comparable
+>	to pattern-matching:
+>
+>   ```
+>	parser {
+>	case y=Rule.natural : //do something with y
+>	case y=Rule.hex     : //do something with y
+>	case "none"         : //...
+>   ```
+>
+>	This parser will accept any non-negative integer and execute the first branch,
+>	or any hexadecimal integer and execute the second branch, or the character
+>	string `"none"` and execute the third branch. If none of the branches matches
+>	the text, parsing fails.
+>
+>	The core function for applying a text parser to some text is `Parser.try_parse`.
+>	You can find a number of predefined parsing functions in module `Rule`. Additional
+>	modules offer custom parsing, e.g. `Uri.uri_parser`.
 
 The result of `on_param` must have one of three shapes:
 
@@ -490,9 +496,7 @@ uri_for_topic =
 This completes our REST client. We now have a full-featured REST client that can also act as a server
 and supports command-line configuration.
 
-The full source code follows:
-
-[Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa)
+[Full Source Code](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest_client_customizable.opa) | [Run](http://wiki-rest-client.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services/fork_select)
 
 <!-- [opa|fork=hello_web_services|run=http://wiki-rest-client.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest_client_customizable.opa -->
 
@@ -516,26 +520,28 @@ Modify the wiki of the previous exercise so that:
 * if no server is specified from the command-line, it behaves exactly as the non-REST wiki;
 * otherwise, behave as the wiki of the previous exercise.
 
-**TIP: Using tuples**
-
-	For this exercise, you may need to define not just one function using the command-line
-	but several. In this case, it will probably be interesting to use a _tuple_ definition,
-	such as
-
-	(a, b) =
-	  x = 50;
-	  (x, x+1)
-
-	This tuple definition defines both `a = 50` and `b = 51`. You can, of course, use
-	more complex expressions instead of `50`.
+>**TIP: Using tuples**
+>
+>	For this exercise, you may need to define not just one function using the command-line
+>	but several. In this case, it will probably be interesting to use a _tuple_ definition,
+>	such as
+>
+>   ```
+>	(a, b) =
+>	   x = 50;
+>	   (x, x+1)
+>   ```
+>
+>	This tuple definition defines both `a = 50` and `b = 51`. You can, of course, use
+>	more complex expressions instead of `50`.
 
 ### Architecting a REST chat
 
 How would you design a chat distributed among servers using only REST for communications between servers?
 
-**TIP: A REST chat?**
-
-	While it is definitely possible to write a REST-based chat in Opa, this is not the preferred
-	way of implementing a multi-server application. But it is an interesting exercise, if
-	only to experience the contrast between manual REST-style distribution and
-	automated Opa-style distribution.
+>**TIP: A REST chat?**
+>
+>	While it is definitely possible to write a REST-based chat in Opa, this is not the preferred
+>	way of implementing a multi-server application. But it is an interesting exercise, if
+>	only to experience the contrast between manual REST-style distribution and
+>	automated Opa-style distribution.
