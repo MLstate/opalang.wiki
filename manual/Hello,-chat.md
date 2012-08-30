@@ -637,12 +637,13 @@ can be accomplished with pattern matching.
 > 	The operation used to branch according to the case of a sum type
 > 	is called _pattern-matching_. A good example of pattern-matching
 > 	is `if ... then ... else ...` . The more general syntax for pattern matching is
->
+> 	```
 > 	match (EXPR) {
 > 	case CASE_1: EXPR_1
 > 	case CASE_2: EXPR_2
 > 	default: EXPR_n
 > 	}
+> 	```
 >
 > 	The operation is actually more powerful than just determining which case of a
 > 	sum type is used. Indeed, if we use the vocabulary of languages such as Java or
@@ -653,10 +654,12 @@ can be accomplished with pattern matching.
 > 	As an example, you can check whether boolean `b` is true or false by using
 > 	`if b then ... else ...` or, equivalently,
 >
+> 	```
 > 	match (b) {
 > 	case {true}: ...
 > 	case {false}: ...
 > 	}
+> 	```
 
 ### Distinguishing messages between users
 
