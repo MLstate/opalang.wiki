@@ -515,7 +515,7 @@ is it? On the server? On some client? In the database?
 As `room` is shared between all users, it is, of course, on the server, but the
 best answer is that, generally, you do not need to know. Opa handles such
 concerns as deciding what goes to the server or to the client. We will see in a
-[[further chapter|Developing for the web#Client-server-distribution]] exactly how Opa has extracted this information
+[[further chapter|Developing for the web#wiki-client-server-distribution]] exactly how Opa has extracted this information
 from your source code.
 
 ### Where are my headers?

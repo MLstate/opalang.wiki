@@ -582,7 +582,7 @@ simple
 
     #show_messages = <>{failure}</>
 
-<a name="Client-server-distribution"/>
+<a name="client-server-distribution"/>
 Client-server distribution
 --------------------------
 
