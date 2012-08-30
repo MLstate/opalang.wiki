@@ -598,12 +598,12 @@ and other users see
 
     User 8dh335 has joined the room
 
-> **TIP: About comparison**
->
-> 	To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes).
-> 	When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of
-> 	a comparison is a boolean. We write that the type of function
-> 	`\`==\`` is `'a,'a -> bool`.
+<!-- > **TIP: About comparison** -->
+<!-- > -->
+<!-- > 	To compare two values, use operator `==` or, equivalently, function `\`==\`` (with the backquotes). -->
+<!-- > 	When comparing `x == y` (or `\`==\`(x,y)`), `x` and `y` must have the same type. The result of -->
+<!-- > 	a comparison is a boolean. We write that the type of function -->
+<!-- > 	`\`==\`` is `'a,'a -> bool`. -->
 
 
 > **TIP: About _booleans_**
