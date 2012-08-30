@@ -12,13 +12,13 @@ extend our wiki to make it accessible through such a web API. This task will lea
 us through REST web service design, command-line testing of Opa services, management
 of URI queries and more.
 
-**TIP: **
-
-	Several protocols share the landscape of web services, in particular _REST_
-	(Representational State Transfer, a simple standard which does not specify how
-	messages should be formated, only how they should be exchanged), _SOAP_ (a more
-	complex standard imposing conventions on the formatting of messages) and _WSDL_
-	(a higher-level protocol). In this chapter, we'll only cover _REST_.
+>**TIP: **
+>
+>	Several protocols share the landscape of web services, in particular _REST_
+>	(Representational State Transfer, a simple standard which does not specify how
+>	messages should be formated, only how they should be exchanged), _SOAP_ (a more
+>	complex standard imposing conventions on the formatting of messages) and _WSDL_
+>	(a higher-level protocol). In this chapter, we'll only cover _REST_.
 
 Overview
 --------
@@ -28,9 +28,9 @@ API. This involves few changes from the original wiki, only the addition of a
 few cases to differentiate between several kinds of requests that can be sent by
 a client -- which does not need to be a browser anymore.
 
-If you are curious, this is the full source code of the REST wiki server:
+If you are curious, this is the [full source code]((https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest.opa)) of the REST wiki server.
 
-[Run](http://wiki-rest.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest.opa)
+[Run](http://wiki-rest.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services/fork_select)
 
 <!-- [opa|fork=hello_web_services|run=http://wiki-rest.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest.opa -->
 
@@ -149,9 +149,9 @@ As pattern-matching against an `option` is very common, Opa provides an operator
 the above extract shorter and more readable.
 Expression `a?b` is equivalent to the following three lines:
 
-    match a with
-    | {none}  -> b
-    | ~{some} -> some
+    match (a) {
+    case {none}: b
+    casse ~{some}: some
 
 With this expression, we may rewrite our extract as follows:
 
@@ -176,7 +176,7 @@ function rest(topic) {
 
 And with this, we are done! Our wiki can now be scripted by external web applications:
 
-[Run](http://wiki-rest.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services) | [Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest.opa)
+[Source](https://github.com/MLstate/hello_web_services/blob/master/hello_wiki_rest.opa) | [Run](http://wiki-rest.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_web_services/fork_select)
 
 <!-- [opa|fork=hello_web_services|run=http://wiki-rest.tutorials.opalang.org]file://hello_web_services/hello_wiki_rest.opa -->
 
@@ -245,10 +245,10 @@ Add a REST API to your chat, with the following feature:
 
 * use a `{post}` request send a message for immediate display into the chat (for the moment, we will assume that the message has been written by author "ghost").
 
-**TIP: **
-
-	To deal with several entry points, you will have to rewrite your `server` and replace `one_page_bundle` by a dispatcher. For these
-	exercises, we decide that any request placed on path `_rest_` is a REST request.
+>**TIP: **
+>
+>	To deal with several entry points, you will have to rewrite your `server` and replace `one_page_bundle` by a dispatcher. For these
+>	exercises, we decide that any request placed on path `_rest_` is a REST request.
 
 For testing, use the following command-line (assuming that `curl` is installed on your system):
 
@@ -276,28 +276,28 @@ option:
 * if a `{post}` request is received on `_rest_` and if the _query_ of the request contains a pair `("author", x)`, use the value of `x` as the author name;
 * otherwise, use name "ghost", as above.
 
-**TIP: About queries**
+>**TIP: About queries**
+>
+>	A _query_ is an element of a URI. From the user's perspective, queries look like
+>	`?author=name&arg2=val2&arg3=val3`. From the developer's perspective, the query
+>	is contained in field `query` of the URI, just as `path`. This field contains
+>	a list of pairs with the name of the argument and its value. So, for the
+>	previous query, the list will look like:
+>
+>    [("author", "name"), ("arg2", "val2"), ("arg3", "val3")]
+>
+>	Note that the order of these arguments is meaningless.
 
-	A _query_ is an element of a URI. From the user's perspective, queries look like
-	`?author=name&arg2=val2&arg3=val3`. From the developer's perspective, the query
-	is contained in field `query` of the URI, just as `path`. This field contains
-	a list of pairs with the name of the argument and its value. So, for the
-	previous query, the list will look like:
-
-    [("author", "name"), ("arg2", "val2"), ("arg3", "val3")]
-
-	Note that the order of these arguments is meaningless.
-
-**TIP: About association lists**
-
-	Lists of pairs containing a name and a value (or, more generally, a key and a
-	value) are generally called "association lists".
-
-	In Opa, the most common function to extract a value from an association list is
-	`List.assoc`. This function takes two arguments: the key to search and the list in which
-	to search. Its result is an `option` which may contain either `{none}` (if the key
-	does not appear in the list) or `{some: v}` (if the key appears in the list, associated
-	to value `v`).
+>**TIP: About association lists**
+>
+>	Lists of pairs containing a name and a value (or, more generally, a key and a
+>	value) are generally called "association lists".
+>
+>	In Opa, the most common function to extract a value from an association list is
+>	`List.assoc`. This function takes two arguments: the key to search and the list in which
+>	to search. Its result is an `option` which may contain either `{none}` (if the key
+>	does not appear in the list) or `{some: v}` (if the key appears in the list, associated
+>	to value `v`).
 
 ### Rest for chat, with JSON
 
@@ -309,33 +309,34 @@ is to use JSON instead of the URI to send the author name to the server.
 * if a `{post}` request is received on `_rest_` and if the body of the request is a valid JSON construction containing a field `"author"`, use the value associated to this field as the author name;
 * otherwise, use name "ghost", as above.
 
-**TIP: JSON requests**
+>**TIP: JSON requests**
+>
+>	To obtain the JSON body of a request, use function
+>	`HttpRequest.get_json_body`.
 
-	To obtain the JSON body of a request, use function
-	`HttpRequest.get_json_body`.
-
-**TIP: About JSON**
-
-	JSON is a format of strings which can be interpreted as simple data structures.
-	In Opa, a string in JSON format can be transformed into a value with type
-	`RPC.Json.json` by using function
-
-    Json.deserialize: string -> option(RPC.Json.json)
-
-	Note that this function can return `{none}` if the `string` was incorrectly formated.
-
-	The opposite operation is implemented by function
-
-    Json.serialize: RPC.Json.json -> string
-
-	Type `RPC.Json.json` is defined as follows:
-
-	type RPC.Json.json =
-	   { int   Int }
-	or { float Float }
-	or { string String }
-	or { bool Bool }
-	or { list(RPC.Json.json) List }
-	or { list((string, RPC.Json.json)) Record }
-
-	As above, case `Record` corresponds to a list of associations.
+>**TIP: About JSON**
+>
+>	JSON is a format of strings which can be interpreted as simple data structures.
+>	In Opa, a string in JSON format can be transformed into a value with type
+>	`RPC.Json.json` by using function
+>
+>    Json.deserialize: string -> option(RPC.Json.json)
+>
+>	Note that this function can return `{none}` if the `string` was incorrectly formated.
+>
+>	The opposite operation is implemented by function
+>
+>    Json.serialize: RPC.Json.json -> string
+>
+>	Type `RPC.Json.json` is defined as follows:
+>   ```
+>	type RPC.Json.json =
+>	   { int   Int }
+>	or { float Float }
+>	or { string String }
+>	or { bool Bool }
+>	or { list(RPC.Json.json) List }
+>	or { list((string, RPC.Json.json)) Record }
+>   ```
+>
+>	As above, case `Record` corresponds to a list of associations.
