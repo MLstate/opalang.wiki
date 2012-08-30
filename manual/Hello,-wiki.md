@@ -21,7 +21,7 @@ Let us start with a picture of the wiki application we will develop in this chap
 This web application stores pages and lets users edit them, using [Markdown syntax](http://en.wikipedia.org/wiki/Markdown),
 which is a popular markup language that supports headings, links, lists, images etc.
 
-If you are curious, [here](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa) is the full source code of the application. You can view the running application at http://wiki.tutorials.opalang.org.
+If you are curious, [here](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa) is the full source code of the application. You can view the running application at http://wiki.tutorials.opalang.org or [fork it](https://github.com/MLstate/hello_wiki/fork_select).
 
 <!-- [opa|fork=hello_wiki|run=http://wiki.tutorials.opalang.org]file://hello_wiki/hello_wiki.opa -->
 
@@ -277,7 +277,7 @@ additional images, we obtain:
 
 <!-- As a summary, let us recapitulate the source file: -->
 
-[The complete application](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki_simple.opa) | [Fork](https://github.com/MLstate/hello_wiki)
+[The complete application](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki_simple.opa) | [Fork](https://github.com/MLstate/hello_wiki/fork_select)
 
 <!-- [opa|fork=hello_wiki]file://hello_wiki/hello_wiki_simple.opa -->
 
@@ -388,7 +388,7 @@ Once again, we may take a look at the complete application:
 
 [The complete application, made faster](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa)
 
-[Run](http://wiki.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_wiki)
+[Run](http://wiki.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_wiki/fork_select)
 
 <!-- [opa|fork=hello_wiki|run=http://wiki.tutorials.opalang.org]file://hello_wiki/hello_wiki.opa -->
 
