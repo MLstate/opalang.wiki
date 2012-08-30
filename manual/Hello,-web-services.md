@@ -12,7 +12,7 @@ extend our wiki to make it accessible through such a web API. This task will lea
 us through REST web service design, command-line testing of Opa services, management
 of URI queries and more.
 
->**TIP: **
+>**TIP:**
 >
 >	Several protocols share the landscape of web services, in particular _REST_
 >	(Representational State Transfer, a simple standard which does not specify how
