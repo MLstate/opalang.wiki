@@ -21,7 +21,7 @@ Let us start with a picture of the wiki application we will develop in this chap
 This web application stores pages and lets users edit them, using [Markdown syntax](http://en.wikipedia.org/wiki/Markdown),
 which is a popular markup language that supports headings, links, lists, images etc.
 
-If you are curious, [here](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa) is the full source code of the application. You can view the application at http://wiki.tutorials.opalang.org. [Source code](https://github.com/MLstate/hello_wiki).
+If you are curious, [here](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa) is the full source code of the application. You can view the running application at http://wiki.tutorials.opalang.org.
 
 <!-- [opa|fork=hello_wiki|run=http://wiki.tutorials.opalang.org]file://hello_wiki/hello_wiki.opa -->
 
@@ -46,35 +46,35 @@ of information that will be stored there. Here, we use type `stringmap(string)`.
 This is a `stringmap` (i.e. an association from `string` keys to values) containing values of type
 `string` (used to denote Markdown code).
 
-**TIP: About database paths**
+>**TIP: About database paths**
+>
+>	In Opa, the database is composed of _paths_. A path is a named slot where you can store
+>	exactly one value at a time. Of course, this value can be a list, or a map, for instance,
+>	both of which act as containers for several values.
+>
+>	As everything else in Opa, paths are typed, with the type of the value that can
+>	be stored. Paths can be defined for any Opa type, except types containing
+>	functions or real-time web constructions such as networks. To guard against
+>	subtle incompatibilities between successive versions of an application, the type
+>	must be given during the definition of the path.
 
-	In Opa, the database is composed of _paths_. A path is a named slot where you can store
-	exactly one value at a time. Of course, this value can be a list, or a map, for instance,
-	both of which act as containers for several values.
-
-	As everything else in Opa, paths are typed, with the type of the value that can
-	be stored. Paths can be defined for any Opa type, except types containing
-	functions or real-time web constructions such as networks. To guard against
-	subtle incompatibilities between successive versions of an application, the type
-	must be given during the definition of the path.
-
-**TIP: HTML VS markup**
-
-	On the web, letting users directly write HTML code that can be seen at a later
-	stage by other users is not a good idea, as it opens the way for numerous forms of
-	attacks, sometimes quite subtle and hard to detect.
-
-	Opa offers at least two ways to circumvent this problem. Firstly, there is
-	a _templating_ mechanism (see package `stdlib.web.template`), which is an
-	XML-based markup that covers a safe subset of HTML. Moreover this templating
-	mechanism is designed for full extensibility -- indeed, [our website](http://opalang.org),
-	including our own on-line editor, is developed using templating.
-
-	Another, more lightweight approach, and one that we are using here, is to
-	use Markdown (package `stdlib.tools.markdown`), which is a very popular
-	markup language that convers easy to read and write plain text format
-	into structurally valid and completely safe XHTML (and supports headings,
-	links, images, code snippets etc.).
+>**TIP: HTML VS markup**
+>
+>	On the web, letting users directly write HTML code that can be seen at a later
+>	stage by other users is not a good idea, as it opens the way for numerous forms of
+>	attacks, sometimes quite subtle and hard to detect.
+>
+>	Opa offers at least two ways to circumvent this problem. Firstly, there is
+>	a _templating_ mechanism (see package `stdlib.web.template`), which is an
+>	XML-based markup that covers a safe subset of HTML. Moreover this templating
+>	mechanism is designed for full extensibility -- indeed, [our website](http://opalang.org),
+>	including our own on-line editor, is developed using templating.
+>
+>	Another, more lightweight approach, and one that we are using here, is to
+>	use Markdown (package `stdlib.tools.markdown`), which is a very popular
+>	markup language that convers easy to read and write plain text format
+>	into structurally valid and completely safe XHTML (and supports headings,
+>	links, images, code snippets etc.).
 
 It is generally a good idea to associate a default value to each path, as this
 makes manipulation of data easier:
@@ -139,9 +139,9 @@ function display(topic) {
    xhtml =
      <div class="navbar navbar-fixed-top"><div class="navbar-inner"><div class="container"><div id=#logo></div></div></div></div>
      <div class="content container">
-       <div class="page-header"><h1>About {topic}</></>
-       <div class="well" id=#show_content ondblclick={function(_) { edit(topic) }}>{load_rendered(topic)}</>
-       <textarea rows="30" id=#edit_content onblur={function(_) { save(topic) }}></>
+       <div class="page-header"><h1>About {topic}</h1></div>
+       <div class="well" id=#show_content ondblclick={function(_) { edit(topic) }}>{load_rendered(topic)}</div>
+       <textarea rows="30" id=#edit_content onblur={function(_) { save(topic) }}></textarea>
       </div>;
     Resource.styled_page("About {topic}", ["/resources/css.css"], xhtml);
 }
@@ -248,7 +248,7 @@ Adding some style
 -----------------
 
 As in the previous chapter, without style, this example looks somewhat bland.
-//image::hello_wiki/result_without_css.png[]
+<!-- //image::hello_wiki/result_without_css.png[] -->
 As previously, we will fix this with an external stylesheet `resources/css.css`,
 with its content viewable [here](https://github.com/MLstate/hello_wiki/blob/master/resources/css.css).
 
@@ -275,11 +275,9 @@ additional images, we obtain:
 
 ![Final version of the Hello wiki application](http://doc.opalang.org/resources/manual/img/hello_wiki/result.png)
 
-As a summary, let us recapitulate the source file:
+<!-- As a summary, let us recapitulate the source file: -->
 
-###### [The complete application](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki_simple.opa)
-
-[Fork](https://github.com/MLstate/hello_wiki)
+[The complete application](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki_simple.opa) | [Fork](https://github.com/MLstate/hello_wiki)
 
 <!-- [opa|fork=hello_wiki]file://hello_wiki/hello_wiki_simple.opa -->
 
@@ -303,18 +301,18 @@ difference between JavaScript code, text, or structured data, Opa does, and
 ensures that data that has been provided as one can never be interpreted
 as the other one.
 
-**CAUTION: Careful with the `<script>`**
-
-	There is, actually, one exception to this otherwise bullet-proof guarantee: if a
-	developer manually introduces `<script>` tag containing a insert, as follows,
-	the possibility exists that a malicious user could take advantage of this
-	to inject arbitrary code.
-
-    <script type="text/javascript">{security_hole}</script>
-
-	The bottom line is therefore: *do not introduce `<script>` tag containing an
-	insert*. This is the _only_ case that, at the time of this writing, Opa cannot
-	check.
+>**CAUTION: Careful with the `<script>`**
+>
+>	There is, actually, one exception to this otherwise bullet-proof guarantee: if a
+>	developer manually introduces `<script>` tag containing a insert, as follows,
+>	the possibility exists that a malicious user could take advantage of this
+>	to inject arbitrary code.
+>
+>    <script type="text/javascript">{security_hole}</script>
+>
+>	The bottom line is therefore: *do not introduce `<script>` tag containing an
+>	insert*. This is the _only_ case that, at the time of this writing, Opa cannot
+>	check.
 
 ### What about database security?
 
@@ -325,18 +323,18 @@ as possible -- we call this _publishing_ a function.  By default, the only
 published functions are functions that users could trigger themselves by
 manipulation of the user interface, i.e. event handlers.
 
-**TIP: Published entry points**
-
-	An _entry point_ is a function that exists on the server but that could possibly
-	be triggered by a user, possibly malicious.
-
-	Typically, every application contains at least one entry point, introduced by
-	`server` -- in the wiki, this is function `start`. Most applications also
-	feature a manner for the client to send information to the server and trigger
-	some treatment upon this information.
-
-	More generally, any function can be used as an entry point if it is _published_.
-	By default, Opa will _automatically_ publish event handlers.
+>**TIP: Published entry points**
+>
+>	An _entry point_ is a function that exists on the server but that could possibly
+>	be triggered by a user, possibly malicious.
+>
+>	Typically, every application contains at least one entry point, introduced by
+>	`server` -- in the wiki, this is function `start`. Most applications also
+>	feature a manner for the client to send information to the server and trigger
+>	some treatment upon this information.
+>
+>	More generally, any function can be used as an entry point if it is _published_.
+>	By default, Opa will _automatically_ publish event handlers.
 
 Here, this means functions `edit` and `save`. In our listing, no other functions
 are _published_. Consequently, the `Markdown` syntax analysis is invoked only on the
@@ -367,11 +365,11 @@ and thus do not need to be kept hidden.
 For this purpose, Opa offers a special directive: `exposed`, which indicates
 that a given function shuld be exposed to the client.
 
-**WARNING: **
-
-	Plase note that from a security standpoint marking a function as `exposed` means
-	that a compromised client can call such functions with arbitrary forged arugments;
-	and not only those that would follow from the semantics of the application.
+>**WARNING: **
+>
+>	Plase note that from a security standpoint marking a function as `exposed` means
+>	that a compromised client can call such functions with arbitrary forged arugments;
+>	and not only those that would follow from the semantics of the application.
 
 To apply it to our three functions, we simply add it where needed:
 
@@ -388,7 +386,7 @@ With this simple modification, saving now requires only one request.  We will di
 
 Once again, we may take a look at the complete application:
 
-###### [The complete application, made faster](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa)
+[The complete application, made faster](https://github.com/MLstate/hello_wiki/blob/master/hello_wiki.opa)
 
 [Run](http://wiki.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_wiki)
 
@@ -425,53 +423,51 @@ Modify your "Hello, Chat" application to add the following features:
 
 For this purpose, you will need to maintain a _list_ of messages in the database.
 
-**TIP: About lists**
+>**TIP: About lists**
+>
+>	In Opa, lists are one of the most common data structures. They are immutable linked lists.
+>
+>	Lists have type `list`. More precisely, a list of elements of type `t` has type `list(t)`, pronounced
+>	"list of `t`". The empty list is written `[]`
+>
+>	or, equivalently, `{nil}`. It has type `list('a)`,
+>	which means that it could be a list of anything. A list containing elements `x`, `y`, `z` is written `[x,y,z]`
+>
+>	or, equivalently,
+>
+>	```
+>	{hd: x, tl:
+>	  {hd: y, tl:
+>	    {hd: z; tl:
+>	      {nil}
+>	    }
+>	  }
+>	}
+>	```
+>
+>	More generally, the definition of `list` in Opa is:
+>
+>   `type list('a) = {nil} or {'a hd, list('a) tl}`
+>
+>	If you have a list `l` and you wish to construct a list starting with element `x` and continuing with `l`,
+>	you can write either
+>
+>   `[x|l]`
+>
+>	or, equivalently,
+>
+>   `{hd: x, tl: l}`
+>
+>	or, equivalently,
+>
+>   `List.cons(x, l)`
 
-	In Opa, lists are one of the most common data structures. They are immutable linked lists.
-
-	Lists have type `list`. More precisely, a list of elements of type `t` has type `list(t)`, pronounced
-	"list of `t`". The empty list is written
-
-    []
-
-	or, equivalently, `{nil}`. It has type `list('a)`,
-	which means that it could be a list of anything. A list containing elements `x`, `y`, `z` is written
-
-    [x,y,z]
-
-	or, equivalently,
-
-	{hd: x, tl:
-	  {hd: y, tl:
-	    {hd: z; tl:
-	      {nil}
-	    }
-	  }
-	}
-
-	More generally, the definition of `list` in Opa is:
-
-    type list('a) = {nil} or {'a hd, list('a) tl}
-
-	If you have a list `l` and you wish to construct a list starting with element `x` and continuing with `l`,
-	you can write either
-
-    [x|l]
-
-	or, equivalently,
-
-    {hd: x, tl: l}
-
-	or, equivalently,
-
-    List.cons(x, l)
-
-**TIP: About loops**
-
-	If you have a list `l` and wish to apply a function `f` to all elements if `l`, use
-	function `List.iter`. This is one of the many loop functions of Opa.
-
-	Yes, in Opa, loops are just regular functions.
+>**TIP: About loops**
+>
+>	If you have a list `l` and wish to apply a function `f` to all elements if `l`, use
+>	function `List.iter`. This is one of the many loop functions of Opa.
+>
+>	Yes, in Opa, loops are just regular functions.
 
 For bonus points, make sure that the log is displayed on a slightly different background color.
 
@@ -484,23 +480,23 @@ with the following definition:
 * each message also contains the name of the chatroom;
 * for a client visiting path _p_, only display messages for chatroom _p_.
 
-**TIP: Minimizing communications**
+>**TIP: Minimizing communications**
+>
+>	The best place for deciding whether to display a message is inside the callback
+>	added with `Network.add_callback`. Fine-tuning this callback can help you minimize
+>	the amount of server-to-client communications. For this purpose, you can use directive
+>	`server`, which lets you force a function to be executed only on the server.
 
-	The best place for deciding whether to display a message is inside the callback
-	added with `Network.add_callback`. Fine-tuning this callback can help you minimize
-	the amount of server-to-client communications. For this purpose, you can use directive
-	`server`, which lets you force a function to be executed only on the server.
-
-**TIP: Scaling up**
-
-	For optimal scalability, a better design is required.
-
-	You will need to maintain a family of networks, one for each room, typically as a `stringmap`
-	of networks. Networks are real-time data structures and can therefore not be stored in the
-	database, as it is meaningless to store information that becomes inconsistent and unsafe
-	whenever a client disconnects. Rather, the `stringmap` should be maintained as part of the
-	_state_ of a _distributed session_. We will introduce this mechanism of _distributed sessions_,
-	which is the powerful primitive used to implement networks, in a few chapters.
+>**TIP: Scaling up**
+>
+>	For optimal scalability, a better design is required.
+>
+>	You will need to maintain a family of networks, one for each room, typically as a `stringmap`
+>	of networks. Networks are real-time data structures and can therefore not be stored in the
+>	database, as it is meaningless to store information that becomes inconsistent and unsafe
+>	whenever a client disconnects. Rather, the `stringmap` should be maintained as part of the
+>	_state_ of a _distributed session_. We will introduce this mechanism of _distributed sessions_,
+>	which is the powerful primitive used to implement networks, in a few chapters.
 
 ### And more
 
