@@ -284,7 +284,7 @@ option:
 >	a list of pairs with the name of the argument and its value. So, for the
 >	previous query, the list will look like:
 >
->    [("author", "name"), ("arg2", "val2"), ("arg3", "val3")]
+>   `[("author", "name"), ("arg2", "val2"), ("arg3", "val3")]`
 >
 >	Note that the order of these arguments is meaningless.
 
