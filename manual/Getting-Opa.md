@@ -283,6 +283,7 @@ line shown here to set the default mode.
 > 	And if you want this functionality activated each time you open an OPA file,
 > 	you just need to add the following lines to your configuration file:
 >
+> 	```
 > 	(defun enable_flyspell ()
 > 	  (ispell-change-dictionary "american")
 > 	  (flyspell-prog-mode)
@@ -290,6 +291,7 @@ line shown here to set the default mode.
 >
 > 	;; Enable spell-checking on OPA comments and strings
 > 	(add-hook 'opa-mode-hook 'enable_flyspell)
+> 	```
 
 <a name="vim"/>
 ### Vim
