@@ -1,12 +1,12 @@
 Hello, database
 ===============
 
-In this chapter we will explore data storage possibilities. Opa has its own internal database, which is perfect for prototyping and quickly getting off the ground. However, for complex, data-intense applications, requiring scalable database with data replication and complex querying capabilities, Opa provides extensive support for the popular [MongoDB database](http://www.mongodb.org). This chapter focuses on MongoDB.
+In this chapter we will explore data storage possibilities. For complex, data-intense applications, requiring scalable database with data replication and complex querying capabilities, Opa provides extensive support for the popular [MongoDB database](http://www.mongodb.org). This chapter focuses on MongoDB.
 
 MongoDB: Quickstart
 -------------------
 
-In this section we will take the simple counter example from the [[Opa tour chapter|A tour of Opa]] and run it using MongoDB.
+In this section we will write a simple counter example running with MongoDB.
 
 First, unless done already, you need to [download](http://www.mongodb.org/downloads), [install & run](http://www.mongodb.org/display/DOCS/Quickstart) the MongoDB server. Installation essentially means unpacking the downloaded archive. And you can run the server with a command such as:
 
@@ -24,36 +24,55 @@ connecting to: test
 >
 ```
 
-Let us recapitulate the example from the previous chapter (we will assume it is saved in a file `counter.opa`).
-
-[Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa) | [Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa)
-
-<!-- [opa|fork=hello-opa|run=http://hello-opa.tutorials.opalang.org]file://hello-opa/hello-opa.opa -->
-
-So how do we upgrade this example to MongoDB? All you have to do is to use the compilation switch for setting the DB backend: `--database mongo` (MongoDB will be the default database in future releases of Opa and you will be able to omit the switch).
-
-`opa --database mongo counter.opa`
-
-run it as before:
-
-`./counter.js`
-
-and... voilà, you have your first Opa application running on MongoDB!
-
-**WARNING: **
-Beware, temporarily Opa accepts database declarations without explicit names, so:
-
-```opa
-database int /counter = 0;
-```
-
-instead of the above:
+Let us see a small example for counting clicks :
 
 ```opa
 database mydb {
   int /counter = 0;
 }
+
+function action(_) {
+    /mydb/counter <- /mydb/counter + 1;
+    #msg = <>Hello, user number {/mydb/counter}!</>;
+}
+
+function page() {
+    <h1 onclick={action}>Hello, world</h1>
+    <div id="msg">Click the header</div>;
+}
+
+Server.start(
+    Server.http,
+    { ~page, title: "Hello, world" }
+);
 ```
+
+[Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa) | [Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa)
+
+<!-- [opa|fork=hello-opa|run=http://hello-opa.tutorials.opalang.org]file://hello-opa/hello-opa.opa -->
+
+<!-- So how do we upgrade this example to MongoDB? All you have to do is to use the compilation switch for setting the DB backend: `--database mongo` (MongoDB will be the default database in future releases of Opa and you will be able to omit the switch). -->
+
+compile: `opa hello-opa.opa`
+
+run: `./hello-opa.js`
+
+and... voilà, you have your first Opa application running on MongoDB!
+
+>**WARNING:**
+>Beware, temporarily Opa accepts database declarations without explicit names, so:
+>
+>```opa
+>database int /counter = 0;
+>```
+>
+>instead of the above:
+>
+>```opa
+>database mydb {
+>  int /counter = 0;
+>}
+>```
 
 However, programs with such name-less databases will *not* work with MongoDB. This glitch will be removed in the next version of Opa.
 {block}
