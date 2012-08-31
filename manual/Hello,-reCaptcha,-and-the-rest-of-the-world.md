@@ -27,9 +27,9 @@ some code that must be executed on the client (to display the user interface
 and offer some interactivity) and some code that must be executed on the
 server (to contact Google's servers and check the validity of the answer).
 
-If you are curious, this is the full source code of our application:
+If you are curious, this is the [full source code](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_app.opa) of our application.
 
-[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha) | [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_app.opa)
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha)
 
 <!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha_app.opa -->
 
@@ -54,19 +54,19 @@ that should be called at distinct stages of the use of the API. Our first step
 will therefore be to bind each of these methods to Opa, through the mechanism of
 the [[Binding System Library|Hello, bindings -- Binding other languages]].
 
-**TIP: About the BSL**
-
-	The Binding System Library was developed to allow _binding_ external features
-	to Opa. The mechanism is used at low-level in Opa itself, to bind Opa to
-	browser features, but also to server features.
-
-	At the time of this writing, the BSL provides native bindings with JavaScript
-	and OCaml, and can be used to bind to most languages, including C.
-
-	This chapter shows how to plug Opa with some JavaScript client code.
-	The chapter about the [[BSL|Hello, bindings -- Binding other languages]] will also show how to
-	[[bind Opa and Ocaml|Hello, bindings -- Binding other languages#Binding-Ocaml-and-JavaScript]], and
-	[[how to use C primitives from Opa|Hello, bindings -- Binding other languages#Binding-C]].
+>**TIP: About the BSL**
+>
+>	The Binding System Library was developed to allow _binding_ external features
+>	to Opa. The mechanism is used at low-level in Opa itself, to bind Opa to
+>	browser features, but also to server features.
+>
+>	At the time of this writing, the BSL provides native bindings with JavaScript
+>	and OCaml, and can be used to bind to most languages, including C.
+>
+>	This chapter shows how to plug Opa with some JavaScript client code.
+<!-- >	The chapter about the [[BSL|Hello, bindings -- Binding other languages]] will also show how to -->
+<!-- >	[[bind Opa and Ocaml|Hello, bindings -- Binding other languages#Binding-Ocaml-and-JavaScript]], and -->
+<!-- >	[[how to use C primitives from Opa|Hello, bindings -- Binding other languages#Binding-C]]. -->
 
 For this purpose, we will create a file called `recaptcha.js`, and that we
 will populate with Opa-to-JavaScript bindings.
@@ -123,21 +123,21 @@ checks.
 The rest of the extract is regular JavaScript, copied directly from the
 documentation of reCaptcha.
 
-**CAUTION: About `void`**
-
-	The only surprise may be that there is no final
-	`return`. Indeed, in regular JavaScript, functions with no `return` value actually
-	return `undefined`. By opposition, Opa is stricter and does not allow
-	`undefined` values. Since our definition states that `init` always
-	returns a `void`, the BSL will apply an automatic transformation
-	of the Javascrit code so that once bined in Opa, the function returns
-	`void`.
-
-	In Opa, functions always return a value, even if this value is `void`. This is
-	true even of functions implemented in JavaScript.
-
-	Therefore, if a BSL JavaScript function has type `... -> void`, once in Opa,
-	it returns `void`.
+>**CAUTION: About `void`**
+>
+>	The only surprise may be that there is no final
+>	`return`. Indeed, in regular JavaScript, functions with no `return` value actually
+>	return `undefined`. By opposition, Opa is stricter and does not allow
+>	`undefined` values. Since our definition states that `init` always
+>	returns a `void`, the BSL will apply an automatic transformation
+>	of the Javascrit code so that once bined in Opa, the function returns
+>	`void`.
+>
+>	In Opa, functions always return a value, even if this value is `void`. This is
+>	true even of functions implemented in JavaScript.
+>
+>	Therefore, if a BSL JavaScript function has type `... -> void`, once in Opa,
+>	it returns `void`.
 
 The rest of the API is quite similar. Functions `reload` and `destroy`,
 which serve respectively to display a new challenge or to clean the
@@ -189,18 +189,18 @@ that, in some (undocumented) cases, these functions return value `null`,
 which is definitely not a valid Opa `string`. For this purpose, we normalize
 the `null` value to the empty string `""`.
 
-**CAUTION: About `null`**
+>**CAUTION: About `null`**
+>
+>	In Opa, the JavaScript value `null` is meaningless. An Opa function implemented
+>	as JavaScript and which returns `null` (or an object in which some fields are `null`)
+>	is a programmer error.
+>
+>With this, the source code for the [BSL bindings](/manual/Hello--bindings----Binding-other-languages) is complete. Before proceeding
+>to the Opa side, we just need to compile this source code:
+>
+>    opa-plugin-builder recaptcha.js -o recaptcha
 
-	In Opa, the JavaScript value `null` is meaningless. An Opa function implemented
-	as JavaScript and which returns `null` (or an object in which some fields are `null`)
-	is a programmer error.
-
-With this, the source code for the [BSL bindings](/manual/Hello--bindings----Binding-other-languages) is complete. Before proceeding
-to the Opa side, we just need to compile this source code:
-
-    opa-plugin-builder recaptcha.js -o recaptcha
-
-//For more details about _opa-plugin-builder_, you can refer to <|opa_plugin_builder, its documentation|>.
+<!-- //For more details about _opa-plugin-builder_, you can refer to <|opa_plugin_builder, its documentation|>. -->
 
 We are now done with JavaScript.
 
@@ -301,18 +301,18 @@ earlier. The third, `validate`, is a more powerful function whose role will be
 to send to the reCaptcha server the challenge, the response entered by the user,
 to wait for the server response and to trigger a function with the result.
 
-**TIP: Objects in Opa**
-
-	Opa is not an Object-Oriented Programming Language in the traditional sense of the term.
-	However, it is a _Higher-Order Programming Language_, which means among other things that
-	all the major features of Object-Oriented Programming can be found in Opa, and more.
-
-	In our listing, values of type `Recaptcha.implementation` contain fields, some
-	of which are functions -- not unlike Objects in OO languages may contain fields
-	and methods.
-
-	Although this is a slight misues of the term, we often call such records, that
-	is records containing fields, some of which are functions, _Objects_.
+>**TIP: Objects in Opa**
+>
+>	Opa is not an Object-Oriented Programming Language in the traditional sense of the term.
+>	However, it is a _Higher-Order Programming Language_, which means among other things that
+>	all the major features of Object-Oriented Programming can be found in Opa, and more.
+>
+>	In our listing, values of type `Recaptcha.implementation` contain fields, some
+>	of which are functions -- not unlike Objects in OO languages may contain fields
+>	and methods.
+>
+>	Although this is a slight misues of the term, we often call such records, that
+>	is records containing fields, some of which are functions, _Objects_.
 
 Now that the types are ready, we can write the functions that manipulate them.
 
@@ -346,20 +346,20 @@ argument is a function that makes use of a construction you have never seen:
 
 This is simply function `init`, as we defined it a few minutes ago in JavaScript.
 
-**TIP: Calling the BSL**
-
-	To use an Opa value defined in the BSL (that is, in JavaScript, C, OCaml, or any
-	other language), the syntax is
-
-    (%% NameOfThePlugin.name_of_the_value %%)
-
-	Replace `NameOfThePlugin` by the name of the file you have passed
-	to `opa-plugin-builder` and `name_of_the_value` by the name you have
-	registered with `##register`. Capitalization of plug-in names is ignored.
-
-	The contains between the two `%%` is called the _key_ of the external primitive.
-	A part of the binding system reference details
-	[how keys are associated to primitives](/manual/Hello--bindings----Binding-other-languages/key_normalization).
+>**TIP: Calling the BSL**
+>
+>	To use an Opa value defined in the BSL (that is, in JavaScript, C, OCaml, or any
+>	other language), the syntax is
+>
+>    (%% NameOfThePlugin.name_of_the_value %%)
+>
+>	Replace `NameOfThePlugin` by the name of the file you have passed
+>	to `opa-plugin-builder` and `name_of_the_value` by the name you have
+>	registered with `##register`. Capitalization of plug-in names is ignored.
+>
+>	The contains between the two `%%` is called the _key_ of the external primitive.
+<!-- >	A part of the binding system reference details -->
+<!-- >	[how keys are associated to primitives](/manual/Hello--bindings----Binding-other-languages/key_normalization). -->
 
 In other words, this function `onready` loads the JavaScript provided by Google,
 then initializes the reCaptcha. To call this function, we will make use of a
@@ -367,12 +367,12 @@ then initializes the reCaptcha. To call this function, we will make use of a
 browser that actually makes use of the reCaptcha. We will need this
 initialization in our constructor for `Recaptcha.implementation`.
 
-**TIP: Multiple loads**
-
-	Module `Client.Script` provides several functions for loading JavaScript.
-	These functions ensure that a JavaScript URI will only be loaded once.
-	In other words, you do not have to worry about the same JavaScript being
-	loaded and executed multiple times.
+>**TIP: Multiple loads**
+>
+>	Module `Client.Script` provides several functions for loading JavaScript.
+>	These functions ensure that a JavaScript URI will only be loaded once.
+>	In other words, you do not have to worry about the same JavaScript being
+>	loaded and executed multiple times.
 
 The second important function, which we will also need to build our
 `Recaptcha.implementation`, is the validation. We implement it as follows:
@@ -514,24 +514,24 @@ as follows:
 
     package tutorial.recaptcha
 
-**TIP: About packages**
-
-	In Opa, a _package_ is a unit of compilation and abstraction. Packages
-	can be distributed separately as compiled code, packages can hold private
-	values, abstract types, etc.
-
-	The following declaration states that the current file is part of
-	package `package_name`:
-
-    package package_name
-
-	Conversely, the following declaration states that the current file makes
-	use of package `package_name`:
-
-    import package_name
-
-	Generally, in Opa, packages are assembled into package hierarchies,
-	using reverse domain notation.
+>**TIP: About packages**
+>
+>	In Opa, a _package_ is a unit of compilation and abstraction. Packages
+>	can be distributed separately as compiled code, packages can hold private
+>	values, abstract types, etc.
+>
+>	The following declaration states that the current file is part of
+>	package `package_name`:
+>
+>    package package_name
+>
+>	Conversely, the following declaration states that the current file makes
+>	use of package `package_name`:
+>
+>    import package_name
+>
+>	Generally, in Opa, packages are assembled into package hierarchies,
+>	using reverse domain notation.
 
 Now that we have placed our code in a package, we may decide that
 some of our types are _abstract_, by adding an `@abstract` directive as follows:
@@ -540,32 +540,32 @@ some of our types are _abstract_, by adding an `@abstract` directive as follows:
 abstract type Recaptcha.implementation = { ... }
 ```
 
-**TIP: About _abstract_ types**
-
-	An _abstract_ type is a type whose _definition_ can only be used in the
-	package in which it was defined, although its _name_ might be used outside of the
-	package.
-
-	This feature provides a very powerful mechanism for avoiding errors and ensuring
-	that data invariants remain unbroken, but also to ensure that third-party developers
-	do not base their work on characteristics that may change at a later stage.
-
-	Consider the following example:
-
-	```opa
-	package example
-
-	abstract type cost = float
-	```
-
-	In this example, type `cost` is defined as a synonym of `float`. In package
-	`example`, any `float` can be used as a `cost` and reciprocally.  However,
-	outside of package `example`, `cost` and `float` are two distinct types.  In
-	particular, we have ensured that only the code of package `example` can create
-	new values of type `cost`. If our specifications expect that a `cost` is always
-	strictly positive, we have succesfully restriced the perimeter of the code we
-	need to check to ensure that this invariant remains unbroken: only package
-	`example` needs to be verified.
+>**TIP: About _abstract_ types**
+>
+>	An _abstract_ type is a type whose _definition_ can only be used in the
+>	package in which it was defined, although its _name_ might be used outside of the
+>	package.
+>
+>	This feature provides a very powerful mechanism for avoiding errors and ensuring
+>	that data invariants remain unbroken, but also to ensure that third-party developers
+>	do not base their work on characteristics that may change at a later stage.
+>
+>	Consider the following example:
+>
+>	```opa
+>	package example
+>
+>	abstract type cost = float
+>	```
+>
+>	In this example, type `cost` is defined as a synonym of `float`. In package
+>	`example`, any `float` can be used as a `cost` and reciprocally.  However,
+>	outside of package `example`, `cost` and `float` are two distinct types.  In
+>	particular, we have ensured that only the code of package `example` can create
+>	new values of type `cost`. If our specifications expect that a `cost` is always
+>	strictly positive, we have succesfully restriced the perimeter of the code we
+>	need to check to ensure that this invariant remains unbroken: only package
+>	`example` needs to be verified.
 
 With this change, methods `validate`, `destroy` and `reload` can now be called only
 from our package. As these methods offer important features, we certainly wish to
@@ -680,16 +680,16 @@ module Recaptcha
 }
 ```
 
-**TIP: About modules**
-
-	A _module_ is an extended form of record introduced with `module ModuleName { ... }` instead of `{ ... }`.
-
-	Modules offer a few syntactic enrichments:
-	- any field may be declared as `private`, which forbids from using it outside of the module;
-	- fields can be declared in any order, even if they have dependencies (including circular dependencies).
-
-	In addition, modules are typed slightly differently from regular records. We will detail this in
-	another chapter.
+>**TIP: About modules**
+>
+>	A _module_ is an extended form of record introduced with `module ModuleName { ... }` instead of `{ ... }`.
+>
+>	Modules offer a few syntactic enrichments:
+>	- any field may be declared as `private`, which forbids from using it outside of the module;
+>	- fields can be declared in any order, even if they have dependencies (including circular dependencies).
+>
+>	In addition, modules are typed slightly differently from regular records. We will detail this in
+>	another chapter.
 
 And with this, our binding is complete.
 
@@ -697,9 +697,9 @@ We may compile our package with
 
     opa recaptcha.opp hello_recaptcha.opa
 
-Let us recapitulate the Opa source code:
+Let us recapitulate the Opa source code: [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa)
 
-[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha) | [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa)
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha)
 
 <!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha.opa -->
 
@@ -740,8 +740,8 @@ manipulate it as an object ensures that the user only ever needs to access
 methods -- and such methods can always be transmitted from the client to the
 server, making the object data structure side-independent.
 
-**TIP: Making objects**
-
-	When a BSL extension to the Opa platform introduces a data structure implemented
-	only on one side, the user _must_ never manipulate this data structure directly.
-	_Always_ hide this data structure behind an object, whose only fields are functions.
+>**TIP: Making objects**
+>
+>	When a BSL extension to the Opa platform introduces a data structure implemented
+>	only on one side, the user _must_ never manipulate this data structure directly.
+>	_Always_ hide this data structure behind an object, whose only fields are functions.
