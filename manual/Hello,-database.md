@@ -47,7 +47,7 @@ Server.start(
 );
 ```
 
-[Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa) | [Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa)
+[Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa) | [Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa/fork_select)
 
 <!-- [opa|fork=hello-opa|run=http://hello-opa.tutorials.opalang.org]file://hello-opa/hello-opa.opa -->
 

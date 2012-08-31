@@ -29,7 +29,7 @@ server (to contact Google's servers and check the validity of the answer).
 
 If you are curious, this is the [full source code](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_app.opa) of our application.
 
-[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha)
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha/fork_select)
 
 <!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha_app.opa -->
 
@@ -699,7 +699,7 @@ We may compile our package with
 
 Let us recapitulate the Opa source code: [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa)
 
-[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha)
+[Run](http://recaptcha.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello_recaptcha/fork_select)
 
 <!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha.opa -->
 
