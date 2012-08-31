@@ -59,23 +59,22 @@ run: `./hello-opa.js`
 
 and... voilà, you have your first Opa application running on MongoDB!
 
->**WARNING:**
->Beware, temporarily Opa accepts database declarations without explicit names, so:
->
->```opa
->database int /counter = 0;
->```
->
->instead of the above:
->
->```opa
->database mydb {
->  int /counter = 0;
->}
->```
-
-However, programs with such name-less databases will *not* work with MongoDB. This glitch will be removed in the next version of Opa.
-{block}
+<!-- >**WARNING:** -->
+<!-- >Beware, temporarily Opa accepts database declarations without explicit names, so: -->
+<!-- > -->
+<!-- >```opa -->
+<!-- >database int /counter = 0; -->
+<!-- >``` -->
+<!-- > -->
+<!-- >instead of the above: -->
+<!-- > -->
+<!-- >```opa -->
+<!-- >database mydb { -->
+<!-- >  int /counter = 0; -->
+<!-- >} -->
+<!-- >``` -->
+<!-- > -->
+<!-- >However, programs with such name-less databases will *not* work with MongoDB. This glitch will be removed in the next version of Opa. -->
 
 The above setup assumes that Mongo is running on local machine on its default port 27017; if that's not the case you can run your application (not the compiler!) with the option `--db-remote:db_name host[:port]`. For instance if Mongo was running locally but on port 4242, we'd need to run the application with:
 
@@ -100,9 +99,9 @@ A potentially useful feature is that if you authenticate with the `admin`
 database then it acts like ''root'' access for databases and you can then access
 all databases over that connection.
 
-So switching to Mongo is very easy. It is worth noting that although Mongo itself is "Schema free", the Opa compiler ensures adherence to program database definitions, therefore providing a safety layer and ensuring type safety for all database operations.
+So using Mongo is very easy. It is worth noting that although Mongo itself is "Schema free", the Opa compiler ensures adherence to program database definitions, therefore providing a safety layer and ensuring type safety for all database operations.
 
-What are the gains of switching database backend? Apart from running on an industry standard DBMS it opens doors for more complex querying, which we will explore in the following section.
+What are the gains of using such a database? Apart from running on an industry standard DBMS it opens doors for more complex querying, which we will explore in the following section.
 
 Database declarations
 ---------------------
