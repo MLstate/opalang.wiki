@@ -196,7 +196,7 @@ Here is how to build a record:
     x = ~{a:{b}, c} //  means {a:{b:void}, c:c}, NOT {a:{b:b}, c:c}
 
 The characters allowed in fields names are the same as the ones allowed in
-identifiers, which is described [here](#Identifiers).
+identifiers, which is described [here](#wiki-identifiers).
 
 You can also build record by _deriving_ an existing record, i.e. creating a new record
 that is the same an existing record except for the given fields.
