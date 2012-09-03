@@ -283,7 +283,7 @@ At toplevel, you can define an identifier with the following syntax:
     `hello` = "hello"
     _z12 = 1+2
 
->**TIP: **
+>**TIP:**
 >
 >	The compiler will warn you when you define a variable but never use it. The only
 >	exception is for variables whose name begins with `_`, in which case the
@@ -331,7 +331,7 @@ two = {
 function f(x)(y){ x + y + 1 }
 ```
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	Note that there _must_ be no space between the function name and its parameters,
 >	and no spaces between the function expression and its arguments.
@@ -347,7 +347,7 @@ From a function with N arguments, we may derive a function with less arguments b
     add1 = add(1,_) // which means function add1(y){ add(1,y) }
     x = add1(2) // x is 3
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	Side effects of the arguments are computed at the site and time of partial application,
 >not each time the function is called:
@@ -444,7 +444,7 @@ by the priority of operators, slower operators first.
 	</tr>
 </table>
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	You cannot put white space as you wish around operators:
 >
@@ -527,7 +527,7 @@ This will work just fine, because this is reordered into:
 
 where you have no more recursion.
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	Since the content of a module is recursive, it is not guaranteed that the content of a module is executed in the order of the source.
 
@@ -596,7 +596,7 @@ The specific case of pattern matching on boolean can be abreviated using a stand
     case {false} : println("That's what I thought!")
     }
 
->**TIP: **
+>**TIP:**
 >
 >	The same way that `f(x,_)` means ([roughly](#underscore)) `function(y){ f(x,y) }`,
 >	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
@@ -691,17 +691,17 @@ The rules of pattern-matching are simple:
 >      }
 >    }
 
->**WARNING: **
+>**WARNING:**
 >
 >	At the time of this writing, support for `or` patterns is only partial.
 >	It can only be used at the toplevel of the patterns, and it duplicates the expression on the right hand side.
 
->**WARNING: **
+>**WARNING:**
 >
 >	At the time of this writing, support for `as` patterns is only partial.
 >	In particular, it cannot be put around open records, although this should be available soon.
 
->**WARNING: **
+>**WARNING:**
 >
 >	A pattern cannot contain an expression:
 >
@@ -723,7 +723,7 @@ The rules of pattern-matching are simple:
 >    // does not work because the pattern defines zero
 >    // it does not check that the x is equal to zero
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	You cannot put the same variable several times in the same pattern:
 >
@@ -837,7 +837,7 @@ And the basic subrule is one of:
              // can be escaped
     ( <parser_expression> ) // an anonymous parser
 
->**CAUTION: **
+>**CAUTION:**
 >
 >	Putting parentheses around a parser can change the type of the parenthesized parsers:
 >
@@ -981,7 +981,7 @@ Inside the import statement, you can have shell-style brace and glob expansion:
 
     import graph.{traversal,components}, somelib.*
 
->**TIP: **
+>**TIP:**
 >
 >	The compiler will warn you whenever you import a non existing package, or if one of the alternatives of a brace expansion matches nothing, or a if a glob expansion matches nothing.
 
