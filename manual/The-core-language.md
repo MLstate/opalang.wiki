@@ -67,9 +67,9 @@ document. Documentation takes the place for special comments, starting with `/**
     **/
     function zero(){ 0 }
 
->**CAUTION: In progress**
->
->	(Soon, a hyperlink to the corresponding chapter)
+<!-- >**CAUTION: In progress** -->
+<!-- > -->
+<!-- >	(Soon, a hyperlink to the corresponding chapter) -->
 
 <!-- // TODO TODO The syntax of document comment is described <opadoc, here> -->
 <!-- Ill-formed documentation comments do not break the compilation, they only break the documentation. -->
