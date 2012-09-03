@@ -1,13 +1,14 @@
 ![opa logo](http://opalang.org/img/opa-cloud-logo.png)
+
 ## Documentation
 
 * [[Getting Opa]]
-* [Tutorials](http://doc.opalang.org)
+* [[Manual|A tour of Opa]]
 
 ## References
 
-* [API](http://doc.opalang.org/api) 
-* [Reference Card](http://doc.opalang.org/refcard)
+* [API](http://doc.opalang.org/api)
+* [[Reference Card]]
 * [[Frequently Asked Questions]]
 * [[Troubleshooting]]
 
