@@ -1,9 +1,9 @@
 Low-level MongoDB support
 =========================
 
-**WARNING: **
-
-	This chapter is about advanced uses of MongoDB in Opa and details low-level access to MongoDB in Opa. For most applications, you should only read [this chapter](/manual/Hello--database) instead.
+>**WARNING:**
+>
+>	This chapter is about advanced uses of MongoDB in Opa and details low-level access to MongoDB in Opa. For most applications, you should only read [[this chapter|Hello, database]] instead.
 
 Introduction
 ------------
@@ -396,18 +396,58 @@ error.
 
 To setup the connection from the command line the following options are defined:
 
-{table}
-{* Option               | Abbrev Type                | Description *}
-{| `--mongo-name`       | `(--mn) <string>`          | Name for the MongoDB server connection |}
-{| `--mongo-repl-name`  | `(--mr) <string>`          | Replica set name for the MongoDB server |}
-{| `--mongo-buf-size`   | `(--mb) <int>`             | Hint for initial MongoDB connection buffer size |}
-{| `--mongo-socket-pool`| `(--mp) <int>`             | Number of sockets in socket pool (>=2 enables socket pool) |}
-{| `--mongo-seed`       | `(--ms) <host>{:<port>}`   | Add a seed to a replica set, allows multiple seeds |}
-{| `--mongo-host`       | `(--mh) <host>{:<port>}`   | Host name of a MongoDB server, overwrites any previous hosts |}
-{| `--mongo-log`        | `(--ml) <bool>`            | Enable MongoLog logging |}
-{| `--mongo-log-type`   | `(--mt) <string>`          | Type of logging: stdout, stderr, logger, none |}
-{| `--mongo-auth`       | `(--ma) <user:pwd@dbname>` | Define user name and password for database dbname |}
-{table}
+<table>
+	<tr>
+		<th>Option</th>
+        <th>Abbrev Type</th>
+		<th>Description</th>
+	</tr>
+	<tr>
+		<td>`--mongo-name`</td>
+		<td>`(--mn) <string>`</td>
+        <td>Name for the MongoDB server connection</td>
+	</tr>
+	<tr>
+		<td>`--mongo-repl-name`</td>
+		<td>`(--mr) <string>`</td>
+        <td>Replica set name for the MongoDB server</td>
+	</tr>
+	<tr>
+		<td>`--mongo-buf-size`</td>
+		<td>`(--mb) <int>`</td>
+        <td>Hint for initial MongoDB connection buffer size</td>
+	</tr>
+	<tr>
+		<td>`--mongo-socket-pool`</td>
+		<td>`(--mp) <int>`</td>
+        <td>Number of sockets in socket pool (>=2 enables socket pool)</td>
+	</tr>
+	<tr>
+		<td>`--mongo-seed`</td>
+		<td>`(--ms) <host>{:<port>}`</td>
+		<td>Add a seed to a replica set, allows multiple seeds</td>
+	</tr>
+	<tr>
+		<td>`--mongo-host`</td>
+		<td>`(--mh) <host>{:<port>}`</td>
+		<td>Host name of a MongoDB server, overwrites any previous hosts</td>
+	</tr>
+	<tr>
+		<td>`--mongo-log`</td>
+        <td>`(--ml) <bool>`</td>
+        <td>Enable MongoLog logging</td>
+	</tr>
+	<tr>
+		<td>`--mongo-log-type`</td>
+		<td>`(--mt) <string>`</td>
+        <td>Type of logging: stdout, stderr, logger, none</td>
+	</tr>
+	<tr>
+		<td>`--mongo-auth`</td>
+		<td>`(--ma) <user:pwd@dbname>`</td>
+		<td>Define user name and password for database dbname</td>
+	</tr>
+</table>
 
 So, for example, to connect to the default connection at `machinexyz:12345` you
 would use:
