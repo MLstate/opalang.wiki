@@ -269,10 +269,10 @@ regular identifiers in most situations but will be interpreted in some contexts:
 `end`, `external`, `forall`, `import`, `package`, `parser`, `xml_parser`.
 It is not advised to use these words as identifiers, nor as field names.
 
-Any identifier may be written between backquotes: `x` and `\`x\`` are strictly equivalent. However,
+Any identifier may be written between backquotes: `x` and `` `x` `` are strictly equivalent. However,
 backquotes may also be used to manipulate any text as an identifier, even if it would otherwise
 be rejected, for instance because it contains white spaces, special characters or a keyword. Therefore,
-while `1+2` or `match` are not identifiers, `\`1+2\`` and `\`match\`` are.
+while `1+2` or `match` are not identifiers, `` `1+2` `` and `` `match` `` are.
 
 Bindings
 --------
