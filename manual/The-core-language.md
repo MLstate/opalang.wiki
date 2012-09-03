@@ -260,7 +260,7 @@ Identifiers
 -----------
 
 In Opa, an identifier is a word matched by the following regular expression:
-`([a-zA-Z_] [a-zA-Z0-9_]* | \` [^\`\n\r] \`)`
+``([a-zA-Z_] [a-zA-Z0-9_]* | ` [^`\n\r] `)``
 except the following keywords:
 `function`, `module`, `with`, `type`, `recursive`, `and`, `match`, `if`, `as`, `case`, `default`, `else`, `database`, `parser`, `_`, `css`, `server`, `client`, `exposed`, `protected`
 
