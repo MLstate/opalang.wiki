@@ -283,28 +283,28 @@ At toplevel, you can define an identifier with the following syntax:
     `hello` = "hello"
     _z12 = 1+2
 
-**TIP: **
-
-	The compiler will warn you when you define a variable but never use it. The only
-	exception is for variables whose name begins with `_`, in which case the
-	compiler assumes that the variable is named only for documentation purposes.
-	As a consequence, you will also be warned if you use variables starting with `_`.
-	And for code generation, preprocessing or any use for which you don't want warnings, you can use variables starting with `__`.
-
-Of course, local identifiers can be defined too, and they are visible in the following expression:
-
-    two = {
-      one = 1 // semicolon and newline are equivalent
-      one + one
-    }
-
-    two = {
-      one = 1; one + one // the exact same thing as above
-    }
-
-    two = {
-      one = 1 // NOT VALID: syntax error because a local declaration
-    }         // must be followed by an expression
+>**TIP: **
+>
+>	The compiler will warn you when you define a variable but never use it. The only
+>	exception is for variables whose name begins with `_`, in which case the
+>	compiler assumes that the variable is named only for documentation purposes.
+>	As a consequence, you will also be warned if you use variables starting with `_`.
+>	And for code generation, preprocessing or any use for which you don't want warnings, you can use variables starting with `__`.
+>
+>  Of course, local identifiers can be defined too, and they are visible in the following expression:
+>
+>    two = {
+>      one = 1 // semicolon and newline are equivalent
+>      one + one
+>    }
+>
+>    two = {
+>      one = 1; one + one // the exact same thing as above
+>    }
+>
+>    two = {
+>      one = 1 // NOT VALID: syntax error because a local declaration
+>    }         // must be followed by an expression
 
 Functions
 ---------
@@ -313,29 +313,31 @@ Functions
 
 In Opa, functions are regular values. As such, the follow the same naming rules as any other value. In addition, and a few syntactic shorcuts are available:
 
-    function f(x,y){ // defining function f with the two parameters x and y
-      x + y + 1
-    }
+```opa
+function f(x,y){ // defining function f with the two parameters x and y
+  x + y + 1
+}
 
-    function int f(x,y){ // same as above but explicitly indicate the return type
-      x + y + 1
-    }
+function int f(x,y){ // same as above but explicitly indicate the return type
+  x + y + 1
+}
 
-    two = {
-      function f(x){ x + 1 } // functions be defined locally, just like other values
-      f(1)
-    }
+two = {
+  function f(x){ x + 1 } // functions be defined locally, just like other values
+  f(1)
+}
 
-    // you can write functions in a currified way concisely:
-    function f(x)(y){ x + y + 1 }
+// you can write functions in a currified way concisely:
+function f(x)(y){ x + y + 1 }
+```
 
-**CAUTION: **
-
-	Note that there _must_ be no space between the function name and its parameters,
-	and no spaces between the function expression and its arguments.
-
-    function f (){ ... } // WARNING: parsed as an anonymous function which return a value of type f
-    x = f () // NOT VALID: parse error
+>**CAUTION: **
+>
+>	Note that there _must_ be no space between the function name and its parameters,
+>	and no spaces between the function expression and its arguments.
+>
+>    function f (){ ... } // WARNING: parsed as an anonymous function which return a value of type f
+>    x = f () // NOT VALID: parse error
 
 ### Partial applications
 
@@ -345,15 +347,15 @@ From a function with N arguments, we may derive a function with less arguments b
     add1 = add(1,_) // which means function add1(y){ add(1,y) }
     x = add1(2) // x is 3
 
-**CAUTION: **
+>**CAUTION: **
+>
+>	Side effects of the arguments are computed at the site and time of partial application,
+>not each time the function is called:
+>
+>    add1 = add(loop(), _) // this loops right now
+>                          // not when calling add1
 
-	Side effects of the arguments are computed at the site and time of partial application,
-not each time the function is called:
-
-    add1 = add(loop(), _) // this loops right now
-                          // not when calling add1
-
-[[underscore]]
+< name="underscore"/>
 All the underscores of a call are regrouped to form the parameters of a unique function
 in the same order are the corresponding underscores:
 
@@ -411,24 +413,46 @@ characters of the operator.
 The following table show the associativity of the operators. Lines are ordered
 by the priority of operators, slower operators first.
 
-{table}
-{* leading characters | associativity *}
-{| \|  @              | left          |}
-{| \|\|  ?            | right         |}
-{| &                  | right         |}
-{| =  !=  >  <        | left          |}
-{| +  -  ^            | left          |}
-{| *  /               | left          |}
-{table}
+<table>
+	<tr>
+		th>leading characters</th>
+		<th>associativity</th>
+	</tr>
+	<tr>
+		<td>\|  @</td>
+		<td>left</td>
+	</tr>
+	<tr>
+		<td>\|\|  ?</td>
+		<td>right</td>
+	</tr>
+	<tr>
+		<td>&</td>
+        <td>right</td>
+    </tr>
+	<tr>
+		<td>=  !=  >  <</td>
+		<td>left</td>
+	</tr>
+	<tr>
+		<td>+  -  ^</td>
+		<td>left</td>
+    </tr>
+	<tr>
+		<td>*  /</td>
+		<td>left</td>
+	</tr>
+</table>
 
-**CAUTION: **
+>**CAUTION: **
+>
+>	You cannot put white space as you wish around operators:
+>
+>    x = 1 - 2 // works because you have whitespace before and after the operator
+>    x = 1-2 // works because you have no whitespace before and no white space after
+>    x = 1 -2 // NOT VALID: parsed a unary minus
 
-	You cannot put white space as you wish around operators:
-
-    x = 1 - 2 // works because you have whitespace before and after the operator
-    x = 1-2 // works because you have no whitespace before and no white space after
-    x = 1 -2 // NOT VALID: parsed a unary minus
-
+<a name="type-coercions"/>
 Type coercions
 --------------
 
@@ -448,7 +472,7 @@ Note that parameters of a type name may be omitted:
 
     x = list(list) [] // means list(list('a))
 
-Type annotations can appear on any expression (but also on any [pattern](/manual/The-core-language/Datastructures-manipulation-and-flow-control/pattern)),
+Type annotations can appear on any expression (but also on any [pattern](#wiki-pattern)),
 and can also be put on bindings as shown in the following example:
 
     list(int) x = [] // same as s = list(int) []
@@ -503,9 +527,9 @@ This will work just fine, because this is reordered into:
 
 where you have no more recursion.
 
-**CAUTION: **
-
-	Since the content of a module is recursive, it is not guaranteed that the content of a module is executed in the order of the source.
+>**CAUTION: **
+>
+>	Since the content of a module is recursive, it is not guaranteed that the content of a module is executed in the order of the source.
 
 Sequencing computations
 -----------------------
@@ -572,17 +596,17 @@ The specific case of pattern matching on boolean can be abreviated using a stand
     case {false} : println("That's what I thought!")
     }
 
-**TIP: **
+>**TIP: **
+>
+>	The same way that `f(x,_)` means ([roughly](/manual/The-core-language/Functions/underscore)) `function(y){ f(x,y) }`,
+>	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
+>when combined with higher order:
+>
+>    l = [(1,2,3),(4,5,6)]
+>    l2 = List.map(_.f3,l) // extract the third elements of the tuples of l
+>                          // ie [3,6]
 
-	The same way that `f(x,_)` means ([roughly](/manual/The-core-language/Functions/underscore)) `function(y){ f(x,y) }`,
-	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
-when combined with higher order:
-
-    l = [(1,2,3),(4,5,6)]
-    l2 = List.map(_.f3,l) // extract the third elements of the tuples of l
-                          // ie [3,6]
-
-[[pattern]]
+<a name="pattern"/>
 ### Patterns
 
 Generally, patterns appear as part of a `match` construct. However,
@@ -622,99 +646,99 @@ The rules of pattern-matching are simple:
 - a value matches a `or` pattern is one of the value matches one of the two sub patterns;
 - in all other cases, the matching fails.
 
-**CAUTION: Pattern-matching does not test for equality**
+>**CAUTION: Pattern-matching does not test for equality**
+>
+>	Consider the following extract:
+>
+>    x = 1
+>    y = 2
+>    match(y){
+>    case x : println("Hey, 1=2")
+>    default : println("Or not")
+>    }
+>
+>	You may expect this code to print result "Or not". This is, however, not what
+>	happens. As mentioned in the definition of matching rules, pattern `x` matches
+>	_any value_ and binds the result to identifier `x`. In other words, this extract
+>	is equivalent to
+>
+>    x = 1
+>    y = 2
+>    match(y){
+>    case z : println("Hey, 1=2")
+>    default : println("Or not")
+>    }
+>
+>	If executed, this would therefore print "Hey, 1=2". Note that, in this case,
+>	the compiler will reject the program because it notices that the two patterns
+>	test for the same case, which is clearly an error.
+>
+>A few examples:
+>
+>    function list_is_empty(l){
+>      match(l){
+>      case [] : true
+>      case [_|_] : false
+>      }
+>    }
+>
+>    // and without the syntactic sugar for lists
+>    // a list is either {nil} or {hd tl}
+>    function head(l){
+>      match(list l){
+>      case {nil} : @fail
+>      case ~{hd ...} : hd
+>      }
+>    }
 
-	Consider the following extract:
+>**WARNING: **
+>
+>	At the time of this writing, support for `or` patterns is only partial.
+>	It can only be used at the toplevel of the patterns, and it duplicates the expression on the right hand side.
 
-    x = 1
-    y = 2
-    match(y){
-    case x : println("Hey, 1=2")
-    default : println("Or not")
-    }
+>**WARNING: **
+>
+>	At the time of this writing, support for `as` patterns is only partial.
+>	In particular, it cannot be put around open records, although this should be available soon.
 
-	You may expect this code to print result "Or not". This is, however, not what
-	happens. As mentioned in the definition of matching rules, pattern `x` matches
-	_any value_ and binds the result to identifier `x`. In other words, this extract
-	is equivalent to
+>**WARNING: **
+>
+>	A pattern cannot contain an expression:
+>
+>    function is_zero(x){ // works fine
+>      match(x){
+>      case 0 : true
+>      case _ : false
+>      }
+>    }
+>
+>    // wrong example
+>    zero = 0
+>    function is_zero(x){
+>      match(x){
+>      case zero : true
+>      case _ : false
+>      }
+>    }
+>    // does not work because the pattern defines zero
+>    // it does not check that the x is equal to zero
 
-    x = 1
-    y = 2
-    match(y){
-    case z : println("Hey, 1=2")
-    default : println("Or not")
-    }
-
-	If executed, this would therefore print "Hey, 1=2". Note that, in this case,
-	the compiler will reject the program because it notices that the two patterns
-	test for the same case, which is clearly an error.
-
-A few examples:
-
-    function list_is_empty(l){
-      match(l){
-      case [] : true
-      case [_|_] : false
-      }
-    }
-
-    // and without the syntactic sugar for lists
-    // a list is either {nil} or {hd tl}
-    function head(l){
-      match(list l){
-      case {nil} : @fail
-      case ~{hd ...} : hd
-      }
-    }
-
-**WARNING: **
-
-	At the time of this writing, support for `or` patterns is only partial.
-	It can only be used at the toplevel of the patterns, and it duplicates the expression on the right hand side.
-
-**WARNING: **
-
-	At the time of this writing, support for `as` patterns is only partial.
-	In particular, it cannot be put around open records, although this should be available soon.
-
-**WARNING: **
-
-	A pattern cannot contain an expression:
-
-    function is_zero(x){ // works fine
-      match(x){
-      case 0 : true
-      case _ : false
-      }
-    }
-
-    // wrong example
-    zero = 0
-    function is_zero(x){
-      match(x){
-      case zero : true
-      case _ : false
-      }
-    }
-    // does not work because the pattern defines zero
-    // it does not check that the x is equal to zero
-
-**CAUTION: **
-
-	You cannot put the same variable several times in the same pattern:
-
-    function on_the_diagonal(position){
-      match(position){
-      case {x=value y=value} : true
-      case _ : false
-    }
-    // this is not valid because you are trying to give the name value
-    // to two values
-
-    // this must be written
-    function on_the_diagonal(position){
-      position.x == position.y
-    }
+>**CAUTION: **
+>
+>	You cannot put the same variable several times in the same pattern:
+>
+>    function on_the_diagonal(position){
+>      match(position){
+>      case {x=value y=value} : true
+>      case _ : false
+>    }
+>    // this is not valid because you are trying to give the name value
+>    // to two values
+>
+>    // this must be written
+>    function on_the_diagonal(position){
+>      position.x == position.y
+>    }
 
 <!-- //Loops -->
 <!-- //----- -->
@@ -813,19 +837,19 @@ And the basic subrule is one of:
              // can be escaped
     ( <parser_expression> ) // an anonymous parser
 
-**CAUTION: **
-
-	Putting parentheses around a parser can change the type of the parenthesized parsers:
-
-    parser{
-      case x=.* : ... // x as type list(Unicode.character)
-    }
-    parser{
-      case x=(.*) -> ... // x has type text
-    }
-
-	This is because the default value of a parenthesized expression is the text parsed.
-	This is the only way of getting the text that was matched by a subrule.
+>**CAUTION: **
+>
+>	Putting parentheses around a parser can change the type of the parenthesized parsers:
+>
+>    parser{
+>      case x=.* : ... // x as type list(Unicode.character)
+>    }
+>    parser{
+>      case x=(.*) -> ... // x has type text
+>    }
+>
+>	This is because the default value of a parenthesized expression is the text parsed.
+>	This is the only way of getting the text that was matched by a subrule.
 
 A way to use a parser (like `sign_of_integer`) to parse a string is to write:
 
@@ -936,13 +960,13 @@ Here is a full list of (user-available) bindings directives, with the restrictio
 
     @stringifier(bool) function to_string(b: bool){ if(b){ "true" } else { "false" } }
 
-Foreign function interface
---------------------------
+<!-- Foreign function interface -->
+<!-- -------------------------- -->
 
-Foreign functions, or _system bindings_, are standard expressions.
-To use one, simply write the key (see [the corresponding chapter](/manual/Hello--bindings----Binding-other-languages)) of your binding between `%%`:
+<!-- Foreign functions, or _system bindings_, are standard expressions. -->
+<!-- To use one, simply write the key (see [the corresponding chapter](/manual/Hello--bindings----Binding-other-languages)) of your binding between `%%`: -->
 
-    x = (%% BslPervasives.int_of_string %%)("12") // x is 12
+<!--     x = (%% BslPervasives.int_of_string %%)("12") // x is 12 -->
 
 Separate compilation
 --------------------
@@ -956,9 +980,9 @@ Inside the import statement, you can have shell-style brace and glob expansion:
 
     import graph.{traversal,components}, somelib.*
 
-**TIP: **
-
-	The compiler will warn you whenever you import a non existing package, or if one of the alternatives of a brace expansion matches nothing, or a if a glob expansion matches nothing.
+>**TIP: **
+>
+>	The compiler will warn you whenever you import a non existing package, or if one of the alternatives of a brace expansion matches nothing, or a if a glob expansion matches nothing.
 
 Beware that the toplevel is common to all packages.
 As a consequence, it is advised to define packages that export only modules, without other toplevel values.
@@ -966,7 +990,7 @@ As a consequence, it is advised to define packages that export only modules, wit
 Type expressions
 ----------------
 
-Type expressions are used in [[type annotations|The core language#Type-coercions]], and in [[type definitions|The core language#Type-definitions]].
+Type expressions are used in [type annotations](#wiki-type-coercions), and in [type definitions](#wiki-type-definitions).
 
 ### Basic types
 
@@ -1003,7 +1027,7 @@ simply unions of record types:
 
 ### Type names
 
-Types can be given [[names|The core language#Type-definitions]], and of course you can refer to names in expressions:
+Types can be given [names](#wiki-type-definitions), and of course you can refer to names in expressions:
 
     list(int) x = [1] // the parameters of a type are written just like a function call
     bool x = 1 // except that when there is no parameter, you don't write empty parentheses
@@ -1026,6 +1050,7 @@ right arrow precedes type of result:
       max(x, max(y, z))
     }
 
+<a name="type-definitions/>"
 Type definitions
 ----------------
 
