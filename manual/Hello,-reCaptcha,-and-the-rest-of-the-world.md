@@ -195,7 +195,7 @@ the `null` value to the empty string `""`.
 >	as JavaScript and which returns `null` (or an object in which some fields are `null`)
 >	is a programmer error.
 >
->With this, the source code for the [BSL bindings](/manual/Hello--bindings----Binding-other-languages) is complete. Before proceeding
+>With this, the source code for the BSL bindings is complete. Before proceeding
 >to the Opa side, we just need to compile this source code:
 >
 >    opa-plugin-builder recaptcha.js -o recaptcha
