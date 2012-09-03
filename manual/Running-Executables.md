@@ -62,13 +62,13 @@ and these opx files are linked with all Opa applications.
 The linking is the final step in the build process. This produces an standalone executable from
 given previously compiled _opx_ files.
 
-**TIP: About linking**
-
-	It is possible to give some opa file for the linking.
-	In this case, they are considered to be all regrouped in the same package.
-	This can be used for a quick prototyping, and small applications, but
-	this practice is discouraged for medium and big applications. Use rather
-	autobuild mode (default) or link only packages previously compiled (_opx_)
+>**TIP: About linking**
+>
+>	It is possible to give some opa file for the linking.
+>	In this case, they are considered to be all regrouped in the same package.
+>	This can be used for a quick prototyping, and small applications, but
+>	this practice is discouraged for medium and big applications. Use rather
+>	autobuild mode (default) or link only packages previously compiled (_opx_)
 
 #### Example
 
@@ -179,12 +179,12 @@ constructions. So, the name of this subclass for the command line is _coding.dep
 
 A property set to a class is applied to all children of the class. For example, _--warn-error coding_ implies _--warn-error coding.deprecated_
 
-**TIP: About the root warning class**
-
-	All warning classes have a common ancestor named _root_, this is the root of the tree.
-	You can use e.g. _--warn-error root_ for enabling all warnings
-	as errors. Although this is the root of the tree, the name 'root'
-	does not appear in each warning class name (this is the only exception)
+>**TIP: About the root warning class**
+>
+>	All warning classes have a common ancestor named _root_, this is the root of the tree.
+>	You can use e.g. _--warn-error root_ for enabling all warnings
+>	as errors. Although this is the root of the tree, the name 'root'
+>	does not appear in each warning class name (this is the only exception)
 
 Example:
 
@@ -231,10 +231,10 @@ Argument should be :
 * opa files directly ;
 * directories containing opa files
 
-**CAUTION: **
-
-	_api_ files are not given in the command line of _opadoc_, but found automatically near _opa_ files
-	or in the given directories
+>**CAUTION:**
+>
+>	_api_ files are not given in the command line of _opadoc_, but found automatically near _opa_ files
+>	or in the given directories
 
 ### Output
 
