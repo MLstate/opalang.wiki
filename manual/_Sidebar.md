@@ -16,4 +16,4 @@
 
 ----
 
-[← Back to homepage](https://github.com/MLstate/opalang/wiki)
+[[← Back to homepage|Home]]
