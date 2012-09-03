@@ -415,7 +415,7 @@ by the priority of operators, slower operators first.
 
 <table>
 	<tr>
-		th>leading characters</th>
+		<th>leading characters</th>
 		<th>associativity</th>
 	</tr>
 	<tr>
