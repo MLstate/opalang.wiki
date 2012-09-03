@@ -126,7 +126,7 @@ More formally, the following characters are interpreted inside string literals:
 	</tr>
 	<tr>
 	  <td>{</td>
-      <td>starts an expression (must be matched by a closing })</td>
+      <td>starts an expression (must be matched by a closing `}`)</td>
 	</tr>
 	<tr>
 	  <td>"</td>
