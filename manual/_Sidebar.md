@@ -13,3 +13,7 @@
 13. [[Running Executables]]
 14. [[The type system]]
 15. [[Filename extensions]]
+
+----
+
+[Back to homepage](https://github.com/MLstate/opalang/wiki)
