@@ -355,7 +355,7 @@ From a function with N arguments, we may derive a function with less arguments b
 >    add1 = add(loop(), _) // this loops right now
 >                          // not when calling add1
 
-< name="underscore"/>
+<a name="underscore"/>
 All the underscores of a call are regrouped to form the parameters of a unique function
 in the same order are the corresponding underscores:
 
@@ -381,7 +381,7 @@ its parameter.
     }
 
 This last defines a function that does a pattern matching on its first argument
-(the meaning of this construct is described in [Pattern-Matching](/manual/The-core-language/Datastructures-manipulation-and-flow-control/pattern)).
+(the meaning of this construct is described in [Pattern-Matching](#wiki-pattern)).
 
     function(e){
       match(e){
@@ -511,7 +511,7 @@ On the other hand, the content of a modules are _not_ field definitions, but _bi
 
 Note that, by opposition to the toplevel, modules contain _only_ bindings, no type definitions.
 
-The bindings of a module are all mutually recursive (but still subject to the [recursion check](/manual/The-core-language/Recursion), once the recursivity has been reduced to the strict necessary):
+The bindings of a module are all mutually recursive (but still subject to the [recursion check](#wiki-recursion), once the recursivity has been reduced to the strict necessary):
 
     module M{
       x = y
@@ -598,7 +598,7 @@ The specific case of pattern matching on boolean can be abreviated using a stand
 
 >**TIP: **
 >
->	The same way that `f(x,_)` means ([roughly](/manual/The-core-language/Functions/underscore)) `function(y){ f(x,y) }`,
+>	The same way that `f(x,_)` means ([roughly](#underscore)) `function(y){ f(x,y) }`,
 >	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
 >when combined with higher order:
 >
@@ -868,6 +868,7 @@ the sense that it matches the longest sequence possible (by opposition with
 the longest sequence that makes the whole regular expression succeed, if any):
 `"a"*` will consume all the `"a"` in the strings, leaving none for the following `"a"`.
 
+<a name="recursion/>"
 Recursion
 ---------
 
