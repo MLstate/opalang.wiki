@@ -188,13 +188,13 @@ Here is the previous examples rewritten with insertions:
     string2 = "Third piece"
     <> {string1} {div} {string2} </>
 
-**NOTE: **
-
-	You can only insert expressions in the content of a tag or the value of expressions, you cannot insert
-	expressions instead of a tag name for instance.
-
-    tag = "div"
-    some_xhtml = <{tag}>Hello</> // NOT_VALID
+>**NOTE:**
+>
+>	You can only insert expressions in the content of a tag or the value of expressions, you cannot insert
+>	expressions instead of a tag name for instance.
+>
+>    tag = "div"
+>    some_xhtml = <{tag}>Hello</> // NOT_VALID
 
 In xhtml literals, the usual comments `/* */` and `//` do not work anymore.
 Instead, you have xhtml comments `<!-- -->`, which really are comments and not
@@ -340,18 +340,18 @@ We detail here how `xml_parser` patterns behave:
 * An attribute value matches `<string-literal>` when it matches `{ Parser.of_string(<string-literal>) }`. The return value is bound to the name of the attribute.
 * An attribute value matches `(<value> as <ident>)` when it matches <value>. In that case, the value of the matching is bound to `<ident>` instead of being bound to the name of the attribute.
 
-**IMPORTANT: **
-
-	All whitespace only text nodes are discarded during parsing.
-
-    xml = @xml(<>"  "</>)
-    p = xml_parser {
-          case parser .*: {}
-        }
-
-	`p` would fail at parsing `xml`, because it behaves exactly as if `xml` were defined as
-
-    xml = @xml(<></>)
+>**IMPORTANT:**
+>
+>	All whitespace only text nodes are discarded during parsing.
+>
+>    xml = @xml(<>"  "</>)
+>    p = xml_parser {
+>          case parser .*: {}
+>        }
+>
+>	`p` would fail at parsing `xml`, because it behaves exactly as if `xml` were defined as
+>
+>    xml = @xml(<></>)
 
 <!-- //    An xml matches a list of subrules if -->
 <!-- //    Any list of xml matches the empty list pattern. (<></>) -->
@@ -409,7 +409,7 @@ We detail here how `xml_parser` patterns behave:
 <!-- //   (and the list is guaranteed to be at least min long and at most max long). -->
 <!-- // - subrule{number} is a shorthand for subrule{number,number} -->
 
-### Ip address
+### IP address
 
 You can write constant ip addresses with the usual syntax:
 
@@ -421,8 +421,9 @@ This expression has type `IPv4.ip`.
 
 The set of expression directives is extended by the following directives:
 
-* `@sliced_expr` :: Takes one static record with the field `server` and `client` (containing arbitrary expressions). Meaning described in the [client-server distribution](/manual/Developing-for-the-web/Client-server-distribution).
+* `@sliced_expr` :: Takes one static record with the field `server` and `client` (containing arbitrary expressions). Meaning described in the [client-server distribution](#lient-server-distribution).
 * `@xml` :: Takes an xml literal. The default namespace in the literal in the empty uri, not the xhtml uri.
+
 <!-- //@static_content:: -->
 <!-- //@static_content_directory:: -->
 <!-- //@static_include_directory:: -->
@@ -435,7 +436,7 @@ The set of expression directives is extended by the following directives:
 The set of binding directives is also extended:
 <!-- //* `both_implem` ? -->
 <!-- // TODO: explain! -->
-[[web_binding_directives]]
+<a name="web_binding_directives"/>
 * `public` ::
 * `private` ::
 * `both` ::
@@ -443,7 +444,7 @@ The set of binding directives is also extended:
 * `server` ::
 * `exposed` ::
 * `protected` ::
-* `async` :: //Takes no argument, appear at the toplevel or inside toplevel modules. Meaning described in the [client-server distribution](/manual/Developing-for-the-web/Client-server-distribution).
+* `async` :: <!-- //Takes no argument, appear at the toplevel or inside toplevel modules. Meaning described in the [client-server distribution](#lient-server-distribution). -->
 * `serializer` :: Takes a typename. Overrides the generic serialization and deserialization for the given type with the pair of functions annotated.
 * `comparator` ::
 * `stringifier` ::
@@ -717,7 +718,7 @@ Function serialization can be done in two ways:
 
 The only remaining types are external types.
 External types are not really serialized unless explicit serialization/deserialization
-functions are defined (with `@serializer`; see [here](/manual/Developing-for-the-web/Syntax-extensions/web_binding_directives)).
+functions are defined (with `@serializer`).
 The default serialization generates an identifier and sends this identifier instead.
 When the side that generated the identifier unserializes it, it puts back the original
 structure in its place.
@@ -771,7 +772,7 @@ and embedding many resources:
                 }
     Server.start(Server.http, {custom: urls})
 
-For more details on parsers, see the [related section](/manual/The-core-language/Parser).
+For more details on parsers, see the [[related section|The core language#parser]].
 For more details on Server.resource_map, see the library documentation.
 
 <!-- //[NOTE]{ -->
@@ -779,7 +780,7 @@ Relative paths are understood as starting from the project root.
 
 ### See also
 
-Resources embedded with these directives support runtime modification for debugging purposes. For more details, see the [related section](/manual/Running-Executables/opadoc/runtime_editable_resources).
+Resources embedded with these directives support runtime modification for debugging purposes. For more details, see the [[related section|Running Executables#runtime_editable_resources]].
 
 ### Runtime behavior
 

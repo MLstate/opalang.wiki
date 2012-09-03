@@ -352,7 +352,7 @@ There are basically two ways to do that:
 
 ### Debugging resources
 
-[[runtime_editable_resources]]
+<a name="runtime_editable_resources"/>
 
 Opa applications support the following command-line options, which can be used to make generated files editable at runtime:
 
