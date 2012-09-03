@@ -703,25 +703,25 @@ Let us recapitulate the Opa source code: [Source](https://github.com/MLstate/hel
 
 <!-- [opa|fork=hello_recaptcha|run=http://recaptcha.tutorials.opalang.org]file://hello_recaptcha/hello_recaptcha.opa -->
 
-Testing the API
----------------
+<!-- Testing the API -->
+<!-- --------------- -->
 
-To test the API, we may write a [simple application](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_test.opa).
+<!-- To test the API, we may write a [simple application](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha_test.opa). -->
 
-<!-- [opa]file://hello_recaptcha/hello_recaptcha_test.opa -->
+<!-- <\!-- [opa]file://hello_recaptcha/hello_recaptcha_test.opa -\-> -->
 
-With the exception of directives `server protected`, this listing should not
-surprise you. Here, we placed directives `server protected` as a sanity check, to
-be absolutely certain that the compiler would keep this value on the server
-and not expose it to the clients.
+<!-- With the exception of directives `server protected`, this listing should not -->
+<!-- surprise you. Here, we placed directives `server protected` as a sanity check, to -->
+<!-- be absolutely certain that the compiler would keep this value on the server -->
+<!-- and not expose it to the clients. -->
 
-Note that the public and private key provided here are registered for domain
-"example.com". They will work for the example, but should you wish to use the
-reCaptcha, you should register your own public/private key pair.
+<!-- Note that the public and private key provided here are registered for domain -->
+<!-- "example.com". They will work for the example, but should you wish to use the -->
+<!-- reCaptcha, you should register your own public/private key pair. -->
 
-We may now compile the application, as usual
+<!-- We may now compile the application, as usual -->
 
-    opa recaptcha.opp hello_recaptcha_test.opa
+<!--     opa recaptcha.opp hello_recaptcha_test.opa -->
 
 Questions
 ---------
