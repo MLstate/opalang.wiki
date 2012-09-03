@@ -66,6 +66,6 @@ I have this error on startup:
 
 	DbGen/Mongo Can not create directory '/home/ubuntu/.opa/mongo'
 
-Try to start your app again or create those directories:
+Try to start your app again or create this directory:
 
 	mkdir -p ~/.opa/mongo
