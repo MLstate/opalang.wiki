@@ -119,20 +119,56 @@ less error-prone:
 
 More formally, the following characters are interpreted inside string literals:
 
-{table}
-{* characters    | meaning                              *}
-{| {             | starts an expression (must be matched by a closing }) |}
-{| "             | the end of the string                |}
-{| \\             | a backslash character                |}
-{| \n            | the newline character                |}
-{| \r            | the carriage return character        |}
-{| \t            | the horizontal tabulation character  |}
-{| \{             | the opening curly brace              |}
-{| \}             | the closing curly brace              |}
-{| \'             | a single quote                       |}
-{| \"             | a double quote                       |}
-{| \anything else | forbidden escape sequence            |}
-{table}
+<table>
+	<tr>
+	  <th>characters</th>
+	  <th>meaning</th>
+	</tr>
+	<tr>
+	  <td>{</td>
+      <td>starts an expression (must be matched by a closing })</td>
+	</tr>
+	<tr>
+	  <td>"</td>
+      <td>the end of the string</td>
+	</tr>
+	<tr>
+	  <td>\\</td>
+      <td>a backslash character</td>
+	</tr>
+	<tr>
+	  <td>\n</td>
+      <td>the newline character</td>
+	</tr>
+	<tr>
+	  <td>\r</td>
+      <td>the carriage return character</td>
+	</tr>
+	<tr>
+	  <td>\t</td>
+      <td>the horizontal tabulation character</td>
+	</tr>
+	<tr>
+	  <td>\{</td>
+      <td>the opening curly brace</td>
+	</tr>
+	<tr>
+	  <td>\}</td>
+      <td>the closing curly brace</td>
+	</tr>
+	<tr>
+	  <td>\'</td>
+      <td>a single quote</td>
+	</tr>
+	<tr>
+	  <td>\"</td>
+      <td>a double quote</td>
+	</tr>
+	<tr>
+	  <td>\anything else</td>
+	  <td>forbidden escape sequence</td>
+	</tr>
+</table>
 
 Datastructures
 --------------
