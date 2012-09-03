@@ -16,7 +16,7 @@ Running Executables
 The compiler : opa
 ------------------
 
-This chapter describes the _opa_ compiler, which compiles OPA source files to package object files
+This chapter describes the _opa_ compiler, which compiles Opa source files to package object files
 and links these object files to produce standalone executables.
 
 ### Level and Modes of use
@@ -54,8 +54,8 @@ the activated mode.
 
 This mode corresponds to the compilation of the files composing a package into intermediate object files,
 ready to be linked. Note than compiled packages can be shared between linked applications.
-For example, the distribution of OPA contains the compiled packages of the stdlib (cf opx files),
-and these opx files are linked with all OPA applications.
+For example, the distribution of Opa contains the compiled packages of the stdlib (cf opx files),
+and these opx files are linked with all Opa applications.
 
 #### Linking
 
@@ -105,7 +105,7 @@ For more details about the file extension, see the section [Filename extensions]
 {| *.cmx, *.cmxa | add ocaml native libraries for linking          |}
 {| *.opa         | compile and/or link opa files                   |}
 {| *.opack       | read option and arguments from an external file |}
-{| *.opp         | link with an OPA plugin                         |}
+{| *.opp         | link with an Opa plugin                         |}
 {| *.opx         | link with a previous compiled package           |}
 {table}
 
@@ -124,7 +124,7 @@ and the options activated.
 
 ### Options
 
-This list contains only the offical options supported in the distributions of OPA.
+This list contains only the offical options supported in the distributions of Opa.
 For more details about your specific opa version, use _opa --help_
 
 #### Levels and modes of usage
@@ -212,8 +212,8 @@ Example:
 opadoc
 ------
 
-This executable is a documentation generator for OPA projects.
-It reads special comments from OPA files documenting functions and type declarations,
+This executable is a documentation generator for Opa projects.
+It reads special comments from Opa files documenting functions and type declarations,
 and produces various formats of output (html, man pages, etc.)
 
 ### Arguments, input
@@ -255,7 +255,7 @@ packages, etc.
 {table}
 {* option           | argument | description *}
 {| --output-dir, -o | <dir>    | Specify an Output directory where to put the generated documentation. The default value is 'doc' |}
-{| --private        | none     | Export private and abstract types/values. This option can be used during e.g. the co-developpement of a package, internally. Note that the documentation of the stdlib in the distribution of OPA is not compiled with this option. |}
+{| --private        | none     | Export private and abstract types/values. This option can be used during e.g. the co-developpement of a package, internally. Note that the documentation of the stdlib in the distribution of Opa is not compiled with this option. |}
 {table}
 
 ### Example

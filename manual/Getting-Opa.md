@@ -254,8 +254,8 @@ The package you installed provides two Opa modes, one for [Emacs](#emacs) and on
 On Mac OS X, either you're using Aquamacs and the package installation took care of it, or you should add the following line to your configuration file (which might be `~/.emacs`).
 
 ```lisp
-(autoload 'opa-classic-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-mode.el" "OPA CLASSIC editing mode." t)
-(autoload 'opa-js-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-js-mode.el" "OPA JS editing mode." t)
+(autoload 'opa-classic-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-mode.el" "Opa CLASSIC editing mode." t)
+(autoload 'opa-js-mode "/Library/Application Support/Emacs/site-lisp/opa-mode/opa-js-mode.el" "Opa JS editing mode." t)
 (add-to-list 'auto-mode-alist '("\\.opa$" . opa-js-mode))
 (add-to-list 'auto-mode-alist '("\\.js\\.opa$" . opa-js-mode))
 (add-to-list 'auto-mode-alist '("\\.classic\\.opa$" . opa-classic-mode))
@@ -264,8 +264,8 @@ On Mac OS X, either you're using Aquamacs and the package installation took care
 On Linux, add the following lines to your configuration file:
 
 ```lisp
-(autoload 'opa-js-mode "/usr/share/opa/emacs/opa-js-mode.el" "OPA JS editing mode." t)
-(autoload 'opa-classic-mode "/usr/share/opa/emacs/opa-mode.el" "OPA CLASSIC editing mode." t)
+(autoload 'opa-js-mode "/usr/share/opa/emacs/opa-js-mode.el" "Opa JS editing mode." t)
+(autoload 'opa-classic-mode "/usr/share/opa/emacs/opa-mode.el" "Opa CLASSIC editing mode." t)
 (add-to-list 'auto-mode-alist '("\\.opa$" . opa-js-mode)) ;; <-- Set the default mode here
 (add-to-list 'auto-mode-alist '("\\.js\\.opa$" . opa-js-mode))
 (add-to-list 'auto-mode-alist '("\\.classic\\.opa$" . opa-classic-mode))
@@ -280,7 +280,7 @@ line shown here to set the default mode.
 > 	You may want to activate spell-checking on Opa comments and strings. To do so,
 > 	type the command `M-x flyspell-prog-mode` within emacs.
 >
-> 	And if you want this functionality activated each time you open an OPA file,
+> 	And if you want this functionality activated each time you open an Opa file,
 > 	you just need to add the following lines to your configuration file:
 >
 > 	```
@@ -289,7 +289,7 @@ line shown here to set the default mode.
 > 	  (flyspell-prog-mode)
 > 	)
 >
-> 	;; Enable spell-checking on OPA comments and strings
+> 	;; Enable spell-checking on Opa comments and strings
 > 	(add-hook 'opa-mode-hook 'enable_flyspell)
 > 	```
 
