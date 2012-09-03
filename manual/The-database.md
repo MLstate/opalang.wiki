@@ -15,10 +15,7 @@ The core notion of the database is that of a _path_. A database _path_ describes
 a position in the database and it is through a path that you can read, write and
 remove data.
 
-A database is named and consists of a set of declared paths. Moreover Opa handles several
-database backends; currently:
-- *MongoDb*: The popular MongoDB database ([http://www.mongodb.org/](http://www.mongodb.org/));
-- *Db3*: The native Opa database which allows rapid prototyping of applications.
+A database is named and consists of a set of declared paths. Opa handles the popular [*MongoDB*](http://www.mongodb.org/) database backend.
 
 The following piece of code declares a database named `my_db` and defines :
 - 3 paths containing basic values (/i, /f, /s)
@@ -43,10 +40,10 @@ The following piece of code declares a database named `my_db` and defines :
 
 ### Choosing database backend
 
-Database backend depends on presence and value of `db_options`:
-- `@mongo`: selects MongoDb backend
-- `@db3` value selects Db3 backend
-- If the db_options is omitted, the selected backend depends on the compiler '--database' command line option, with `MongoDB` being the default.
+<!-- Database backend depends on presence and value of `db_options`: -->
+<!-- - `@mongo`: selects MongoDb backend -->
+<!-- - `@db3` value selects Db3 backend -->
+<!-- - If the db_options is omitted, the selected backend depends on the compiler '--database' command line option, with `MongoDB` being the default. -->
 
 ### Initializing database
 
@@ -362,109 +359,109 @@ paths :
 
 Generic functions to manipulate such values are available in the `Db` module
 (imported by default).
-There are also more functions specific to different backends:
-- `Db3` module from package `stdlib.database.db3` for Db3 backend features, such as path history.
-- `DbMongo` from package `stdlib.database.mongo` for MongoDb backend features.
+<!-- There are also more functions specific to different backends: -->
+<!-- - `Db3` module from package `stdlib.database.db3` for Db3 backend features, such as path history. -->
+<!-- - `DbMongo` from package `stdlib.database.mongo` for MongoDb backend features. -->
 
 Note, that the same mechanism is used for `dbset('data, 'engine)`
 
-Db3 backend specifics
----------------------
+<!-- Db3 backend specifics -->
+<!-- --------------------- -->
 
-### Restrictions :
-- Most of querying/updating are not yet implemented
+<!-- ### Restrictions : -->
+<!-- - Most of querying/updating are not yet implemented -->
 
-### Db3 Transactions
+<!-- ### Db3 Transactions -->
 
-Whenever database paths can be accessed simultaneously by many users, consistency
-needs to be ensured. For this purpose, Opa offers a mechanism of _transactions_.
-Apart from consistency it is also more efficient to explicitly encapsulate a sequence
-of database operations occurring in a row within a single transaction.
+<!-- Whenever database paths can be accessed simultaneously by many users, consistency -->
+<!-- needs to be ensured. For this purpose, Opa offers a mechanism of _transactions_. -->
+<!-- Apart from consistency it is also more efficient to explicitly encapsulate a sequence -->
+<!-- of database operations occurring in a row within a single transaction. -->
 
-In their simplest and most common form, transactions take the form of function
-`Db.transaction`:
+<!-- In their simplest and most common form, transactions take the form of function -->
+<!-- `Db.transaction`: -->
 
-```
-function atomic() {
-    //...any operations
-    void
-}
+<!-- ``` -->
+<!-- function atomic() { -->
+<!--     //...any operations -->
+<!--     void -->
+<!-- } -->
 
-result = Db.transaction(atomic)
-match (result) {
- case {none}: //a conflict or another database error prevented the commit
- case ~{some}: //success, [some] contains the result of [atomic()]
-}
-```
+<!-- result = Db.transaction(atomic) -->
+<!-- match (result) { -->
+<!--  case {none}: //a conflict or another database error prevented the commit -->
+<!--  case ~{some}: //success, [some] contains the result of [atomic()] -->
+<!-- } -->
+<!-- ``` -->
 
-It is possible to get much finer control over what is done with a transaction;
-unlike most common database engines, Opa does not force a transaction to be run
-in one block: it can be suspended and continued later, without blocking the
-database in any way.
+<!-- It is possible to get much finer control over what is done with a transaction; -->
+<!-- unlike most common database engines, Opa does not force a transaction to be run -->
+<!-- in one block: it can be suspended and continued later, without blocking the -->
+<!-- database in any way. -->
 
-```
-tr = Transaction.new()
+<!-- ``` -->
+<!-- tr = Transaction.new() -->
 
-tr.in(atomic)
+<!-- tr.in(atomic) -->
 
-// some other treatments
+<!-- // some other treatments -->
 
-match (tr.commit()) {
- case {success}: // ...
- case {failure}: // ...
-}
-```
+<!-- match (tr.commit()) { -->
+<!--  case {success}: // ... -->
+<!--  case {failure}: // ... -->
+<!-- } -->
+<!-- ``` -->
 
-Here, only the `atomic` function is run within the transaction, the other
-treatments at the top level will be done normally. This means that, until the
-transaction `tr` is committed, its results aren't visible from the
-outside. Moreover, operations executed in `tr` won't see the changes done
-outside, which ensures that it proceeds in a consistent database state. There is
-no limit to the number of `tr.in` you can do in the same transaction.
+<!-- Here, only the `atomic` function is run within the transaction, the other -->
+<!-- treatments at the top level will be done normally. This means that, until the -->
+<!-- transaction `tr` is committed, its results aren't visible from the -->
+<!-- outside. Moreover, operations executed in `tr` won't see the changes done -->
+<!-- outside, which ensures that it proceeds in a consistent database state. There is -->
+<!-- no limit to the number of `tr.in` you can do in the same transaction. -->
 
-The problem with this approach is that the operations done on both sides could
-conflict, and `tr` could stop being valid because of changes written to the
-database in the meantime. This is why `commit` can return a `failure`, which
-can be used to either try again or inform the user of the error.
+<!-- The problem with this approach is that the operations done on both sides could -->
+<!-- conflict, and `tr` could stop being valid because of changes written to the -->
+<!-- database in the meantime. This is why `commit` can return a `failure`, which -->
+<!-- can be used to either try again or inform the user of the error. -->
 
-// Note: conflict resolution
-// At the time being, a transaction will conflict whenever some data that it writes
-// has been changed in the meantime. Other conflict policies are planned and, in the future,
-// it will be possible to select them on specific database paths (eg. conflict if
-// the transaction _read_ some data that has been changed at the time of commit,
-// solve conflicts on a counter by adding the increments, etc.)
+<!-- // Note: conflict resolution -->
+<!-- // At the time being, a transaction will conflict whenever some data that it writes -->
+<!-- // has been changed in the meantime. Other conflict policies are planned and, in the future, -->
+<!-- // it will be possible to select them on specific database paths (eg. conflict if -->
+<!-- // the transaction _read_ some data that has been changed at the time of commit, -->
+<!-- // solve conflicts on a counter by adding the increments, etc.) -->
 
-The continuable transactions are quite useful in a web application context: they
-can be used to write operations done by a user synchronously, then only commit
-when he chooses to validate. You can get back data from a running transaction
-with `tr.try`, by providing an error-case handler:
+<!-- The continuable transactions are quite useful in a web application context: they -->
+<!-- can be used to write operations done by a user synchronously, then only commit -->
+<!-- when he chooses to validate. You can get back data from a running transaction -->
+<!-- with `tr.try`, by providing an error-case handler: -->
 
-```
-tr = Transaction.new()
+<!-- ``` -->
+<!-- tr = Transaction.new() -->
 
-some_operations() = some(/* ... */)
-error_case() = none
+<!-- some_operations() = some(/* ... */) -->
+<!-- error_case() = none -->
 
-r = tr.try(some_operations, error_case)
-```
+<!-- r = tr.try(some_operations, error_case) -->
+<!-- ``` -->
 
-If you are using multiple databases, the commit of a transaction is guaranteed
-to be consistent on all the ones that were accessed in its course (if the commit
-fails on a single database, no database will be modified). However, when using
-`Transaction.new()`, a low-level transaction is only started on each database as
-needed: if you want to make sure your transaction is started at the same point
-on different databases, use `Transaction.new_on([database1,database2])` instead.
+<!-- If you are using multiple databases, the commit of a transaction is guaranteed -->
+<!-- to be consistent on all the ones that were accessed in its course (if the commit -->
+<!-- fails on a single database, no database will be modified). However, when using -->
+<!-- `Transaction.new()`, a low-level transaction is only started on each database as -->
+<!-- needed: if you want to make sure your transaction is started at the same point -->
+<!-- on different databases, use `Transaction.new_on([database1,database2])` instead. -->
 
-###Database Schema
+<!-- ###Database Schema -->
 
-Db3 verify that the database stored to the disk is compatible with the
-application. If the database schema has changed, Opa will offer the possibility
-to perform an automated database migration.
+<!-- Db3 verify that the database stored to the disk is compatible with the -->
+<!-- application. If the database schema has changed, Opa will offer the possibility -->
+<!-- to perform an automated database migration. -->
 
-MongoDb backend specifics
--------------------------
+<!-- MongoDb backend specifics -->
+<!-- ------------------------- -->
 
 Currently, the MongoDb driver does not verify if the compiled application is compatible
-with a database schema (the way the Db3 does). That means that after changing
+with a database schema. That means that after changing
 data used in the application the developer herself needs to take care of migrating
 the data.
