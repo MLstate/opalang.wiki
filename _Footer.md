@@ -1,1 +1,1 @@
-[Opa Website](http://opalang.org) | [Manual](http://doc.opalang.org) | [API](http://doc.opalang.org/api) | [Reference Card](http://doc.opalang.org/refcard) | [[Getting Opa]] | [[Frequently Asked Questions]]
+![Opa icon](http://opalang.org/favicon.png) | [Opa Website](http://opalang.org) | [Manual](http://doc.opalang.org) | [API](http://doc.opalang.org/api) | [Reference Card](http://doc.opalang.org/refcard) | [[Getting Opa]] | [[Frequently Asked Questions]]
