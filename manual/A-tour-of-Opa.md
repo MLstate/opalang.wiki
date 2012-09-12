@@ -252,3 +252,4 @@ If you have any question or feedback, do not hesitate to contact us. A few ways 
 - Follow Opa on [Twitter (@opalang)](http://twitter.com/opalang) or [Facebook](http://www.facebook.com/Opalang) or [Google+](https://plus.google.com/b/106948838673607430453/) if you want to be always up to date.
 
 We will be there. Let's together transform the way web development is done!
+-
