@@ -1051,7 +1051,7 @@ right arrow precedes type of result:
       max(x, max(y, z))
     }
 
-<a name="type-definitions/>"
+<a name="type-definitions"/>
 Type definitions
 ----------------
 
