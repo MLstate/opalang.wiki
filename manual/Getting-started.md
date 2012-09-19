@@ -1,4 +1,4 @@
-Getting Started
+Getting started
 ===============
 
 This section is about installation and configuration of Opa. If you
