@@ -1,5 +1,5 @@
-Getting Opa
-===========
+Getting Started
+===============
 
 This section is about installation and configuration of Opa. If you
 want to learn more about Opa first, you can safely skip this section
