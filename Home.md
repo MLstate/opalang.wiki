@@ -1,6 +1,6 @@
 ## Documentation
 
-* [[Getting Opa]]
+* [[Getting started]]
 * [[Manual|A tour of Opa]]
 
 ## References
