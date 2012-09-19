@@ -868,7 +868,7 @@ the sense that it matches the longest sequence possible (by opposition with
 the longest sequence that makes the whole regular expression succeed, if any):
 `"a"*` will consume all the `"a"` in the strings, leaving none for the following `"a"`.
 
-<a name="recursion/>"
+<a name="recursion"/>
 Recursion
 ---------
 
