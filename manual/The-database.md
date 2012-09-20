@@ -25,10 +25,11 @@ The following piece of code declares a database named `my_db` and defines :
 - 1 path to a set of `stored` records, where the primary key of the declared set is `x`.
 - 1 path to a set of more complex records where the primary key of the set is `id`. This most complex records contain embedded maps and lists.
 
+```{opa}
     type stored = {int x, int y, string v, list(string) lst}
 
     // where _db_options_ allows to select the database backend, see below
-    database my_db [db_options] {
+    database my_db {
       int    /basic/i
       float  /basic/f
       string /basic/s
@@ -37,8 +38,9 @@ The following piece of code declares a database named `my_db` and defines :
       stored /set[{x}]
       {int id, stored s, intmap(stored) imap, stringmap(stored) smap} /complex[{id}]
     }
+```
 
-### Choosing database backend
+<!-- ### Choosing database backend -->
 
 <!-- Database backend depends on presence and value of `db_options`: -->
 <!-- - `@mongo`: selects MongoDb backend -->
