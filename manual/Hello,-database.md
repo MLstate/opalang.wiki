@@ -47,12 +47,6 @@ Server.start(
 )
 ```
 
-[Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa) | [Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa/fork_select)
-
-<!-- [opa|fork=hello-opa|run=http://hello-opa.tutorials.opalang.org]file://hello-opa/hello-opa.opa -->
-
-<!-- So how do we upgrade this example to MongoDB? All you have to do is to use the compilation switch for setting the DB backend: `--database mongo` (MongoDB will be the default database in future releases of Opa and you will be able to omit the switch). -->
-
 compile: `opa hello-opa.opa`
 
 run: `./hello-opa.js`
