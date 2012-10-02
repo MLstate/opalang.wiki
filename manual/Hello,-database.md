@@ -27,24 +27,24 @@ connecting to: test
 Let us see a small example for counting clicks :
 
 ```opa
-database mydb {
-  int /counter = 0;
-}
+import stdlib.themes.bootstrap
+
+database int /counter = 0;
 
 function action(_) {
-    /mydb/counter <- /mydb/counter + 1;
-    #msg = <>Hello, user number {/mydb/counter}!</>;
+    /counter++;
+    #msg = <div>Thank you, user number {/counter}!</div>
 }
 
 function page() {
-    <h1 onclick={action}>Hello, world</h1>
-    <div id="msg">Click the header</div>;
+    <h1 id="msg">Hello</h1>
+    <a class="btn" onclick={action}>Click me</a>
 }
 
 Server.start(
     Server.http,
-    { ~page, title: "Hello, world" }
-);
+    { ~page, title: "Database Demo" }
+)
 ```
 
 [Source](https://github.com/MLstate/hello-opa/blob/master/hello-opa.opa) | [Run](http://hello-opa.tutorials.opalang.org) | [Fork](https://github.com/MLstate/hello-opa/fork_select)
