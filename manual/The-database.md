@@ -260,6 +260,16 @@ Furthermore updates can operates on several paths.
     //Increment the field y of all records where the field x is smaller than 9
     /dbname/set[x < 9] <- {y++}
 
+### Removing 
+
+    // Remove the counter value
+    Db.remove(@/dbname/counter)
+
+    // Remove the item that has the primary key 9 in the set
+    Db.remove(@/dbname/set[id == 9])
+
+Note the use of `@` in `@/dbname/path`: it returns a reference to the path, where `/dbname/path` would have returned the value at this path.
+
 ### Updating sub-paths
 
 With sub-paths it is possible to update some values deeper in the database
