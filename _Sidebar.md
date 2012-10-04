@@ -10,5 +10,9 @@
 
 ----
 
+* [[Opa Apps]]
+
+----
+
 * [[Amazon Image for Opa]]
 * [Opa on dotCloud](https://github.com/cedricss/opa-on-dotcloud)
