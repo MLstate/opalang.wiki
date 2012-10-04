@@ -42,4 +42,4 @@ Take a look on some applications built with Opa.
 * [Jeatleague](http://jetleague.com/) - trip booking and planning.
 * [Placeloop](http://www.placeloop.com/) helps local businesses increase digital loyalty and sales through an easy to use web interface and customized mobile applications.
 * [Opa Forum](http://forum.opalang.org/) - a minimalist forum offering real-time discussions.
-* 
+* [Opa API](http://doc.opalang.org/api)
