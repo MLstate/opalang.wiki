@@ -15,6 +15,15 @@ Take a look on some applications built with Opa.
 * [OpaGmap](https://github.com/trecouvr/OpaGmap) - Opa plugin for GoogleMaps
 * [Table Builder](https://github.com/trecouvr/TableBuilder) - Build easily a table in Opa.
 
+## Games
+* [Opa Chess](https://github.com/mads379/opa-chess) - A multiplayer (no AI) chess game implemented using the Opa.
+* [Mahjong](https://github.com/winbomb/mahjong) - An HTML5 Chinese classical Mahjong game in Opa. The autor simplify the rules and redesign some tiles to make it easy to play, especially for those who can't recognize Chinese characters.
+* [Opa Tetris](https://github.com/mattgu74/OpaTetris) - A Tetris Game in Opa.
+* [Opacman](https://github.com/HenJi/OPAcman) - HTML5 Pacman in Opa.
+* [Rubix](https://github.com/MathieuBt/Rubix) - A Rubik's cube explorer in Opa.
+* [Opa Poker](http://itunes.apple.com/us/app/opa-poker/id437782259?mt=12) - Create a server on your Mac and play poker with anybody on your LAN with access to a simple web browser.
+* [Tictacopa](https://github.com/MLstate/tictactopa) - The first open source connect4 game in Opa (aka "puissance 4" in French). The application proposes an IA written in Opa to play with the server.
+
 ## Social Networking
 * [Opa Chat by hbbio](https://github.com/hbbio/OpaChat) - A real-time webchat, with saved history, timestamps, system messages... in less than 100 lines of Opa.
 * [Opa Chat](https://github.com/Aqua-Ye/OpaChat) - An improved fork of Opa Chat.
@@ -25,15 +34,6 @@ Take a look on some applications built with Opa.
 * [WebGL Demo](https://github.com/MLstate/webgldemo) - This basic 3D tool will allow you to collaboratively create a cubic scene.
 * [White Board](https://github.com/hhugo/OpaWhiteBoard) - Collaborative white board.
 * [Contre Jour](https://github.com/AltGr/Contre-jour) - A toy image gallery application for Opa. Features: thumbnails, reduced-size view, full-size view, reduced images computed on need and cached.
-
-## Games
-* [Opa Chess](https://github.com/mads379/opa-chess) - A multiplayer (no AI) chess game implemented using the Opa.
-* [Mahjong](https://github.com/winbomb/mahjong) - An HTML5 Chinese classical Mahjong game in Opa. The autor simplify the rules and redesign some tiles to make it easy to play, especially for those who can't recognize Chinese characters.
-* [Opa Tetris](https://github.com/mattgu74/OpaTetris) - A Tetris Game in Opa.
-* [Opacman](https://github.com/HenJi/OPAcman) - HTML5 Pacman in Opa.
-* [Rubix](https://github.com/MathieuBt/Rubix) - A Rubik's cube explorer in Opa.
-* [Opa Poker](http://itunes.apple.com/us/app/opa-poker/id437782259?mt=12) - Create a server on your Mac and play poker with anybody on your LAN with access to a simple web browser.
-* [Tictacopa](https://github.com/MLstate/tictactopa) - The first open source connect4 game in Opa (aka "puissance 4" in French). The application proposes an IA written in Opa to play with the server.
 
 ## Finance
 * [EasyCount](https://github.com/trecouvr/EasyCount) - A basic application to handle the accounts of friends. Good accounts make good friends.
