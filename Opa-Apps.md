@@ -9,6 +9,9 @@ Take a look on some applications built with Opa.
 
 ## Developer Tools
 * [RiskyBird](https://github.com/alokmenghrajani/riskybird) - Regular expression authors best friend.
+* [Webshell](https://github.com/hbbio/webshell) - a basic terminal application that features a custom line editor.
+* [OpaGmap](https://github.com/trecouvr/OpaGmap) - Opa plugin for GoogleMaps
+* [Table Builder](https://github.com/trecouvr/TableBuilder) - Build easily a table in Opa.
 
 ## Graphics & Design
 * [WebGL Demo](https://github.com/MLstate/webgldemo) - This basic 3D tool will allow you to collaboratively create a cubic scene.
