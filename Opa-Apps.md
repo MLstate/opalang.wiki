@@ -13,8 +13,14 @@ Take a look on some applications built with Opa.
 * [OpaGmap](https://github.com/trecouvr/OpaGmap) - Opa plugin for GoogleMaps
 * [Table Builder](https://github.com/trecouvr/TableBuilder) - Build easily a table in Opa.
 
+## Social Networking
+* [Opa Chat by hbbio](https://github.com/hbbio/OpaChat) - A real-time webchat, with saved history, timestamps, system messages... in less than 100 lines of Opa.
+* [Opa Chat](https://github.com/Aqua-Ye/OpaChat) - An improved fork of Opa Chat.
+* [Opaque](https://github.com/thoughtpolice/opaque) - Simple blogging software written in Opa.
+
 ## Graphics & Design
 * [WebGL Demo](https://github.com/MLstate/webgldemo) - This basic 3D tool will allow you to collaboratively create a cubic scene.
+* [White Board](https://github.com/hhugo/OpaWhiteBoard) - Collaborative white board.
 
 ## Games
 * [Opa Chess](https://github.com/mads379/opa-chess) - A multiplayer (no AI) chess game implemented using the Opa.
