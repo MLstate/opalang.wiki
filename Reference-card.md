@@ -543,7 +543,7 @@ Log.info("event_type", "debug msg, x={x}, v={v}")
  */
 ```
 
-The compile cycle is a bit long and you don't want to use teh compiler to tweak with resources (CSS) etc. Instead you can:
+It not necessary to compile applications to tweak with resources (CSS) etc. Instead you can:
 
 * compile your app in development mode (without `--compile-release` switch);
 * run it with the `-d` switch (or `--debug-editable-css` or similar);
