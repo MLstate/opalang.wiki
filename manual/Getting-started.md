@@ -5,7 +5,7 @@ This section is about installation and configuration of Opa. If you
 want to learn more about Opa first, you can safely skip this section
 and come back later.
 
-Binary packages of Opa are [available](http://opalang.org/get.xmlt) for
+Binary packages of Opa are [available](http://opalang.org/) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based) and Windows.
 We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
 
@@ -15,7 +15,7 @@ Note however that server performance may be suboptimal on 32-bit architectures.
 Installing Opa
 --------------
 
-The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/get.xmlt).
+The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/).
 
 <!-- **TIP:** -->
 
@@ -41,7 +41,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 >	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to `Preferences > Downloads > Components > Command Line Tools` and click Install.
 >	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
 
-- Download [Opa for Mac OS X](http://opalang.org/get.xmlt).
+- Download [Opa for Mac OS X](http://opalang.org/).
 - Once the download is complete, if your browser does not open automatically the file you have just downloaded, go to your Download folder and open this file. This should open a new Finder window containing the Opa installer package.
 - Open the Opa installer package by double-clicking on it.
 - Follow the instructions on the screen. You will need the password of an administrative account.
@@ -52,7 +52,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 
 The following instructions are also valid for all Debian-based Linux distributions.
 
-- Download the [Ubuntu Linux package](http://www.opalang.org/get.xmlt).
+- Download the [Ubuntu Linux package](http://www.opalang.org/).
 - Once the download is complete, your operating system will offer you to install Opa using a tool such as `gdebi` or `kdebi`.
 - Follow the instructions on the screen. You will need the password of an account with administrative rights.
 - Once the installation is complete, the Opa compiler will be installed in the directory `/usr/bin` and the documentation and examples will be in `/usr/share/doc/opa`
@@ -123,7 +123,7 @@ machine, take the following steps:
 *  library `libssl.so`
 *  library `libz.so`
 
-- Download the [Linux self-extracting package](http://www.opalang.org/get.xmlt).
+- Download the [Linux self-extracting package](http://www.opalang.org/).
 
 - When prompted by your browser, choose to save the file in a temporary directory, for instance, `/tmp`.
 
@@ -141,7 +141,7 @@ machine, take the following steps:
 <a name="other-platforms"/>
 ### Other Platforms
 
-You can try the [packages](http://opalang.org/get.xmlt) on other platforms and add a section to this page if you have succeeded.
+You can try the [packages](http://opalang.org/) on other platforms and add a section to this page if you have succeeded.
 
 If necessary, compile and hack Opa from [sources](#build_sources). And send a pull-request if you have a fix to share.
 
