@@ -9,8 +9,6 @@ Binary packages of Opa are [available](http://opalang.org/) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based) and Windows.
 We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
 
-Note however that server performance may be suboptimal on 32-bit architectures.
-
 <a name="install"/>
 Installing Opa
 --------------
