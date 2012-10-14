@@ -1,7 +1,9 @@
 # Amazon Image (AMI) for Opa
 **Try and Hack Opa in 10 min with the [Opa AMI](#how-to)!**
 
-### ![AWS icon](http://opalang.org/img/aws-icon.png) Table of Contents
+This page explains how to hack the Opa framework itself. If you just want to write applications with Opa, read [Getting started](https://github.com/MLstate/opalang/wiki/Getting-started).
+
+### ![AWS icon](https://www.skydera.com/site_media/static/img/clouds/aws_icon_large.jpg) Table of Contents
 
 [How to](#how-to) | [FAQ](#faq)
 
