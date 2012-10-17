@@ -449,6 +449,15 @@ function chat_html(author) {
 }
 ```
 
+And the call:
+
+```opa
+function default_page() {
+  author = Model.new_author();
+  Resource.page("Opa chat", page_template(chat_html(author)));
+}
+```
+
 That snippet uses anonymous functions and "don't-care" arguments, which
 we explain next.
 
