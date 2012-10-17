@@ -351,9 +351,9 @@ to show it to the user.
 ```opa
 function user_update(message msg) {
   line = <div class="row line">
-            <div class="span1 columns userpic" />
-            <div class="span2 columns user">{msg.author}:</>
-            <div class="span13 columns message">{msg.text}</>
+            <div class="span1 userpic" />
+            <div class="span2 user">{msg.author}:</>
+            <div class="span9 message">{msg.text}</>
           </div>;
   #conversation =+ line;
   Dom.scroll_to_bottom(#conversation);
