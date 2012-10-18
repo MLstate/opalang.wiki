@@ -195,10 +195,10 @@ Here is how to build a record:
     x = ~{a, b, c:4} //  means {a:a, b:b, c:4}
     x = ~{a:{b}, c} //  means {a:{b:void}, c:c}, NOT {a:{b:b}, c:c}
 
-The characters allowed in fields names are the same as the ones allowed in
+The characters allowed in field names are the same as the ones allowed in
 identifiers, which is described [here](#wiki-identifiers).
 
-You can also build record by _deriving_ an existing record, i.e. creating a new record
+You can also build a record by _deriving_ an existing record, i.e. creating a new record
 that is the same an existing record except for the given fields.
 
     x = {a:1, b:{c:"mlk", d:3.}}
@@ -403,7 +403,7 @@ To be used as an infix operator, an identifier must contain only the following c
 
     + \ - ^ * / < > = @ | & !
 
-Since operators as normal functions, you can define new ones:
+Since operators are normal functions, you can define new ones:
 
     `**` = Math.pow_i
     x = 2**3 // x is 8
