@@ -5,6 +5,8 @@ This section is about installation and configuration of Opa. If you
 want to learn more about Opa first, you can safely skip this section
 and come back later.
 
+And this whole manual is a wiki, which means that if you find a typo, any error or missing information, you can update it! Thank you in advance for your contribution to the project.
+
 Binary packages of Opa are [available](http://opalang.org/) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based). Windows will be back soon, as well as 32-bit architectures.
 We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
