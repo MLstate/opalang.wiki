@@ -195,12 +195,6 @@ the `null` value to the empty string `""`.
 >	as JavaScript and which returns `null` (or an object in which some fields are `null`)
 >	is a programmer error.
 >
->With this, the source code for the BSL bindings is complete. Before proceeding
->to the Opa side, we just need to compile this source code:
->
->    opa-plugin-builder recaptcha.js -o recaptcha
-
-<!-- //For more details about _opa-plugin-builder_, you can refer to <|opa_plugin_builder, its documentation|>. -->
 
 We are now done with JavaScript.
 
@@ -695,7 +689,7 @@ And with this, our binding is complete.
 
 We may compile our package with
 
-    opa recaptcha.opp hello_recaptcha.opa
+    opa recaptcha.js hello_recaptcha.opa
 
 Let us recapitulate the Opa source code: [Source](https://github.com/MLstate/hello_recaptcha/blob/master/hello_recaptcha.opa)
 
