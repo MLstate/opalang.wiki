@@ -10,7 +10,7 @@ communication, event-driven and non-blocking programming models.
 
 Opa unifies in one single language:
 
-* _server_ (backend) programming (runnning on [Node.js](http://nodejs.org) or compiled to native code with Opa's own backend),
+* _server_ (backend) programming (runnning on [Node.js](http://nodejs.org)),
 * _client_ (frontend) programming (compiled to JavaScript) and
 * _database_ programming (using [MongoDB](http://www.mongodb.org)).
 
@@ -251,4 +251,4 @@ If you have any question or feedback, do not hesitate to contact us. A few ways 
 - [Stack Overflow](http://stackoverflow.com/questions/tagged/opa), an excellent site for seeking help with programming problems (do not forget to mark Opa related questions with the `Opa` tag);
 - Follow Opa on [Twitter (@opalang)](http://twitter.com/opalang) or [Facebook](http://www.facebook.com/Opalang) or [Google+](https://plus.google.com/b/106948838673607430453/) if you want to be always up to date.
 
-We will be there. Let's together transform the way web development is done!
+We will be there. Now it's up to you to write great apps!
