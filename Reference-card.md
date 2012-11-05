@@ -3,12 +3,12 @@ Getting started
 
 Your first Opa program:
 
-1. Get Opa from [its web-page](http://opalang.org/get.xmlt).
-2. In `hello.opa` write:
+1. Get Opa from [its web-page](http://opalang.org/#opaDownloads).
+2. In a `hello.opa` file, write:
 
 ```opa
 Server.start(Server.http,
-  { title: "Chat"
+  { title: "Hello"
   , page: function() { <>Hello web</> }
   }
 )
