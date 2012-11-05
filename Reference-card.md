@@ -16,7 +16,7 @@ Server.start(Server.http,
 
 3. Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
 4. Run with: `./hello.js`
-5. Test by opening http://localhost:8080 in your browser.
+5. Test by opening [http://localhost:8080](http://localhost:8080) in your browser.
 
 *[Tip]* You can also combine steps 3 and 4 with: `opa hello.opa --`
 
