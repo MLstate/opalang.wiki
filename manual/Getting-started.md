@@ -153,6 +153,15 @@ If necessary, compile and hack Opa from [sources](#build_sources). And send a pu
 
 To deploy on dotCloud, clone the [Opa on dotCloud configuration example](https://github.com/cedricss/opa-on-dotcloud).
 
+<a name="heroku"/>
+#### Heroku
+
+To deploy on Heroku use the Opa buildpack to create a Heroku application in your Opa project's root directory.
+
+       $ heroku create --stack cedar --buildpack https://github.com/tsloughter/heroku-buildpack-opa.git
+
+This requires you have an opa.conf, Makefile, Procfile and package.json file. For an example see the [Opa hello_chat for Heroku](https://github.com/tsloughter/hello_chat) example updated to run on Heroku.
+
 <a name="cloud-foundry"/>
 #### Cloud Foundry (and other)
 
