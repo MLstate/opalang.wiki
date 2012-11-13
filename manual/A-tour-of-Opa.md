@@ -1,27 +1,27 @@
 A tour of Opa
 =============
 
-Opa is a new generation of open source web development framework for JavaScript
+Opa is a full-stack open source web development framework for JavaScript
 that lets you write *secure* and *scalable* web applications.
 
 Opa generates standard Node.js/MongoDB applications, natively supports HTML5 and CSS
 and automates many aspects of modern web application programming: Ajax/Comet client-server
 communication, event-driven and non-blocking programming models.
 
-Opa unifies in one single language:
+Opa enables to write full-stack applications:
 
 * _server_ (backend) programming (runnning on [Node.js](http://nodejs.org)),
 * _client_ (frontend) programming (compiled to JavaScript) and
 * _database_ programming (using [MongoDB](http://www.mongodb.org)).
 
 Throughout the pages of this manual, we will introduce you to the many features of Opa.
-It will help if you have some knowledge of programming (any language should do) and web
+It will help if you have some knowledge of programming and web
 technology (HTML and CSS in particular).
 
-A single language
------------------
+Full-stack
+----------
 
-Opa takes care of all aspects of web programming: frontend (client code),
+Opa handles all aspects of web programming: frontend (client code),
 backend (server code) and database queries are all written in one consistent
 language and compiled to standards of the web: JavaScript frontend,
 Node.js backend and MongoDB for the database. Other targets are planned,
