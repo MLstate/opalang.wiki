@@ -265,10 +265,10 @@ Database
 
 In Opa the database is tightly integrated in the language. At the moment the compiler supports 2 DB backends:
 
-- Db3: Opa's internal database
 - MongoDB: [http://www.mongodb.org/](http://www.mongodb.org/)
+- Dropbox-as-a-database
 
-One can choose the back-end with the `--database {mongo/db3}` compiler switch. Combining two different backends in one program is possible. By default, Opa will use Mongo backend.
+One can choose the back-end with the `--database {mongo/dropbox}` compiler switch. Combining two different backends in one program is possible. By default, Opa will use Mongo backend.
 
 ### Simple types
 
