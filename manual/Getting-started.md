@@ -146,7 +146,8 @@ You can try the [packages](http://opalang.org/) on other platforms and add a sec
 If necessary, compile and hack Opa from [sources](#build_sources). And send a pull-request if you have a fix to share.
 
 <a name="cloud-platforms"/>
-### Deploy on Cloud Platforms
+Deploying on Cloud Platforms
+----------------------------
 
 <a name="dotcloud"/>
 #### dotCloud
@@ -165,7 +166,7 @@ This requires you have an opa.conf, Makefile, Procfile and package.json file. Fo
 <a name="cloud-foundry"/>
 #### Cloud Foundry (and other)
 
-Opa applications run on top of Node.js and MongoDB. So any platform these technologies should work. Here is an example to access to environment variables in Opa:
+Opa applications run on top of Node.js and MongoDB. So any platform supporting these technologies should work. Here is an example to access to environment variables in Opa:
 
 	import-plugin unix
 
@@ -173,6 +174,12 @@ Opa applications run on top of Node.js and MongoDB. So any platform these techno
 	port = Int.of_string(Option.default("8080", get_env("VCAP_APP_PORT")))
 
 	Server.start({ Server.http with ~port }, { ~custom })
+
+Then you can use the `--bundle` option at compile-time to check the dependencies and bundle all the Opa libraries required by your application:
+
+	opa --bundle myapp.tar.gz myapp.opa 
+
+You can add a `package.json` in the archive to declare the extra node modules dependencies available on `npm`: some cloud provider will use it. Or add them in the `node_modules` directory of the archive with `npm install mongodb formidable nodemailer simplesmtp imap`.
 
 <a name="build_sources"/>
 Building Opa from the sources
