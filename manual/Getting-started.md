@@ -11,6 +11,12 @@ Binary packages of Opa are [available](http://opalang.org/) for
 all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based). Windows will be back soon, as well as 32-bit architectures.
 We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
 
+* [Installing Opa](#wiki-install)
+* [Deploying on Cloud Platforms](#wiki-cloud-platforms)
+* [Building Opa from the sources](#wiki-build-sources)
+* [Setting up your editor](#wiki-ide)
+* [[Troubleshooting]]
+
 <a name="install"/>
 Installing Opa
 --------------
@@ -181,7 +187,7 @@ Then you can use the `--bundle` option at compile-time to check the dependencies
 
 You can add a `package.json` in the archive to declare the extra node modules dependencies available on `npm`: some cloud provider will use it. Or add them in the `node_modules` directory of the archive with `npm install mongodb formidable nodemailer simplesmtp imap`.
 
-<a name="build_sources"/>
+<a name="build-sources"/>
 Building Opa from the sources
 -----------------------------
 
