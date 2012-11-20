@@ -37,7 +37,7 @@ git commit -m "[feature] Something new for Opa"
 <a name="contribute"></a>
 ### Contribute
 
-If you added a new feature or fixed a bug, send us a pull-request and join the [contributors wall](http://opalang.org/contributors.xmlt).
+If you added a new feature or fixed a bug, send us a pull-request and join the [contributors wall](https://github.com/MLstate/opalang/graphs/contributors).
 
 <a name="how-to"></a>
 # How to
