@@ -391,10 +391,19 @@ Adding elements:
 /cities/capitals <++ ["Mumbai", "Delhi", "Shanghai"]
 ```
 
+Removing elements:
+
+```opa
+// Remove one element
+/cities/capitals <--* "Tokyo"
+// Remove several elements
+/cities/capitals <-- ["Mumbai", "Delhi"]
+```
+
 After all those operations we have:
 
 ```opa
-/cities/capitals == ["New York City", "Tokyo", "Mumbai", "Delhi", "Shanghai"]
+/cities/capitals == ["New York City", "Shanghai"]
 ```
 
 ### Sets and Maps
