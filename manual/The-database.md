@@ -242,6 +242,12 @@ way to write to a path, but since Opa 0.9.0 there are more ways to update them.
     // Append several elements
     /my_db/l <++ ["I", "love", "Opa"]
 
+    // Remove an element
+    /my_db/l <--* "element"
+
+    // Remove several elements
+    /my_db/l <-- ["I", "hate", "Opa"]
+
 ### Set/Map updating
 
 The values stored inside database sets and maps can be updated as above.
