@@ -59,7 +59,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 The following instructions are also valid for all Debian-based Linux distributions.
 
 - Download the [Ubuntu Linux package](http://www.opalang.org/).
-- Once the download is complete, your operating system will offer you to install Opa using a tool such as `gdebi` or `kdebi`.
+- Once the download is complete, your operating system will offer to install Opa using a tool such as `gdebi` or `kdebi`.
 - Follow the instructions on the screen. You will need the password of an account with administrative rights.
 - Once the installation is complete, the Opa compiler will be installed in the directory `/usr/bin` and the documentation and examples will be in `/usr/share/doc/opa`
 
@@ -87,7 +87,7 @@ See [troubleshooting](#troubleshooting) section below if necessary.
 
 Download and run this [`PKGBUILD`](https://aur.archlinux.org/packages.php?ID=61389).
 It is not officially supported by us, and we have not tested it, but we are
-interested by any feedback about it.
+interested in any feedback about it.
 
 <a name="freebsd"/>
 ### FreeBSD
@@ -163,7 +163,7 @@ To deploy on dotCloud, clone the [Opa on dotCloud configuration example](https:/
 <a name="heroku"/>
 #### Heroku
 
-To deploy on Heroku use the Opa buildpack to create a Heroku application in your Opa project's root directory.
+To deploy on Heroku, use the Opa buildpack to create a Heroku application in your Opa project's root directory.
 
        $ heroku create --stack cedar --buildpack https://github.com/tsloughter/heroku-buildpack-opa.git
 
@@ -185,7 +185,7 @@ Then you can use the `--bundle` option at compile-time to check the dependencies
 
 	opa --bundle myapp.tar.gz myapp.opa 
 
-You can add a `package.json` in the archive to declare the extra node modules dependencies available on `npm`: some cloud provider will use it. Or add them in the `node_modules` directory of the archive with `npm install mongodb formidable nodemailer simplesmtp imap`.
+You can add a `package.json` in the archive to declare the extra node modules dependencies available on `npm`: some cloud providers will use it. Or add them in the `node_modules` directory of the archive with `npm install mongodb formidable nodemailer simplesmtp imap`.
 
 <a name="build-sources"/>
 Building Opa from the sources
@@ -245,7 +245,7 @@ Do not forget to change your PATH variable if needed after that.
 > 	- libssl 0.9.8 or later (dev version)
 > 	- zlib 1.2.3.4 or later (dev version)
 >
-> 	In your opalang diectory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
+> 	In your opalang directory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
 >
 > 	You will need to update your PATH variable after that.
 
@@ -294,7 +294,7 @@ On Linux, add the following lines to your configuration file:
 ```
 
 This allows for both Opa syntaxes, JavaScript-like and the Classic mode.
-You can have both in the same editor but not in the same buffer, use the
+You can have both in the same editor but not in the same buffer. Use the
 line shown here to set the default mode.
 
 > **TIP:**
