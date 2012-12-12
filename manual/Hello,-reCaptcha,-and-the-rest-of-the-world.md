@@ -97,8 +97,10 @@ We specify this as follows:
 ###### Binding initialization (extract of `recaptcha.js`)
 
 ```opa
-##register init: string, string, string -> void
-##args(id, pubkey, theme)
+/**
+ * @register {string, string, string -> void}
+ */
+function init(id, pubkey, theme)
 {
   Recaptcha.create(pubkey,
       id,
@@ -110,15 +112,7 @@ We specify this as follows:
 }
 ```
 
-The first line registers a function called `init` (we could have called it
-`create`, as the JavaScript method, but `init` fits better with the Opa
-conventions). This function is implemented in JavaScript and its type
-is specified as `string, string, string -> void`.
-
-The second line gives names to arguments, respectively `id`, `pubkey`
-and `theme`. If you are familiar with JavaScript, you can think of
-BSL keyword `##args` as a counterpart to `function`, with stricter
-checks.
+This JavaScript code registers a function called `init`. This function is implemented in JavaScript and its type is specified as `string, string, string -> void`.
 
 The rest of the extract is regular JavaScript, copied directly from the
 documentation of reCaptcha.
@@ -146,21 +140,22 @@ screen once the reCaptcha has become useless, are bound as follows:
 ###### Binding `reload`, `destroy` (extract of `recaptcha.js`)
 
 ```opa
-##register reload: -> void
-##args()
+/**
+ * @register { -> void}
+ */
+function reload()
 {
     Recaptcha.reload();
 }
 
-##register destroy: -> void
-##args()
+/**
+ * @register {-> void}
+ */
+function destroy()
 {
     Recaptcha.destroy();
 }
 ```
-
-These bindings should not surprise you. Simply note that we write `##args()`
-if a function does not take any argument.
 
 Binding functions `get_challenge` and `get_response` is quite similar.  The
 first of these functions returns an opaque string that can be used by the
@@ -170,14 +165,18 @@ second returns the text entered by the user.
 ###### Binding `get_challenge` and `get_response` (extract of `recaptcha.js`)
 
 ```opa
-##register get_challenge: -> string
-##args()
+/**
+ * @register{-> string}
+ */
+function get_challenge()
 {
     return (Recaptcha.get_challenge()||"")
 }
 
-##register get_response: -> string
-##args()
+/**
+ * @register {-> string}
+ */
+function get_response()
 {
     return (Recaptcha.get_response()||"")
 }
