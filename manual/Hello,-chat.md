@@ -60,7 +60,7 @@ The project includes:
 > **TIP:**
 >
 > 	You can explore other templates of the `opa create` command line by trying out
-> 	`opa create --help` and llok for the `Opa Application Generator` section.
+> 	`opa create --help` and look for the `Opa Application Generator` section.
 >
 > 	For instance:
 > 	`opa create --name wiki --template mvc-wiki`
