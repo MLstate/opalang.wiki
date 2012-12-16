@@ -159,9 +159,9 @@ With this expression, we may rewrite our extract as follows:
 
 ```opa
 function rest(topic) {
-    match (HttpServer.get_method()) {
+    match (HttpRequest.get_method()) {
     case {some : {post}} :
-        _ = save_source(topic, HttpServer.get_body() ? "");
+        _ = save_source(topic, HttpRequest.get_body() ? "");
         Resource.raw_status({success});
     case {some : {delete}} :
         remove_topic(topic);
