@@ -88,6 +88,8 @@ See [troubleshooting](#troubleshooting) section below if necessary.
 Download and run this [`PKGBUILD`](https://aur.archlinux.org/packages.php?ID=61389).
 It is not officially supported by us, and we have not tested it, but we are
 interested in any feedback about it.
+Alternatively, you can download and run this [`PKGBUILD`](https://aur.archlinux.org/packages/opa-git/).
+It tries to build the latest git-master version from the source. 
 
 <a name="freebsd"/>
 ### FreeBSD
