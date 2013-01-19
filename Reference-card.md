@@ -71,7 +71,7 @@ type option('a) = {'a some} or {none}
 
 // recursive type
 type list('a) = {nil} or {'a hd, list('a) tl}
-type bin_tree('a) = {'a leaf} or {bin_tree('a) left, bin_tree('b) right}
+type bin_tree('a) = {'a leaf} or {bin_tree('a) left, bin_tree('a) right}
 ```
 
 <!-- //[TODO]: Add module types and functor types -->
