@@ -72,7 +72,7 @@ This is a `stringmap` (i.e. an association from `string` keys to values) contain
 >
 >	Another, more lightweight approach, and one that we are using here, is to
 >	use Markdown (package `stdlib.tools.markdown`), which is a very popular
->	markup language that convers easy to read and write plain text format
+>	markup language that converts easy to read and write plain text format
 >	into structurally valid and completely safe XHTML (and supports headings,
 >	links, images, code snippets etc.).
 
