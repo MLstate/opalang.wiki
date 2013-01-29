@@ -5,7 +5,7 @@ Take a look on some applications built with Opa.
 * [Boxopa](https://github.com/jvimal/boxopa) - A simple file sharing app written in Opa.
 * [Opa Wiki](https://github.com/venator/OpaWiki) - A simple wiki written in OPA, with changes broadcasted on an embedded chat.
 * [Opa CMS](https://github.com/mattgu74/OpaCms) - The first open source CMS in Opa. Features real-time editing: definitely a great project for contributors.
-* [dopa](https://github.com/ticup/dopa) - A Collaborative Document Editor
+* [Dopa](https://github.com/ticup/dopa) - A Collaborative Document Editor
 
 ## Productivity
 * [OpaDo](https://github.com/tsloughter/OpaDo) - Opa port of the TodoMVC app improved with adding user accounts.
