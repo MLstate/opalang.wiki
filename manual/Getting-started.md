@@ -37,6 +37,10 @@ The easiest solution for installing Opa is to download an installer from [our we
 <!-- 	automatically downloading and preinstalling MongoDB and/or Node.js, if -->
 <!-- 	not present and needed. -->
 
+### Windows
+
+Please consult the [dedicated page](https://github.com/MLstate/opalang/wiki/OpaWindows).
+
 <a name="mac"/>
 ### Mac OS X
 
