@@ -217,7 +217,7 @@ be parsed.
 
 ##### Onclick, ondblclick, onmouseup, ...
 
-The full list is actually the type of Dom.even.kind.
+The full list is actually the type of Dom.event.kind.
 The value of this attribute is a `FunAction.t`, ie `Dom.event -> void`.
 
 ##### Options:onclick, options:ondblclick, ...
@@ -248,8 +248,8 @@ You can build xml with any namespace, not necessarily only the empty one or the 
     )
 
 When you define a namespace with a xmlns attribute, the namespace is defined
-in the current litteral only. If you insert a piece of html, it must also
-defines the namespace:
+in the current literal only. If you insert a piece of html, it must also
+define the namespace:
 
     body = @xml(
        <soap:Body xmlns:m="http://www.example.org/stock">
@@ -284,7 +284,7 @@ To solve this problem and to factorize the namespaces, you can name them with a 
 Xml is often used as an intermediate structure, and as such, it should be convenient to transform it
 into a less generic structure.
 
-Opa features a special pattern matching like constructs that is meant for this:
+Opa features a special pattern matching like construct that is meant for this:
 
     my_parser = xml_parser {
         case <x>parser valx=Rule.integer</><y>parser valy=Rule.integer</>: {x:valx, y:valy}
@@ -342,7 +342,7 @@ We detail here how `xml_parser` patterns behave:
 
 >**IMPORTANT:**
 >
->	All whitespace only text nodes are discarded during parsing.
+>	All whitespace-only text nodes are discarded during parsing.
 >
 >    xml = @xml(<>"  "</>)
 >    p = xml_parser {
@@ -466,7 +466,7 @@ by defining a variable with name `css` at toplevel.
 
     css = [my_css]
 
-The right hand side should be of type `list(Css.declaration)`.
+The right-hand side should be of type `list(Css.declaration)`.
 
 One exception is that it is allowed to say simply:
 
@@ -476,7 +476,7 @@ One exception is that it is allowed to say simply:
       color: #4D4D4D;
     }
 
-The right hand side of css is of type `Css.declaration`, but in the special case when it
+The right-hand side of css is of type `Css.declaration`, but in the special case when it
 is a literal, it gets automatically promoted to a list of one element.
 It allows for a slightly lighter syntax when the css of your application is defined in one block.
 
@@ -512,7 +512,7 @@ The previous div was simply a shorthand for:
 
 ### Defining servers
 
-The way to define a server in Opa is by mean of the function `Server.start`, where
+The way to define a server in Opa is by means of the function `Server.start`, where
 the first argument is the server configuration and the second one is a handler for the URLs (with many possible variants).
 
     Server.start(Server.http,
@@ -546,11 +546,11 @@ since the definition and usage of an id share the same syntax.
 Opa features list of actions, which is a small dsl to transform the dom conveniently.
 Note the syntax introduced below is really a structure, it does not execute anything.
 `Dom.transform` must be applied to a list of actions for the actions to be performed
-(so that you can build them of the server).
+(so that you can build them on the server).
 
 An action lists is just a list of actions, inside square braces and separated by
 commas (just like a list, except that it contains actions and not expressions).
-An action consist in a selector, a verb and an expression.
+An action consists of a selector, a verb and an expression.
 The selector can be one of:
 
     .some_static_class_name,
@@ -567,12 +567,12 @@ followed optionally by:
 The verb is either `=` for setting the value, `=+` for appending to the
 value or `+=` for prepending to the value.
 
-The expression is simply the value that will be set, appended to prepended to whatever is selected.
+The expression is simply the value that will be set, appended to or prepended to whatever is selected.
 When the selector is not followed by `->`, the expression should be convertible to xhtml.
 When the selector is followed by `-> value`, the expression should be convertible to string.
 In all other cases, the expression must have type string.
 
-Here is an instance of an action list, that replaces the content of the element
+Here is an instance of an action list that replaces the content of the element
 pointed to by `#show_message` by a fragment of html.
 
     Dom.transform([#show_messages = <>{failure}</>])
@@ -672,9 +672,9 @@ as server private, with the consequences explained below.
 Whenever a declaration is tagged as server private, it cannot be called by the client
 (it is a slicing error), and any declaration using the current declaration becomes
 server private itself.
-Since the tag server private propagate, there is a directive to stop the propagation:
+Since the tag server private propagates, there is a directive to stop the propagation:
 it essentially says that a declaration is now visible by the client (possibly after some
-authentication mechanism, checking the input, or simply because you have a server only
+authentication mechanism, checking the input, or simply because you have a server-only
 primitive that does not really need to be private to begin with).
 Note that a declaration that is server private can not be called by the client but can nevertheless
 call the client.
@@ -706,8 +706,8 @@ started yet).
 
 Any native opa value can be serialized: integers, floats, strings, records and functions.
 
-Naturally, integers, floats, strings and records are copied when they are send
-to the other side. Since these structure are not mutable, this duplication is not
+Naturally, integers, floats, strings and records are copied when they are sent
+to the other side. Since these structures are not mutable, this duplication is not
 observable.
 <!-- //Integers, floats and strings and records will be copied. -->
 
