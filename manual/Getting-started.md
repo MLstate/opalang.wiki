@@ -39,7 +39,7 @@ The easiest solution for installing Opa is to download an installer from [our we
 
 ### Windows
 
-Please consult the [dedicated page](https://github.com/MLstate/opalang/wiki/OpaWindows).
+Please consult the [dedicated page](https://github.com/MLstate/opalang/wiki/Opa-on-Windows).
 
 <a name="mac"/>
 ### Mac OS X
