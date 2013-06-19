@@ -189,20 +189,16 @@ Then you can use the `--bundle` option at compile-time to check the dependencies
 
 You can add a `package.json` in the archive to declare the extra node modules dependencies available on `npm`: some cloud providers will use it. Or add them in the `node_modules` directory of the archive with `npm install mongodb formidable nodemailer simplesmtp imap`.
 
-<a name="build-sources"/>
-Building Opa from the sources
------------------------------
-
-
-
 <a name="ide"/>
 Setting up your editor
 ----------------------
 
+Opa is supported by several IDEs and text editors, including Sublime Text, [Eclipse](#eclipse), [Emacs](#emacs) and [Vim](#vim).
+
 <a name="sublimetext"></a>
 ### SublimeText
 
-This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
+Sublime support for Opa is pretty good and used daily by Opa developers. The [Opa mode](https://github.com/MLstate/OpaSublimeText) offers:
 
 - Syntax highlighting
 - Build system
@@ -213,8 +209,6 @@ This is the most complete IDE for Opa. The [Opa mode](https://github.com/MLstate
 - Tutorials
 
 You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
-
-The package you installed provides two Opa modes, one for [Emacs](#emacs) and one for [Vim](#vim).
 
 <a name="emacs"/>
 ### Emacs
