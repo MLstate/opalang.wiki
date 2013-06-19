@@ -1,3 +1,20 @@
+# Quick build instructions
+
+    $ ./configure
+    $ make
+    $ sudo make install
+
+should get you there. `./configure` should report any missing dependencies and
+point you to the packages you may install to fix them (although those may depend
+on your distribution). `make` needs to be GNU make.
+
+The main dependencies of Opa is OCaml 4.00 and Node.js >= 0.6. In case your distribution doesn't provide a recent enough version, or if you miss some other dependencies, you can use the `installation_helper.sh` script, which automates the download and
+installation of our dependencies. Try
+
+    $ tools/dependencies/installation_helper.sh --help
+
+# Building Opa in details
+
 Should you wish to work on an unsupported platform, or to contribute to Opa, you will need to build Opa from sources. This requires a bit more work than the
 installation, but you should have no major difficulties. You will need:
 
