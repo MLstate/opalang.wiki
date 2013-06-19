@@ -2,14 +2,7 @@ Getting started
 ===============
 
 This section is about installation and configuration of Opa. If you
-want to learn more about Opa first, you can safely skip this section
-and come back later.
-
-And this whole manual is a wiki, which means that if you find a typo, any error or missing information, you can update it! Thank you in advance for your contribution to the project.
-
-Binary packages of Opa are [available](http://opalang.org/) for
-all major 64-bit architectures: Mac OS X, Linux (Ubuntu/Debian-based). Windows will be back soon, as well as 32-bit architectures.
-We do not provide binary packages for other Unixes, FreeBSD, but you should be able to build Opa from sources on these systems (see below).
+want to learn more about Opa first, please read the [online tutorial](https://github.com/MLstate/opalang/wiki/A-tour-of-Opa) or the [book](http://www.amazon.com/Opa-Up-Running-Henri-Binsztok/dp/1449328857).
 
 * [Installing Opa](#wiki-install)
 * [Deploying on Cloud Platforms](#wiki-cloud-platforms)
@@ -21,8 +14,11 @@ We do not provide binary packages for other Unixes, FreeBSD, but you should be a
 Installing Opa
 --------------
 
-The easiest solution for installing Opa is to download an installer from [our website](http://opalang.org/).
+The easiest solution for installing Opa is to download a package from [our website](http://opalang.org/).
+Binary packages of Opa are [available](http://opalang.org/) for
+all major architectures: Mac OS X, Windows and Linux (Ubuntu/Debian-based).
 
+If Opa is not available as a package for your platform, you can build it [from source](https://github.com/MLstate/opalang/wiki/Building-Opa).
 <!-- **TIP:** -->
 
 <!-- 	Although Opa offers its own database, the default (and recommended) -->
@@ -197,63 +193,7 @@ You can add a `package.json` in the archive to declare the extra node modules de
 Building Opa from the sources
 -----------------------------
 
-Should you wish to work on an unsupported platform, or to contribute to Opa, you will need to build Opa from sources. This requires a bit more work than the
-installation, but you should have no major difficulties. You will need:
 
-- git (to download the source)
-- ocaml 3.12.0-5 or later
-- libgif 4.1 or later (dev version)
-- libjpeg 8b-1 or later (dev version)
-- libpng 1.2.44 or later (dev version)
-- libssl 0.9.8 or later (dev version)
-- libxft 2.2.0 or later (dev version)
-- m4
-- dblatex
-- java 1.5 or later
-- libx11 1.4.2 or later (dev version)
-- zlib 1.2.3.4 or later (dev version)
-
-In addition, if you are using Mac OS X, you will need:
-
-- GNU coreutils, wget, md5sha1sum and gsed (or gnu-sed) available via [MacPorts](http://www.macports.org/) or [Homebrew](http://mxcl.github.com/homebrew/)
-- The Xcode suite, provided by Apple with your copy of Mac OS X (prior to Mac OS X 10.7 Lion).
-- If you do not have Xcode, you can either download [Xcode 4](https://developer.apple.com/xcode/) or [Xcode 3](http://connect.apple.com/cgi-bin/WebObjects/MemberSite.woa/wa/getSoftware?bundleID=20792) (registration required). In addition to general development utilities, this package provides some of the low-level, Mac-specific, tools used by Opa to produce server-side executables.
-
-> **WARNING:**
->
->	Starting with Xcode 4.3, Apple does not install command line tools by default anymore, so after Xcode installation, go to `Preferences > Downloads > Components > Command Line Tools` and click Install.
->	You can also directly download [Command Line Tools for Xcode](https://developer.apple.com/downloads) without getting Xcode.
-
-Once these dependencies are satisfied, take the following steps:
-
-- Grab the sources from [GitHub](http://github.com/MLstate/opalang) by entering in a terminal:
-
-`git clone https://github.com/MLstate/opalang.git`
-
-  - In the same terminal, enter
-
-```sh
-cd opalang
-./configure -prefix SOME_DIRECTORY
-make all install
-```
-
-(You may need root privileges). This will install Opa in directory `SOME_DIRECTORY`
-
-Do not forget to change your PATH variable if needed after that.
-
-> **TIP:**
->
-> 	We also provide a script that will help you install all dependencies needed for building Opa.
-> 	In this case, the only dependencies should be (tested on clean Ubuntu 11.10) :
-> 	- git (to download the source)
-> 	- m4
-> 	- libssl 0.9.8 or later (dev version)
-> 	- zlib 1.2.3.4 or later (dev version)
->
-> 	In your opalang directory, run: `tools/dependencies/installation_helper.sh --prefix SOME_DIRECTORY`.
->
-> 	You will need to update your PATH variable after that.
 
 <a name="ide"/>
 Setting up your editor
@@ -352,3 +292,5 @@ Troubleshooting
 ---------------
 
 If you have some errors, the dedicated [troubleshooting page](https://github.com/MLstate/opalang/wiki/Troubleshooting) may help.
+
+Last, but not least: This whole manual is a wiki, which means that if you find a typo, any error or missing information, you can update it! Thank you in advance for your contribution to the project.
