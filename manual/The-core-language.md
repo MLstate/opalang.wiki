@@ -820,23 +820,23 @@ A subrule consists of:
 - an optional suffix modifier (`?`, `*`, ```), that alters the basic in the usual way
 
 And the basic subrule is one of:
-
-    "hello {if happy then ":)" else ":("}" // any string, including strings
-                                           // with embedding expressions
-    'hey, I can put double quotes in here: ""' // a string inside single quotes
-                                                // (which cannot contain embedded expressions)
-    Parser.whitespace // a very limited subset of expression can be written inline
-                      // only long identifiers are allowed
-                      // the expression must have the type Parser.general_parser
-    {Parser.whitespace} // in curly braces, an arbitrary expression
-                        // with type Parser.general_parser
-    . // matches a (utf8) character
-    [0-9a-z] // character ranges
-             // the negation does not exist
-    [\-\[\]] // in characters ranges, the minus and the square brackets
-             // can be escaped
-    ( <parser_expression> ) // an anonymous parser
-
+```opa
+"hello {if happy then ":)" else ":("}" // any string, including strings
+                                       // with embedding expressions
+'hey, I can put double quotes in here: ""' // a string inside single quotes
+                                           // (which cannot contain embedded expressions)
+Parser.whitespace // a very limited subset of expression can be written inline
+                  // only long identifiers are allowed
+                  // the expression must have the type Parser.general_parser
+{Parser.whitespace} // in curly braces, an arbitrary expression
+                    // with type Parser.general_parser
+. // matches a (utf8) character
+[0-9a-z] // character ranges
+         // the negation does not exist
+[\-\[\]] // in characters ranges, the minus and the square brackets
+         // can be escaped
+( <parser_expression> ) // an anonymous parser
+```
 >**CAUTION:**
 >
 >	Putting parentheses around a parser can change the type of the parenthesized parsers:
