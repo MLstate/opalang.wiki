@@ -336,8 +336,8 @@ function f(x)(y){ x + y + 1 }
 >	Note that there _must_ be no space between the function name and its parameters,
 >	and no spaces between the function expression and its arguments.
 >
->    function f (){ ... } // WARNING: parsed as an anonymous function which return a value of type f
->    x = f () // NOT VALID: parse error
+    function f (){ ... } // WARNING: parsed as an anonymous function which returns a value of type f
+    x = f () // NOT VALID: parse error
 
 ### Partial applications
 
