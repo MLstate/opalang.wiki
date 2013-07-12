@@ -650,24 +650,24 @@ The rules of pattern-matching are simple:
 >
 >	Consider the following extract:
 >
->    x = 1
->    y = 2
->    match(y){
->    case x : println("Hey, 1=2")
->    default : println("Or not")
->    }
+    x = 1
+    y = 2
+    match(y){
+    case x : println("Hey, 1=2")
+    default : println("Or not")
+    }
 >
 >	You may expect this code to print result "Or not". This is, however, not what
 >	happens. As mentioned in the definition of matching rules, pattern `x` matches
 >	_any value_ and binds the result to identifier `x`. In other words, this extract
 >	is equivalent to
 >
->    x = 1
->    y = 2
->    match(y){
->    case z : println("Hey, 1=2")
->    default : println("Or not")
->    }
+    x = 1
+    y = 2
+    match(y){
+    case z : println("Hey, 1=2")
+    default : println("Or not")
+    }
 >
 >	If executed, this would therefore print "Hey, 1=2". Note that, in this case,
 >	the compiler will reject the program because it notices that the two patterns
@@ -675,21 +675,21 @@ The rules of pattern-matching are simple:
 >
 >A few examples:
 >
->    function list_is_empty(l){
->      match(l){
->      case [] : true
->      case [_|_] : false
->      }
->    }
+    function list_is_empty(l){
+      match(l){
+      case [] : true
+      case [_|_] : false
+      }
+    }
 >
->    // and without the syntactic sugar for lists
->    // a list is either {nil} or {hd tl}
->    function head(l){
->      match(list l){
->      case {nil} : @fail
->      case ~{hd ...} : hd
->      }
->    }
+    // and without the syntactic sugar for lists
+    // a list is either {nil} or {hd tl}
+    function head(l){
+      match(list l){
+      case {nil} : @fail
+      case ~{hd ...} : hd
+      }
+    }
 
 >**WARNING:**
 >
@@ -705,40 +705,40 @@ The rules of pattern-matching are simple:
 >
 >	A pattern cannot contain an expression:
 >
->    function is_zero(x){ // works fine
->      match(x){
->      case 0 : true
->      case _ : false
->      }
->    }
+    function is_zero(x){ // works fine
+      match(x){
+      case 0 : true
+      case _ : false
+      }
+    }
 >
->    // wrong example
->    zero = 0
->    function is_zero(x){
->      match(x){
->      case zero : true
->      case _ : false
->      }
->    }
->    // does not work because the pattern defines zero
->    // it does not check that the x is equal to zero
+    // wrong example
+    zero = 0
+    function is_zero(x){
+      match(x){
+      case zero : true
+      case _ : false
+      }
+    }
+    // does not work because the pattern defines zero
+    // it does not check that the x is equal to zero
 
 >**CAUTION:**
 >
 >	You cannot put the same variable several times in the same pattern:
 >
->    function on_the_diagonal(position){
->      match(position){
->      case {x=value y=value} : true
->      case _ : false
->    }
->    // this is not valid because you are trying to give the name value
->    // to two values
+    function on_the_diagonal(position){
+      match(position){
+      case {x=value y=value} : true
+      case _ : false
+    }
+    // this is not valid because you are trying to give the name value
+    // to two values
 >
->    // this must be written
->    function on_the_diagonal(position){
->      position.x == position.y
->    }
+    // this must be written
+    function on_the_diagonal(position){
+      position.x == position.y
+    }
 
 <!-- //Loops -->
 <!-- //----- -->
