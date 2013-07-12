@@ -808,7 +808,7 @@ An instance of a parser:
         case "+"? [0-9]+ : {positive}
       }
 
-A parser is composed of a disjunction of `case <list-of-subrules> (: <semantic-action>)?.
+A parser is composed of a disjunction of `case <list-of-subrules> (: <semantic-action>)?`.
 When the semantic action is omitted, it defaults to the `text` that was parsed by the left hand side.
 
 A subrule consists of:
