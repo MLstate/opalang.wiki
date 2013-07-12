@@ -602,9 +602,9 @@ The specific case of pattern matching on boolean can be abreviated using a stand
 >	`_.label` is a shorthand for `function(x){ x.label }`, which is convenient
 >when combined with higher order:
 >
->    l = [(1,2,3),(4,5,6)]
->    l2 = List.map(_.f3,l) // extract the third elements of the tuples of l
->                          // ie [3,6]
+    l = [(1,2,3),(4,5,6)]
+    l2 = List.map(_.f3,l) // extract the third elements of the tuples of l
+                          // ie [3,6]
 
 <a name="pattern"/>
 ### Patterns
