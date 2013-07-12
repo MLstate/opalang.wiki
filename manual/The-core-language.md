@@ -293,18 +293,18 @@ At toplevel, you can define an identifier with the following syntax:
 >
 >  Of course, local identifiers can be defined too, and they are visible in the following expression:
 >
->    two = {
->      one = 1 // semicolon and newline are equivalent
->      one + one
->    }
+    two = {
+      one = 1 // semicolon and newline are equivalent  
+      one + one
+    }
 >
->    two = {
->      one = 1; one + one // the exact same thing as above
->    }
+    two = {
+      one = 1; one + one // the exact same thing as above
+    }
 >
->    two = {
->      one = 1 // NOT VALID: syntax error because a local declaration
->    }         // must be followed by an expression
+    two = {
+      one = 1 // NOT VALID: syntax error because a local declaration
+    }         // must be followed by an expression
 
 Functions
 ---------
