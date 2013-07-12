@@ -311,7 +311,7 @@ Functions
 
 ### Defining functions
 
-In Opa, functions are regular values. As such, the follow the same naming rules as any other value. In addition, and a few syntactic shorcuts are available:
+In Opa, functions are regular values. As such, they follow the same naming rules as any other value. In addition, a few syntactic shortcuts are available:
 
 ```opa
 function f(x,y){ // defining function f with the two parameters x and y
