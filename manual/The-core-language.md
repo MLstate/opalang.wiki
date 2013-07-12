@@ -411,7 +411,7 @@ Since operators are normal functions, you can define new ones:
 The priority and associativity of the operators is based on the leading
 characters of the operator.
 The following table show the associativity of the operators. Lines are ordered
-by the priority of operators, slower operators first.
+by the priority of operators, lower operators first.
 
 <table>
 	<tr>
