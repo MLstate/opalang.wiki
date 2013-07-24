@@ -272,6 +272,10 @@ An experimental Eclipse plugin is available from
 functional, but it is good start, and we hope that the open source
 community can help us.
 
+<a name="gedit"/>
+### Gedit (GtkSourceView)
+You can use [OpaGtkSourceView](https://bitbucket.org/florent_k/opagtksourceview).
+
 <a name="bbedit"/>
 ### BBEdit
 Try this [basic mode](https://github.com/hbbio/BBEOpa).
