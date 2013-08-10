@@ -66,18 +66,25 @@ The following instructions are also valid for all Debian-based Linux distributio
 Alternatively, you can install everything from the command line:
 
 ```sh
-# Install Opa:
-$ wget http://download.opalang.org/ubuntu/opa_1.0.X%2BbuildXXXX_XXXX.deb
-$ sudo dpkg --force-depends -i opa_1.0.X+buildXXXX_XXXX.deb
-
-# Install nodejs, npm and make:
-$ sudo apt-get install python-software-properties
+# Install nodejs (which now includes npm) and make:
+$ sudo apt-get install python-software-properties make
 $ sudo add-apt-repository ppa:chris-lea/node.js
 $ sudo apt-get update
-$ sudo apt-get install make nodejs npm
+$ sudo apt-get install nodejs
+
+# Confirm installs
+$ node --version
+$ npm --version
 
 # Install required Node modules:
 $ sudo npm install -g mongodb formidable nodemailer simplesmtp imap
+
+# Install Opa:
+$ wget http://download.opalang.org/ubuntu/opa_1.0.X%2BbuildXXXX_XXXX.deb
+$ sudo dpkg -i opa_1.0.X+buildXXXX_XXXX.deb
+
+# Confirm Opa install
+$ opa --version
 ```
 
 See [troubleshooting](#troubleshooting) section below if necessary.
