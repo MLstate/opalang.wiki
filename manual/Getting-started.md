@@ -265,7 +265,7 @@ line shown here to set the default mode.
 <a name="vim"/>
 ### Vim
 
-If you are running Linux (resp. Mac OS X), copy files `/usr/share/opa/vim/{ftdetect,syntax}/opa.vim` (resp. `/opt/mlstate/share/opa/vim/{ftdetect,syntax}/opa.vim`) to your `.vim` directory, keeping the directory structure.
+If you are running Linux (resp. Mac OS X), copy files `/usr/local/share/opa/vim/{ftdetect,syntax}/opa.vim` (resp. `/opt/mlstate/share/opa/vim/{ftdetect,syntax}/opa.vim`) to your `.vim` directory, keeping the directory structure.
 
 > **TIP:**
 >
