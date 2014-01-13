@@ -18,16 +18,10 @@ installation of our dependencies. Try
 Alternatively, you can use `opam`. For instance, to set up a fresh Mac OSX system with homebrew, run:
 
 ```sh
-brew install gnu-sed
-brew install coreutils
-brew install ocaml
-brew install nodejs
-brew install opam
+brew install gnu-sed coreutils ocaml opam nodejs
 opam init
 eval `opam config env`
-opam install ulex
-opam install camlzip
-opam install ocamlgraph
+opam install ulex camlzip ocamlgraph
 sudo ln -s /sbin/md5 /usr/local/bin/md5sum
 
 # Go to opalang repository
