@@ -405,7 +405,7 @@ the input field, allowing the user to start composing new chat message.
 
 Now that we have all the pieces in place it is time to connect them.
 We need two things: to make sure that `broadcast` is invoked whenever
-a user sends a new message and that `user_udpate` is invoked whenever
+a user sends a new message and that `user_update` is invoked whenever
 a new message was sent to the chatroom. For that we will use the
 event handlers/listeners of the DOM.
 
