@@ -666,7 +666,7 @@ A few syntactic extensions allow shortcuts to make life easier.
 
 Additionally, a syntactic shortcut allows to merge several sum types
 definitions to create a new definition containing the _cases_ of all the
-initial types. In the same idea than when creating a sum type, i.e. separating
+initial types. In the same idea as when creating a sum type, i.e. separating
 its different cases by a `or`, the names of types to merge are simply separated
 by `or`.
 
@@ -810,7 +810,7 @@ its right-side, giving `int -> int`.
 
 This second example shows a function with 2 arguments. As previously, each of
 them is entered in the typing environment with a type variable before
-typechecking the body of the function. This body is the same than in the
+typechecking the body of the function. This body is the same as in the
 previous example, hence it doesn't use the `y` parameter of the function. As a
 consequence, no constraint applies on `y` and its type remains a variable. As a
 final result, grouping the types of the arguments on the left-side of the `->`
@@ -1149,7 +1149,7 @@ changed. Hence, the function `g1` is inferred of type
     > g2 : {int b} or {int a} or ... -> int = <fun>
 
 This example only differs from the previous one by the addition of a final
-catchall case. Typechecking is done in a similar way than in the previous
+catchall case. Typechecking is done in a similar way as in the previous
 example. The only difference is that because the catchall pattern is related
 to a sum type (`{b : int} or {a : int}`), opening columns has now an effect.
 The type of the matched value finally gets open, under the form
@@ -2139,7 +2139,7 @@ The `@openrecord` directive can only be applied on an expression
 having a record type. Applying it to another type will raise an error depending
 on the encountered type.
 
-First, when the type is a variable, for the same kind of reason than explained
+First, when the type is a variable, for the same kind of reason as explained
 about the [@opensums directive](#opensums_directive), it is requested to
 add a type constraint to explicitly precise the type as shown in the following
 example:
