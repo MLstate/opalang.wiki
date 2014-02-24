@@ -27,6 +27,28 @@ make
 make install
 ```
 
+On a fresh Debian/Ubuntu system, run:
+
+```sh
+sudo apt-get install python-software-properties
+sudo add-apt-repository ppa:avsm/ppa
+sudo add-apt-repository ppa:chris-lea/node.js
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4 zlib1g-dev unzip
+git clone https://github.com/MLstate/opalang
+opam init
+eval `opam config env`
+opam install ulex camlzip ocamlgraph
+
+cd opalang
+
+./configure -ocamlfind `which ocamlfind`
+
+# workaround a bug in ocamlfind
+make && make
+sudo make install
+```
 ## Alternative
 
 In case you want to build everything manually, you can use the `installation_helper.sh` script, which automates the download and installation of Opa dependencies. Try
