@@ -15,13 +15,16 @@ The main dependencies of Opa is OCaml 4.00 and Node.js >= 0.8. We suggest you to
 For instance, to set up a fresh Mac OSX system with homebrew, run:
 
 ```sh
+# Dependencies
 brew install gnu-sed coreutils ocaml opam nodejs
 opam init
 eval `opam config env`
 opam install ulex camlzip ocamlgraph
 sudo ln -s /sbin/md5 /usr/local/bin/md5sum
 
-# Go to opalang repository
+# Install Opa
+git clone https://github.com/MLstate/opalang
+cd opalang
 ./configure -ocamlfind `which ocamlfind`
 make
 make install
@@ -30,21 +33,21 @@ make install
 On a fresh Debian/Ubuntu system, run:
 
 ```sh
+# Dependencies
 sudo apt-get install python-software-properties
 sudo add-apt-repository ppa:avsm/ppa
 sudo add-apt-repository ppa:chris-lea/node.js
 sudo apt-get update
 sudo apt-get dist-upgrade
 sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4 zlib1g-dev unzip
-git clone https://github.com/MLstate/opalang
 opam init
 eval `opam config env`
 opam install ulex camlzip ocamlgraph
 
+# Install Opa
+git clone https://github.com/MLstate/opalang
 cd opalang
-
 ./configure -ocamlfind `which ocamlfind`
-
 # workaround a bug in ocamlfind
 make && make
 sudo make install
