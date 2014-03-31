@@ -1,5 +1,6 @@
 Vagrant box
 -----------
+
 The easiest way to develop in Opa on most platforms is to use a vagrant box. Install [vagrant](http://www.vagrantup.com/) (and [VirtualBox](http://virtualbox.org) on some platforms).
 
 Download the [opa box torrent](http://opalang.org/Opa%20vagrant%20box.torrent) and run
@@ -18,4 +19,13 @@ vagrant up
 vagrant ssh
 ```
 
-to start the VM and log into it.
+to start the VM and log into it. Opa is installed and in user path, so you can just run
+
+```sh
+opa file.opa
+./file.js
+```
+
+to compile and run an Opa program. Note that tutorials are preinstalled in your home directory.
+
+If you're new to vagrant, note that the host directory is mounted under `/vagrant` in the VM, so you can leave Opa programs in your host and just keep a console in the VM to compile and run your apps.
