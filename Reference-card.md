@@ -293,7 +293,7 @@ The primitive values can be read with `/db_name/field_name` notation
 
 ```opa
 function string present_person() {
-  "Hey, my name is {/person/name}, I'm {/person/age} years old and I weight {/person/weight} kg."
+  "Hey, my name is {/person/name}, I'm {/person/age} years old and I weigh {/person/weight} kg."
 }
 ```
 
