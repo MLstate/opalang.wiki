@@ -9,7 +9,6 @@ Developing for the web
 <!-- // Topics: -->
 <!-- //   - XHTML/XML syntax, types [xmlns], [xhtml] -->
 <!-- //   - Slicer syntax and semantics -->
-<!-- //   - xml_parser -->
 <!-- //   - CSS syntax -->
 <!-- //   - including resources -->
 <!-- //   - more? -->
@@ -32,7 +31,6 @@ The syntax of expression is extended by the following rules:
     | css <css>
     | css { <style-expr> }
     | <action-list>
-    | <xml-parser>
 
     action-list ::=
     | [ <action>* sep , ]
@@ -101,46 +99,6 @@ The syntax of expression is extended by the following rules:
 
     css ::=
     | ...
-
-    xml-parser ::=
-    | xml_parser <xml-parser-rules>
-
-    xml-parser-rules ::=
-    | |? <xml-parser-rule>* sep | end?
-
-    xml-parser-rule ::=
-    | <xml-named-pattern>+ -> <expr>
-
-    xml-named-pattern ::=
-    | <ident> <xml-parser-suffix>?
-    | <ident> = <xml-pattern> <xml-parser-suffix>?
-    | parser? <parser-prod>+
-
-    xml-pattern ::=
-    | < <xhtml-tag> <xml-pattern-attribute>* />
-    | < <xhtml-tag> <xml-pattern-attribute>* > <xml-named-pattern>* </ <xhtml-tag> >
-    | _
-    | { <expr> }
-    | ( <xml-parser-rules> )
-
-    xml-pattern-attribute ::=
-    | <xhtml-tag> <xml-pattern-attribute-rhs>?
-
-    xml-pattern-attribute-rhs ::=
-    | <xml-pattern-attribute-value>
-    | ( <xml-pattern-attribute-value> as <ident> )
-
-    xml-pattern-attribute-value ::=
-    | <string-literal>
-    | { <expr> }
-    | _
-
-    xml-parser-suffix ::=
-    | ?
-    | +
-    | *
-    | { <expr> }
-    | { <expr> , <expr> }
 
 
 Additionaly, some more directives are available.
@@ -278,136 +236,6 @@ To solve this problem and to factorize the namespaces, you can name them with a 
        {body}
      </soap:Envelope>
     )
-
-### Parser
-
-Xml is often used as an intermediate structure, and as such, it should be convenient to transform it
-into a less generic structure.
-
-Opa features a special pattern matching like construct that is meant for this:
-
-    my_parser = xml_parser {
-        case <x>parser valx=Rule.integer</><y>parser valy=Rule.integer</>: {x:valx, y:valy}
-    }
-
-It defines a parser that transforms xml such as
-
-    <x>12</x><y>13</y>
-
-into
-
-    {x:12, y:13}
-
-This syntax resembles the one of pattern matching, and it acts the same:
-The xml begin parsed is matched against the patterns in order until a match is found.
-The right hand side of the pattern is then executed.
-
-<!-- //ATTENTION avec l'histoire des whitespaces -->
-<!-- //When some xml is given to a parser, it first flattens the xml (in case it is a fragment) and it discard text nodes -->
-<!-- //that contain only whitespace. -->
-<!-- //In the previous example, we get the list `[<x>12</>, <y>13</>]`. + -->
-<!-- //The result is then given to the first subrule `<x>parser x=Rule.integer</>`. + -->
-<!-- //This subrule binds `x` to `12` and return the remaining nodes `[<y>13</>]`. + -->
-<!-- //These remaining nodes are then given to the second subrule `<y>parser y=Rule.integer</>`. + -->
-<!-- //This subrule binds `y` to `13` and return the remaining nodes `[]`. + -->
-<!-- //The action corresponding to the pattern is then executed. + -->
-
-<!-- //We detail here the meaning 'a list of xml matches a pattern.' -->
-We detail here how `xml_parser` patterns behave:
-
-* One rule is composed of a list of patterns. Any xml matches the empty list of patterns. Note that the xml doesn't have to be empty. An xml matches a non empty list of patterns if the xml matches the head pattern and its siblings (if it is a fragment, or the empty fragment otherwise) match the remaining patterns.
-* An xml matches the pattern `parser <parser-prod>+` if its first node is a text node that is accepted by the parser. The bindings done in the parser are in the scope of the action.
-* An xml matches the pattern `x=<subrule>` when the xml matches the <subrule> and the result of <subrule> is then bound to x.
-* An xml matches the pattern `x<suffix>` when the xml matches the pattern `x=_<suffix>`
-* An xml always matches the subrule `<subrule>*`. As many nodes as possible are matched, and the list of results returned by those matched is returned.
-* An xml matches the subrule `<subrule>+` when the xml matches <subrule> at least once. As many nodes as possible are matched, and the list of results returned by those matched is returned.
-* An xml always matches the subrule `<subrule>?`. A node is matched if possible, and its result wrapped into an option is returned. If no node is matched, `{none}` is returned.
-* An xml matches the subrule `<subrule>{min,max}` when the xml matches <subrule> at least `min` times. As many nodes as possible (but stopping at `max`) are matched, and the list the results of these matches is returned.
-* An xml matches the subrule `<subrule>{number}` when it matches `<subrule>{number,number}`.
-* An xml matches the subrule `_` if it contains at least a node. This node is then returned.
-* An xml matches the subrule `{<expr>}` when the calling the xml_parser <expr> accepts the xml. In that case, the result of the xml_parser is returned.
-* An xml matches the subrule `<tag attributes>content</>` when the xml begins with a tag node and
-** the tag of the node match the tag of the pattern
-** the attributes of the node match the attributes of the pattern
-** the content of the node match the content of the pattern
-* A tag matches a tag of a pattern when they have the same namespace and the same name.
-* A list of attributes matches a list of attributes pattern when each attribute
-** has no counterpart in the list of attribute pattern
-** or has a counterpart in the attribute pattern list and their value match (a counterpart being an attribute with the same namespace and name)
-* An attribute value always matches `_`
-* An attribute value always matches the absence of value pattern (`<tag attr=1>` matches the pattern `<tag attr/>`). The value of the attribute is bound to name of the attribute.
-* An attribute value matches `{ <expr> }` when the parser `<expr>` accepts the value. The return value is bound to the name of the attribute.
-* An attribute value matches `<string-literal>` when it matches `{ Parser.of_string(<string-literal>) }`. The return value is bound to the name of the attribute.
-* An attribute value matches `(<value> as <ident>)` when it matches <value>. In that case, the value of the matching is bound to `<ident>` instead of being bound to the name of the attribute.
-
->**IMPORTANT:**
->
->	All whitespace-only text nodes are discarded during parsing.
->
->    xml = @xml(<>"  "</>)
->    p = xml_parser {
->          case parser .*: {}
->        }
->
->	`p` would fail at parsing `xml`, because it behaves exactly as if `xml` were defined as
->
->    xml = @xml(<></>)
-
-<!-- //    An xml matches a list of subrules if -->
-<!-- //    Any list of xml matches the empty list pattern. (<></>) -->
-<!-- //    A list of xml matches a non empty list pattern if the list of xml matches the head -->
-<!-- //    and if the remaining nodes matches the tail pattern. -->
-
-<!-- // 2. A list of xml match a subrule: -->
-
-<!-- // A subrule can be: -->
-<!-- // - _ : matches exactly one text node or a tag node -->
-<!-- //   If the result of this pattern is named, it will have type +xhtml+. -->
-<!-- // - <tag attributes> content </> -->
-<!-- //   this pattern matches the first node of the list if the first node -->
-<!-- //   if a tag node with the same tag, matching attributes and matching content -->
-<!-- //   The content is considered to match even where there are remaining nodes in the values -->
-<!-- //   that are not matched by the pattern -->
-<!-- //   The attributes also match even when there more attributes in the values that in pattern. -->
-<!-- //   For instance <div/> matches any tag node with the name div, with any quantity of children -->
-<!-- //   and with any attribute. -->
-<!-- //   If the result of this pattern is named, it will have type `xhtml`. -->
-<!-- // - an expression between curly braces is simply another xml parser that will be called on the -->
-<!-- //   current list of nodes (that may read as many nodes as it wishes) -->
-<!-- //   If the result of this pattern is named, it will have the return type of parser. -->
-<!-- // - parser <parser-rules> matches when the first node of the list is a text node -->
-<!-- //   and when the parser successfully parser the content of text node. -->
-<!-- //   If the result of this pattern is named, it will have the return type of the parser. -->
-<!-- // - If the subrule is omitted, it defaults to _ -->
-
-<!-- // An attribute pattern can be: -->
-<!-- // - attr=_ -->
-<!-- //   Matches when the tag node has a the attribute attr, without conditions on its value. -->
-<!-- // - attr -->
-<!-- //   Matches when the tag node has a the attribute attr, and binds the value to the name `attr` -->
-<!-- // - attr=({e} as name) -->
-<!-- //   e should be a `Parser.general('a)` this constructs binds name to the value returned by the parser -->
-<!-- //   (of type `'a`) -->
-<!-- // - attr=(<string-literal> as name) -->
-<!-- //   shorthand for attr=({Parser.of_string(<string-literal>}} as name) -->
-<!-- // - attr={e} -->
-<!-- //   shorthand for attr=({e} as attr) -->
-<!-- // - attr=<string-literal> -->
-<!-- //   shorthand for attr=(<string-literal> as attr) -->
-
-
-<!-- // You can put modifiers on the subrules: -->
-<!-- // - subrule* means to match (greedily) as many consecutive `subrule` as possible -->
-<!-- //   If the result of this pattern is named, its type will a be a list of the type returned by subrule. -->
-<!-- // - subrule` means to match (greedily) as many consecutive `subrule` as possible -->
-<!-- //   and the result should be non empty -->
-<!-- //   If the result of this pattern is named, its type will a be a list of the type returned by subrule -->
-<!-- //   (and the list is guaranteed to be non empty). -->
-<!-- // - subrule{min,max} means to match (greedily) up to max consecutive `subrule`, -->
-<!-- //   but to fail is less that min were parsed -->
-<!-- //   If the result of this pattern is named, its type will a be a list of the type returned by subrule -->
-<!-- //   (and the list is guaranteed to be at least min long and at most max long). -->
-<!-- // - subrule{number} is a shorthand for subrule{number,number} -->
 
 ### IP address
 
