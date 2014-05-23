@@ -8,11 +8,12 @@
 8. [[Hello, reCaptcha, and the rest of the world]]
 9. [[The core language]]
 10. [[Developing for the web]]
-11. [[The database]]
-12. [[Low-level MongoDB support]]
-13. [[Running Executables]]
-14. [[The type system]]
-15. [[Filename extensions]]
+11. [[Xml parsers]]
+12. [[The database]]
+13. [[Low-level MongoDB support]]
+14. [[Running Executables]]
+15. [[The type system]]
+16. [[Filename extensions]]
 
 ----
 
