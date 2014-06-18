@@ -2,13 +2,9 @@ The easiest way to develop in Opa on most platforms is to use a vagrant box. Ins
 
 # Setup
 
-Download the [opa box torrent](http://opalang.org/Opa%20vagrant%20box.torrent) and run from that directory
+Install vagrant and run
 ```sh
-vagrant box add opa opa.box
-# Assuming install to ~/opa
-mkdir ~/opa 
-cd ~/opa
-vagrant init opa
+vagrant init mlstate/opa
 ```
 
 The box is a linux system running in a VM that contains a pre-built Opa system with all dependencies.
