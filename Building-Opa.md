@@ -39,7 +39,7 @@ sudo add-apt-repository ppa:avsm/ppa
 sudo add-apt-repository ppa:chris-lea/node.js
 sudo apt-get update
 sudo apt-get dist-upgrade
-sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4 zlib1g-dev unzip
+sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib
 opam init
 eval `opam config env`
 opam install ulex camlzip ocamlgraph
