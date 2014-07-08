@@ -16,6 +16,7 @@ For instance, to set up a fresh Mac OSX system with homebrew, run:
 
 ```sh
 # Dependencies
+# also install XQuartz as prompted by homebrew
 brew install gnu-sed coreutils ocaml opam nodejs
 opam init
 eval `opam config env`
