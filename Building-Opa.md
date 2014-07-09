@@ -1,5 +1,7 @@
 # Quick build instructions
 
+Building Opa requires 2 Gb RAM.
+
 ## OSX
 
 1. Install [homebrew](http://brew.sh/), [XQuartz](http://xquartz.macosforge.org/landing/) and [XCode](https://developer.apple.com/xcode/downloads/) (and open XCode at least once to accept its license).
