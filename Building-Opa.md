@@ -49,7 +49,7 @@ eval `opam config env`
 opam install ulex camlzip ocamlgraph libzip-ocaml-dev ocaml-ulex
 
 # Or directly with apt
-# sudo apt-get install libocamlgraph-ocaml-dev 
+# sudo apt-get install libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
 
 # Install Opa
 git clone https://github.com/MLstate/opalang
