@@ -42,9 +42,14 @@ sudo add-apt-repository ppa:chris-lea/node.js
 sudo apt-get update
 sudo apt-get dist-upgrade
 sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib
+
+# Install packages with opam
 opam init
 eval `opam config env`
-opam install ulex camlzip ocamlgraph
+opam install ulex camlzip ocamlgraph libzip-ocaml-dev ocaml-ulex
+
+# Or directly with apt
+# sudo apt-get install libocamlgraph-ocaml-dev 
 
 # Install Opa
 git clone https://github.com/MLstate/opalang
