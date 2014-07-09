@@ -1,30 +1,19 @@
 # Quick build instructions
 
-    $ ./configure
-    $ make
-    $ sudo make install
+## OSX
 
-should get you there. `./configure` should report any missing dependencies and
-point you to the packages you may install to fix them (although those may depend
-on your distribution). `make` needs to be GNU make.
-
-## Installing with dependencies
-
-The main dependencies of Opa is OCaml 4.00 and Node.js >= 0.8. We suggest you to use opam to manage OCaml dependencies:
-
-For instance, to set up a fresh Mac OSX system with homebrew, run:
+1. Install [homebrew](http://brew.sh/), [XQuartz](http://xquartz.macosforge.org/landing/) and [XCode](https://developer.apple.com/xcode/downloads/) (and open XCode at least once to accept its license).
+2. Open a terminal and type:
 
 ```sh
 # Dependencies
-# also install XQuartz as prompted by homebrew
-# and open XCode to accept its license
 brew install gnu-sed coreutils ocaml opam nodejs
 opam init
 eval `opam config env`
 opam install ulex camlzip ocamlgraph
 sudo ln -s /sbin/md5 /usr/local/bin/md5sum
 
-# Install Opa
+# Opa
 git clone https://github.com/MLstate/opalang
 cd opalang
 ./configure -ocamlfind `which ocamlfind`
@@ -32,7 +21,25 @@ make
 make install
 ```
 
-On a fresh Debian/Ubuntu system, run:
+## Ubuntu 14.04 LTS
+
+Open a terminal and run:
+
+```sh
+# Dependencies
+sudo apt-get install ocaml camlp4 camlp4-extra nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
+
+# Opa
+git clone https://github.com/MLstate/opalang
+cd opalang
+./configure
+make
+sudo make install
+```
+
+## Older Ubuntu/Debian systems
+
+If your distribution does not have up-to-date OCaml-related packages, you can use opam. Open a terminal and run:
 
 ```sh
 # Dependencies
@@ -46,10 +53,7 @@ sudo apt-get install ocaml camlp4 camlp4-extra opam nodejs make openjdk-7-jre m4
 # Install packages with opam
 opam init
 eval `opam config env`
-opam install ulex camlzip ocamlgraph libzip-ocaml-dev ocaml-ulex
-
-# Or directly with apt
-# sudo apt-get install libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
+opam install ulex camlzip ocamlgraph
 
 # Install Opa
 git clone https://github.com/MLstate/opalang
