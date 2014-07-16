@@ -3,8 +3,8 @@
 
 ----
 
-* [API](http://doc.opalang.org/api)
-* [Reference Card](http://doc.opalang.org/refcard)
+* [API](http://doc.opalang.org/)
+* [[Reference Card]]
 * [[Frequently Asked Questions]]
 * [[Troubleshooting]]
 
