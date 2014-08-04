@@ -10,7 +10,7 @@ communication, event-driven and non-blocking programming models.
 
 Opa enables to write full-stack applications:
 
-* _server_ (backend) programming (runnning on [Node.js](http://nodejs.org)),
+* _server_ (backend) programming (running on [Node.js](http://nodejs.org)),
 * _client_ (frontend) programming (compiled to JavaScript) and
 * _database_ programming (using [MongoDB](http://www.mongodb.org)).
 
