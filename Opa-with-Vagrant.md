@@ -28,7 +28,7 @@ opa file.opa
 
 to compile and run an Opa program. Note that tutorials are preinstalled in your home directory.
 
-Node to see the actual output in your host browser, you need to do some port forwarding in Virtual-box.
+**Note:** to see the actual output in your host browser, you need to do some port forwarding in Virtual-box.
 Click on your machine > settings > network > port forwarding. Then add a new rule with the following information:
 Name: Opa, Protocol: tcp, Host port: 8080, Guest port: 8080. Leave the other fields blank. You can now see your application in your host browser on http://localhost:8080/
 
