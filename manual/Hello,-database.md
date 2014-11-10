@@ -274,6 +274,7 @@ list(user_id) gave_one = /movie/ratings[1]
 We can also make various queries using the following operators (*comma* separated).
 
 - `field == expr`: value of `field` is *equal* to the expression `expr`.
+- `field =~ expr`: *regexp* pattern matching to expression `expr`.
 - `field != expr`: value `field` is *not equal* to the expression `expr`.
 - `field <  expr`: value of `field` is *smaller than* that of `expr` (you can also use: `<=`, `>` and `>=` with ).
 - `field in list_expr`: value of `field` is *one of* those of the list `list_expr`.
