@@ -23,7 +23,7 @@ make
 make install
 ```
 
-## Ubuntu 14.04 LTS
+## Ubuntu
 
 Open a terminal and run:
 
@@ -38,6 +38,8 @@ cd opalang
 make
 sudo make install
 ```
+
+Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html).
 
 ## Older Ubuntu/Debian systems
 
