@@ -161,7 +161,7 @@ Just below, you'll see that Opa also features [[HTML inserts|Reference card#XHTM
 
 ### XHTML
 
-XHTML is a [defined](http://doc.opalang.org/type/stdlib.core.xhtml/xhtml) not a primitive type in Opa, but there is a built-in syntax support for constructing XHTML values.
+XHTML is a [defined](https://github.com/MLstate/opalang/blob/master/lib/stdlib/core/xhtml/xhtml.opa) not a primitive type in Opa, but there is a built-in syntax support for constructing XHTML values.
 
 Here we only present an overview of the syntax used for XHTML:
 
