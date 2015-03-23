@@ -18,11 +18,7 @@ Or read more to prepare a custom installation of Opa.
 Installing Opa
 --------------
 
-The easiest solution for installing Opa is to download a package from [our website](http://opalang.org/).
-Binary packages of Opa are [available](http://opalang.org/) for
-all major architectures: Mac OS X, Windows and Linux ([Ubuntu/Debian-based](https://github.com/MLstate/opalang/downloads)).
-
-If Opa is not available as a package for your platform, you can build it [from source](https://github.com/MLstate/opalang/wiki/Building-Opa).
+You can build Opa [from source](https://github.com/MLstate/opalang/wiki/Building-Opa).
 <!-- **TIP:** -->
 
 <!-- 	Although Opa offers its own database, the default (and recommended) -->
