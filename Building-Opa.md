@@ -58,7 +58,7 @@ If your distribution does not have up-to-date OCaml-related packages, you can us
 
 ```sh
 # Dependencies
-sudo apt-get install python-software-properties
+sudo apt-get install software-properties-common python-software-properties
 sudo add-apt-repository ppa:avsm/ppa
 sudo add-apt-repository ppa:chris-lea/node.js
 sudo apt-get update
