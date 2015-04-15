@@ -23,7 +23,7 @@ make
 make install
 ```
 
-## Ubuntu
+## Ubuntu 15.04
 
 Open a terminal and run:
 
@@ -39,7 +39,11 @@ make
 sudo make install
 ```
 
-Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html).
+Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html). One option is to run:
+
+```
+curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
+```
 
 ## Older Ubuntu/Debian systems
 
