@@ -39,11 +39,18 @@ make
 sudo make install
 ```
 
+## Modern Linux system
+
 Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html). One option is to run:
 
 ```
+# install ocamlbrew
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
+
+opam install ulex camlzip ocamlgraph
+...
 ```
+
 
 ## Older Ubuntu/Debian systems
 
