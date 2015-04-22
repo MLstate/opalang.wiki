@@ -48,7 +48,11 @@ Note that you need OCaml 4.02 or higher to build Opa. Read more about [installin
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
 
 opam install ulex camlzip ocamlgraph
-...
+git clone https://github.com/MLstate/opalang
+cd opalang
+./configure -ocamlfind `which ocamlfind`
+make
+make install
 ```
 
 
