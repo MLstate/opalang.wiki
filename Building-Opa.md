@@ -27,7 +27,7 @@ make install
 
 Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html). One option is to run:
 
-```
+```sh
 # install ocamlbrew
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
 opam switch 4.02.1
