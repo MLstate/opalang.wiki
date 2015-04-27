@@ -30,15 +30,18 @@ Note that you need OCaml 4.02 or higher to build Opa. Read more about [installin
 ```sh
 # install ocamlbrew
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
+# As said in the output, run or add the following environment definition:
+source ~/ocamlbrew/ocaml-4.02.1/etc/ocamlbrew.bashrc
+# Install OCaml dependencies
 opam switch 4.02.1
 opam install camlp4 ulex camlzip ocamlgraph
+# Download and compile Opa
 git clone https://github.com/MLstate/opalang
 cd opalang
-./configure -ocamlfind `which ocamlfind`
+./configure
 make
-make install
+sudo make install
 ```
-
 
 ## Older Ubuntu/Debian systems
 
