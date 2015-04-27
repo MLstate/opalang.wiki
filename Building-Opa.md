@@ -23,22 +23,6 @@ make
 make install
 ```
 
-## Ubuntu 15.04
-
-Open a terminal and run:
-
-```sh
-# Dependencies
-sudo apt-get install ocaml camlp4 camlp4-extra nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
-
-# Opa
-git clone https://github.com/MLstate/opalang
-cd opalang
-./configure
-make
-sudo make install
-```
-
 ## Modern Linux system
 
 Note that you need OCaml 4.02 or higher to build Opa. Read more about [installing OCaml](https://ocaml.org/docs/install.html). One option is to run:
@@ -46,8 +30,8 @@ Note that you need OCaml 4.02 or higher to build Opa. Read more about [installin
 ```
 # install ocamlbrew
 curl -kL https://raw.github.com/hcarty/ocamlbrew/master/ocamlbrew-install | env OCAMLBREW_FLAGS="-r" bash
-
-opam install ulex camlzip ocamlgraph
+opam switch 4.02.1
+opam install camlp4 ulex camlzip ocamlgraph
 git clone https://github.com/MLstate/opalang
 cd opalang
 ./configure -ocamlfind `which ocamlfind`
@@ -82,6 +66,23 @@ cd opalang
 make && make
 sudo make install
 ```
+
+## Future Linux systems (Ubuntu 15.10)
+
+Open a terminal and run:
+
+```sh
+# Dependencies
+sudo apt-get install ocaml camlp4 camlp4-extra nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
+
+# Opa
+git clone https://github.com/MLstate/opalang
+cd opalang
+./configure
+make
+sudo make install
+```
+
 ## Alternative
 
 In case you want to build everything manually, you can use the `installation_helper.sh` script, which automates the download and installation of Opa dependencies. Try
