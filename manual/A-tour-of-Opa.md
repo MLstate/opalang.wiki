@@ -39,7 +39,7 @@ server function server_function(x, y) { ... }
 ```
 
 The database code can also be written directly in Opa. Opa supports the major
-NoSQL database: CouchDB and MongoDB. The latter requires no configuration at all
+NoSQL databases: CouchDB and MongoDB. The latter requires no configuration at all
 and is recommended for beginners, while the
 former offers state-of-the-art reliability and performance.
 
