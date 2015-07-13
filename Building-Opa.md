@@ -35,6 +35,13 @@ source ~/ocamlbrew/ocaml-4.02.1/etc/ocamlbrew.bashrc
 # Install OCaml dependencies
 opam switch 4.02.1
 opam install camlp4 ulex camlzip ocamlgraph
+
+# Install other Opa dependencies
+sudo add-apt-repository ppa:chris-lea/node.js
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get install nodejs make openjdk-7-jre m4 zlib1g-dev unzip git
+
 # Download and compile Opa
 git clone https://github.com/MLstate/opalang
 cd opalang
