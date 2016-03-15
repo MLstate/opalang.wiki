@@ -83,9 +83,10 @@ Open a terminal and run:
 
 ```sh
 # Dependencies
-sudo apt-get install ocaml camlp4 camlp4-extra nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev
+sudo apt-get install ocaml camlp4 camlp4-extra nodejs make openjdk-7-jre m4 zlib1g-dev unzip git ocaml-findlib libocamlgraph-ocaml-dev ocaml-ulex libzip-ocaml-dev pkg-config
 
 sudo apt-get install opam
+opam init
 opam switch 4.02.1 # === Or higher version
 eval `opam config env`
 opam install camlp4 ulex camlzip ocamlgraph
