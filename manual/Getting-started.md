@@ -200,7 +200,7 @@ You can add a `package.json` in the archive to declare the extra node modules de
 Setting up your editor
 ----------------------
 
-Opa is supported by several IDEs and text editors, including Sublime Text, [Eclipse](#eclipse), [Emacs](#emacs) and [Vim](#vim).
+Opa is supported by several IDEs and text editors, including Sublime Text, Atom, [Eclipse](#eclipse), [Emacs](#emacs) and [Vim](#vim).
 
 <a name="sublimetext"></a>
 ### SublimeText
@@ -216,6 +216,13 @@ Sublime support for Opa is pretty good and used daily by Opa developers. The [Op
 - Tutorials
 
 You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
+
+<a name="sublimetext"></a>
+### Atom
+
+You can install the [language-opa-ocaml](https://atom.io/packages/language-opa-ocaml) package that enables OPA classic (OCAML-like) syntax highlighting in Atom.
+
+Feel free to improve [this package](https://github.com/gogson/language-opa-ocaml).
 
 <a name="emacs"/>
 ### Emacs
