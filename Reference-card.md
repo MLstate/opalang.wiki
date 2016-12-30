@@ -6,13 +6,13 @@ Your first Opa program:
 1. Get Opa from [its web-page](http://opalang.org/#opaDownloads).
 2. In a `hello.opa` file, write:
 
-```opa
-Server.start(Server.http,
-  { title: "Hello"
-  , page: function() { <>Hello web</> }
-  }
-)
-```
+    ```opa
+    Server.start(Server.http,
+      { title: "Hello"
+      , page: function() { <>Hello web</> }
+      }
+    )
+    ```
 
 3. Compile (yes, Opa is a *compiled* language) with: `opa hello.opa`
 4. Run with: `./hello.js`
