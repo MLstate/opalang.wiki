@@ -200,7 +200,7 @@ You can add a `package.json` in the archive to declare the extra node modules de
 Setting up your editor
 ----------------------
 
-Opa is supported by several IDEs and text editors, including Sublime Text, Atom, [Eclipse](#eclipse), [Emacs](#emacs) and [Vim](#vim).
+Opa is supported by several IDEs and text editors, including Sublime Text, Atom, VSCode, [Eclipse](#eclipse), [Emacs](#emacs) and [Vim](#vim).
 
 <a name="sublimetext"></a>
 ### SublimeText
@@ -223,6 +223,12 @@ You can [download](http://www.sublimetext.com/2) and try SublimeText for free.
 You can install the [language-opa-ocaml](https://atom.io/packages/language-opa-ocaml) package that enables OPA classic (OCAML-like) syntax highlighting in Atom.
 
 Feel free to improve [this package](https://github.com/gogson/language-opa-ocaml).
+
+### Visual Studio Code
+You can install the [language-opa-ocaml-vscode](https://marketplace.visualstudio.com/items?itemName=gogson.opa) package that enables OPA classic (OCAML-like) syntax highlighting in Visual Studio Code.
+
+Feel free to improve [this package](https://github.com/gogson/language-opa-ocaml).
+https://github.com/gogson/language-opa-ocaml-vscode
 
 <a name="emacs"/>
 ### Emacs
