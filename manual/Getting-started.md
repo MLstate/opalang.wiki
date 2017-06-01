@@ -227,10 +227,6 @@ Feel free to improve [this package](https://github.com/gogson/language-opa-ocaml
 ### Visual Studio Code
 You can install the [language-opa-ocaml-vscode](https://marketplace.visualstudio.com/items?itemName=gogson.opa) package that enables OPA classic (OCAML-like) syntax highlighting in Visual Studio Code.
 
-Feel free to improve [this package](https://github.com/gogson/language-opa-ocaml).
-https://github.com/gogson/language-opa-ocaml-vscode
-
-<a name="emacs"/>
 ### Emacs
 
 On Mac OS X, either you're using Aquamacs and the package installation took care of it, or you should add the following line to your configuration file (which might be `~/.emacs`).
