@@ -1,6 +1,6 @@
 ## Documentation
 
-* [[Getting started]]
+* [소개]
 * [[Manual|A tour of Opa]]
 * [[Directory layout]]
 
