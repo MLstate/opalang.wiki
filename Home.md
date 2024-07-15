@@ -1,6 +1,6 @@
 ## Documentation
 
-* [[Getting started](https://github.com/MLstate/opalang/wiki/Getting-started)]
+* [Getting started](https://github.com/MLstate/opalang/wiki/Getting-started)
 * [[Manual|A tour of Opa]]
 * [[Directory layout]]
 
